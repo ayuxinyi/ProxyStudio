@@ -36,6 +36,9 @@ TUN 模式会接管整台电脑的网络，能解决问题，但副作用也不�
 
 代理软件和端口会自动识别，不用自己填。
 
+- **托盘常驻**：点 × 会缩到右下角托盘，右键托盘图标就能一键开关代理、退出。
+- **自动更新**：有新版本时左下角会提示，点「立即更新」自动下载、校验、重启。
+
 ## 遇到问题，这样点
 
 | 遇到的问题 | 在 ProxyStudio 里这样做 |
@@ -88,7 +91,7 @@ cd desktop/frontend
 npm install
 npm run build
 cd ..
-go build -tags desktop,production -ldflags "-w -s -H windowsgui" -o ProxyStudio.exe .
+go build -tags desktop,production -ldflags "-w -s -H windowsgui -X main.version=3.6.0" -o ProxyStudio.exe .
 ```
 
 也可以用 `wails build`。测试：`go test ./...`。图标由 `desktop/build/make_icon.py` 生成。旧版技术说明见 [docs/notes-v3.4.md](docs/notes-v3.4.md)，仓库里还保留了最早的 PowerShell 版（`ProxyManager.ps1`）。

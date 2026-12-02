@@ -24,6 +24,18 @@ html, body, #app { height: 100%; overflow: hidden; }
 .side-nav button { position: relative; display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 9px; color: var(--sub); font-weight: 600; text-align: left; }
 .side-nav button:hover { background: var(--bg); color: var(--text); }
 .side-nav button.active { background: var(--accent-soft); color: var(--accent); }
+.update-pill { display: flex; align-items: center; gap: 7px; margin-top: auto; padding: 9px 10px; border-radius: 10px; background: linear-gradient(90deg, #eaf1ff, #f3ecff); color: var(--accent); font-size: 13px; font-weight: 600; text-align: left; }
+.update-pill span { margin-left: auto; padding: 2px 8px; border-radius: 6px; background: var(--accent); color: #fff; font-size: 12px; }
+.update-pill + .side-nav.bottom { margin-top: 10px; }
+.version { margin-top: 8px; padding: 0 12px; font-size: 11px; color: #94a3b8; }
+.toggle-line.gap { margin-top: 10px; }
+.version-line { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
+.link.inline { margin: 0 0 0 8px; color: var(--accent); }
+.notes { max-height: 220px; overflow: auto; margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg); font-family: inherit; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }
+.update-progress { margin: 4px 0 10px; }
+.update-progress small { font-size: 12px; color: var(--sub); }
+.dialog-text.small { font-size: 12px; }
+.warn a { color: var(--accent); }
 .dot-on { width: 7px; height: 7px; border-radius: 50%; background: var(--green); margin-left: auto; }
 /* 右侧：细标题条（可拖动）+ 内容 */
 .column { flex: 1; min-width: 0; display: flex; flex-direction: column; }

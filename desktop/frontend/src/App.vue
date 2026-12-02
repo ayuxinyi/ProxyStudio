@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
-import { Activity, CircleHelp, ArrowDown, ArrowUp, Check, Code2, Copy, Ellipsis, FolderOpen, Globe2, History, Layers3, LoaderCircle, Minus, Monitor, Network, Play, Plus, Power, RefreshCw, Settings, Sparkles, Square, Terminal, TriangleAlert, Undo2, X } from 'lucide-vue-next';
-import { api, preview, type Dashboard, type ManagedApp, type Settings as ProxySettings, type Snapshot, type ScopeState, type DetectResult, type ProcessNode, type PlanPreview, type TrafficSession, type DailyTraffic } from './api';
+import { Activity, CircleHelp, Download, Gift, ArrowDown, ArrowUp, Check, Code2, Copy, Ellipsis, FolderOpen, Globe2, History, Layers3, LoaderCircle, Minus, Monitor, Network, Play, Plus, Power, RefreshCw, Settings, Sparkles, Square, Terminal, TriangleAlert, Undo2, X } from 'lucide-vue-next';
+import { api, preview, type Dashboard, type ManagedApp, type Settings as ProxySettings, type Snapshot, type ScopeState, type DetectResult, type Prefs, type UpdateInfo, type ProcessNode, type PlanPreview, type TrafficSession, type DailyTraffic } from './api';
 
 /* ---------- 窗口（无边框，自绘标题栏） ---------- */
-type WailsRuntime = { WindowMinimise(): void; WindowToggleMaximise(): void; WindowIsMaximised(): Promise<boolean>; Quit(): void };
+type WailsRuntime = { WindowMinimise(): void; WindowToggleMaximise(): void; WindowIsMaximised(): Promise<boolean>; Quit(): void; BrowserOpenURL(url: string): void; EventsOn(name: string, cb: (data: any) => void): () => void };
 const win = (window as unknown as { runtime?: WailsRuntime }).runtime;
 const maximised = ref(false);
 async function syncMax() { if (win) try { maximised.value = await win.WindowIsMaximised(); } catch { /* ignore */ } }
@@ -143,7 +143,7 @@ const processPlan = ref<{ preview: PlanPreview; force: boolean; message?: string
 const filteredPrograms = computed(() => runningPrograms.value.filter(p => `${p.name} ${p.title} ${p.path}`.toLowerCase().includes(runningSearch.value.toLowerCase())));
 const confirmDelete = ref<ManagedApp>();
 const showBackups = ref(false);
-const anyDialog = computed(() => !!(editor.value || runningPicker.value || processPlan.value || confirmDelete.value || showBackups.value));
+const anyDialog = computed(() => !!(editor.value || runningPicker.value || processPlan.value || confirmDelete.value || showBackups.value || showSettings.value || showUpdate.value));
 
 function addApp() {
   void run('add', async () => {
@@ -198,7 +198,7 @@ function restore(s: Snapshot) {
 }
 function dismiss() {
   if (busy.value) return;
-  editor.value = undefined; runningPicker.value = false; processPlan.value = undefined; confirmDelete.value = undefined; showBackups.value = false;
+  editor.value = undefined; runningPicker.value = false; processPlan.value = undefined; confirmDelete.value = undefined; showBackups.value = false; showSettings.value = false; if (!installing.value) showUpdate.value = false;
 }
 
 /* ---------- 流量 ---------- */
@@ -236,12 +236,45 @@ const recentLogs = computed(() => traffic.value.flatMap(s => s.logs.map(l => ({ 
 function bytes(n: number) { if (n >= 1073741824) return `${(n / 1073741824).toFixed(2)} GB`; if (n >= 1048576) return `${(n / 1048576).toFixed(1)} MB`; if (n >= 1024) return `${(n / 1024).toFixed(0)} KB`; return `${n.toFixed(0)} B`; }
 function date(v?: string) { return v ? new Date(v).toLocaleString('zh-CN', { hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; }
 
+/* ---------- 设置 / 自动更新 / 托盘 ---------- */
+const appVersion = ref('');
+const prefs = reactive<Prefs>({ closeToTray: true, autoUpdate: true });
+const showSettings = ref(false), showUpdate = ref(false);
+const update = ref<UpdateInfo>(), checking = ref(false), checkText = ref<{ ok: boolean; text: string }>();
+const installing = ref(false), progress = ref<{ done: number; total: number }>(), updateError = ref('');
+const progressPct = computed(() => progress.value && progress.value.total > 0 ? Math.min(100, Math.round(progress.value.done / progress.value.total * 100)) : 0);
+async function savePrefs() { try { await api.SetPrefs({ ...prefs }); } catch (e) { notify(errText(e), true); } }
+async function checkUpdate(silent = false) {
+  if (checking.value) return; checking.value = true; if (!silent) checkText.value = undefined;
+  try {
+    const u = await api.CheckUpdate(); update.value = u;
+    if (!silent) checkText.value = u.available ? { ok: true, text: `发现新版本 v${u.latest}` } : { ok: true, text: `已是最新版本（v${u.current}）` };
+    if (u.available && !silent) { showSettings.value = false; showUpdate.value = true; }
+  } catch (e) { if (!silent) checkText.value = { ok: false, text: errText(e) }; }
+  finally { checking.value = false; }
+}
+function openPage(url: string) { if (win) win.BrowserOpenURL(url); else window.open(url, '_blank'); }
+function installUpdate() {
+  installing.value = true; updateError.value = ''; progress.value = undefined;
+  api.InstallUpdate().catch(e => { updateError.value = errText(e); installing.value = false; });
+}
+watch(proxyOn, v => { void api.SetTrayState(v).catch(() => undefined); }, { immediate: true });
+let updateTimer: ReturnType<typeof setInterval> | undefined;
+const offEvents: (() => void)[] = [];
+
 /* ---------- 生命周期 ---------- */
 let timer: ReturnType<typeof setInterval> | undefined, tick = 0;
 function onKey(e: KeyboardEvent) { if (e.key === 'Escape') { menuFor.value = ''; if (anyDialog.value) dismiss(); } }
 function onClick() { menuFor.value = ''; }
 onMounted(() => {
-  void syncMax(); void refresh().then(() => autoDetect(true)); void refreshTraffic();
+  void syncMax(); void refresh().then(() => autoDetect(true));
+  void api.AppVersion().then(v => { appVersion.value = v; }).catch(() => undefined);
+  void api.GetPrefs().then(p => { Object.assign(prefs, { closeToTray: p.closeToTray, autoUpdate: p.autoUpdate }); if (p.autoUpdate) setTimeout(() => void checkUpdate(true), 4000); }).catch(() => undefined);
+  updateTimer = setInterval(() => { if (prefs.autoUpdate && !update.value?.available) void checkUpdate(true); }, 6 * 3600 * 1000);
+  if (win) {
+    offEvents.push(win.EventsOn('tray:toggle-proxy', () => toggleMaster()));
+    offEvents.push(win.EventsOn('update:progress', d => { progress.value = d; }));
+  } void refreshTraffic();
   document.addEventListener('keydown', onKey); document.addEventListener('click', onClick);
   timer = setInterval(async () => {
     tick++; void refreshTraffic();
@@ -249,7 +282,7 @@ onMounted(() => {
     if (page.value === 'apps' && tick % 3 === 0 && !busy.value) { try { apps.value = await api.ListApps(); } catch { /* ignore */ } }
   }, 2000);
 });
-onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); });
+onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off()); clearInterval(timer); clearTimeout(noticeTimer); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); });
 </script>
 
 <template>
@@ -261,10 +294,13 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.re
         <button :class="{ active: page === 'apps' }" @click="page = 'apps'"><Monitor :size="17" />应用启动<span v-if="apps.some(a => a.PID)" class="dot-on" /></button>
         <button :class="{ active: page === 'traffic' }" @click="page = 'traffic'"><Activity :size="17" />流量统计</button>
       </nav>
+      <button v-if="update?.available" class="update-pill" @click="showUpdate = true"><Gift :size="15" />新版本 v{{ update.latest }}<span>更新</span></button>
       <nav class="side-nav bottom">
         <button :class="{ active: page === 'help' }" @click="page = 'help'"><CircleHelp :size="17" />使用说明</button>
         <button @click="showBackups = true"><History :size="17" />备份与恢复</button>
+        <button @click="showSettings = true; checkText = undefined"><Settings :size="17" />设置</button>
       </nav>
+      <p class="version">v{{ appVersion }}</p>
     </aside>
 
     <div class="column">
@@ -432,7 +468,7 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.re
           <details>
             <summary>Antigravity（反重力）、Cursor、Claude 等登录不了？</summary>
             <ul>
-              <li>这类软件很多不读系统代理。到「应用启动」添加它，<b>用这里的「启动」按钮打开</b>（先把已打开的窗口关掉）。</li>
+              <li>这类软件很多不读系统代理，要<b>用 ProxyStudio 来启动</b>。小技巧：先正常打开反重力 →「应用启动」→「从正在运行的添加」→ 点「<b>带代理重启</b>」，路径和参数自动读取，它和后台子进程都会走代理，不会漏。</li><li>自己重新启动时，一定要先<b>完全关掉</b>（含托盘图标）。这类软件只允许开一个，旧的还在后台的话代理不会生效。</li>
               <li>登录时会跳到浏览器，浏览器那一步也要能访问 Google，确保「系统代理」是开着的。</li>
               <li>还不行：检查节点地区，Google / Anthropic 的服务<b>不支持香港等地区节点</b>，换成美国、日本、新加坡等节点。</li>
               <li>终极办法：在 v2rayN / Clash 里开启 <b>TUN 模式</b>（虚拟网卡），可让所有程序强制走代理。</li>
@@ -456,6 +492,13 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.re
             <summary>突然全部断网了？</summary>
             <ul>
               <li>多半是 <b>v2rayN / Clash 被关掉了，但代理开关还开着</b>。点一下大按钮关闭代理，或重新打开代理软件。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>点 × 之后软件去哪了？</summary>
+            <ul>
+              <li>默认最小化到右下角托盘继续运行：单击托盘图标打开，右键可以快速开关代理或退出。</li>
+              <li>不想这样可以在左下角「设置」里关掉「关闭窗口时最小化到托盘」。</li>
             </ul>
           </details>
           <details>
@@ -540,6 +583,39 @@ onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.re
         <div class="dialog-head"><h2>移除 {{ confirmDelete.Name }}？</h2></div>
         <p class="dialog-text">只从列表里移除，不会删除程序文件。</p>
         <div class="dialog-actions"><button class="btn" @click="dismiss">取消</button><button class="btn danger" :disabled="busy" @click="deleteApp">移除</button></div>
+      </section>
+    </div>
+
+    <!-- 设置 -->
+    <div v-if="showSettings" class="backdrop" @click.self="dismiss">
+      <section class="dialog">
+        <div class="dialog-head"><h2>设置</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
+        <label class="toggle-line"><span><strong>关闭窗口时最小化到托盘</strong><small>点 × 后在右下角托盘继续运行；右键托盘图标可退出</small></span><input v-model="prefs.closeToTray" type="checkbox" class="sw" @change="savePrefs"></label>
+        <label class="toggle-line gap"><span><strong>自动检查更新</strong><small>启动时检查 GitHub 上的新版本，有更新会在左下角提示</small></span><input v-model="prefs.autoUpdate" type="checkbox" class="sw" @change="savePrefs"></label>
+        <div class="version-line">
+          <span>当前版本 <strong>v{{ appVersion }}</strong></span>
+          <button class="btn" :disabled="checking" @click="checkUpdate()"><LoaderCircle v-if="checking" :size="14" class="spin" /><RefreshCw v-else :size="14" />检查更新</button>
+        </div>
+        <p v-if="checkText" class="probe" :class="{ bad: !checkText.ok }">{{ checkText.text }}<button v-if="update?.available" class="link inline" @click="showSettings = false; showUpdate = true">查看</button></p>
+      </section>
+    </div>
+
+    <!-- 更新 -->
+    <div v-if="showUpdate && update" class="backdrop" @click.self="dismiss">
+      <section class="dialog">
+        <div class="dialog-head"><h2>发现新版本 v{{ update.latest }}</h2><button class="icon" :disabled="installing" @click="dismiss"><X :size="18" /></button></div>
+        <p class="dialog-text">当前 v{{ update.current }}<template v-if="update.size"> · 下载约 {{ bytes(update.size) }}</template></p>
+        <pre v-if="update.notes" class="notes">{{ update.notes }}</pre>
+        <div v-if="installing" class="update-progress">
+          <div class="bar"><span :style="{ width: progressPct + '%' }" /></div>
+          <small>{{ progress && progress.total > 0 && progressPct >= 100 ? '下载完成，正在重启…' : progress ? `正在下载 ${progressPct}%` : '正在连接…' }}</small>
+        </div>
+        <p v-if="updateError" class="warn">{{ updateError }}<br><button class="link inline" @click="openPage(update.page)">去 GitHub 手动下载</button></p>
+        <p v-else class="dialog-text small">会自动下载、校验并重启，代理设置不受影响。开启了「统计流量」的应用会短暂断网。</p>
+        <div class="dialog-actions">
+          <button class="btn" :disabled="installing" @click="dismiss">以后再说</button>
+          <button class="btn primary" :disabled="installing" @click="installUpdate"><LoaderCircle v-if="installing" :size="15" class="spin" /><Download v-else :size="15" />{{ installing ? '更新中…' : '立即更新' }}</button>
+        </div>
       </section>
     </div>
 

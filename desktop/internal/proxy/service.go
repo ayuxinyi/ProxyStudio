@@ -181,6 +181,9 @@ func (s *Service) settings() (Settings, error) {
 	}
 	return v, validateSettings(v)
 }
+
+// Settings returns the saved proxy endpoints (defaults when nothing is saved yet).
+func (s *Service) Settings() (Settings, error) { return s.settings() }
 func (s *Service) SaveSettings(v Settings) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()

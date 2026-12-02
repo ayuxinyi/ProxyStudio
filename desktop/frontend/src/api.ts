@@ -18,7 +18,15 @@ export interface PlanPreview { token: string; action: string; name: string; node
 export interface ProcessOutcome { message: string; pid: number; needsForce: boolean; next?: PlanPreview }
 export interface DetectedPort { software: string; process: string; pid: number; port: number; http: boolean; socks: boolean; internet: boolean; latencyMs: number }
 export interface DetectResult { found: boolean; software: string; http: string; socks: string; internet: boolean; latencyMs: number; message: string; candidates: DetectedPort[] }
+export interface Prefs { closeToTray: boolean; autoUpdate: boolean; trayHintShown?: boolean }
+export interface UpdateInfo { current: string; latest: string; available: boolean; notes: string; page: string; size: number }
 interface Backend {
+ AppVersion(): Promise<string>;
+ CheckUpdate(): Promise<UpdateInfo>;
+ InstallUpdate(): Promise<void>;
+ GetPrefs(): Promise<Prefs>;
+ SetPrefs(p: Prefs): Promise<void>;
+ SetTrayState(on: boolean): Promise<void>;
  DetectProxy(): Promise<DetectResult>;
  DetectMode(path: string): Promise<ModeDecision>;
  TrafficHistory(start:string,end:string): Promise<HistoryResult>;
@@ -52,6 +60,12 @@ const sample: Dashboard = {
   httpReachable: true, socksReachable: true, updatedAt: new Date().toISOString(), dataDir: '桌面版自动读取原 data 目录',
 };
 export const api: Backend = window.go?.main?.App ?? {
+  AppVersion: async () => 'preview',
+  CheckUpdate: async () => ({ current: 'preview', latest: '', available: false, notes: '', page: '', size: 0 }),
+  InstallUpdate: unavailable,
+  GetPrefs: async () => ({ closeToTray: true, autoUpdate: true }),
+  SetPrefs: async () => {},
+  SetTrayState: async () => {},
   DetectProxy: async () => ({ found: true, software: 'v2rayN', http: '127.0.0.1:7897', socks: '127.0.0.1:7897', internet: true, latencyMs: 180, message: '只读预览：示例识别结果', candidates: [] }),
   DetectMode: async () => ({mode:"Env",reason:"只读预览；桌面版会检测程序特征",reliable:false,fingerprint:""}),
   TrafficHistory: async () => ({rows:[],warning:"",timezone:"本地日期"}),
