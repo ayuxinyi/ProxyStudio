@@ -1,0 +1,9 @@
+# 本地数据（含代理配置备份、应用列表、流量记录）
+data/
+.diagnostics/
+# 构建产物与临时文件
+*.exe
+*.bak
+node_modules/
+desktop/build/icon-preview.png
+tests/*.png

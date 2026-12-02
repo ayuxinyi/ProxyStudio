@@ -1,0 +1,12 @@
+const task=await taskSpace(2),page=task.page('p1');
+await page.click('loc=role:button[name="本月"]');
+await page.waitForFunction(()=>document.querySelector('.history-totals')?.textContent.includes('132.08 MB'));
+console.log(await page.screenshot({path:'D:/work_xl/demo/代理管理/tests/history-v34-desktop.png'}));
+await page.selectOption('select[aria-label="筛选统计应用"]',{value:'magpie'});
+await page.waitForFunction(()=>document.querySelector('.history-totals')?.textContent.includes('91.08 MB'));
+await page.click('button[aria-label="2026-10-18 12.40 MB"]');
+await page.waitForFunction(()=>document.querySelector('.history-totals')?.textContent.includes('12.40 MB'));
+console.log(await page.evaluate(()=>({from:document.querySelector('input[aria-label="开始日期"]').value,to:document.querySelector('input[aria-label="结束日期"]').value,total:document.querySelector('.history-totals').textContent,overflow:document.documentElement.scrollWidth>innerWidth})));
+await page.cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+console.log(await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth})));
+console.log(await page.screenshot({path:'D:/work_xl/demo/代理管理/tests/history-v34-mobile.png'}));

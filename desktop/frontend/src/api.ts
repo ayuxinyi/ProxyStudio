@@ -1,0 +1,72 @@
+export interface Value { exists: boolean; items: string[] | null; kind?: string }
+export interface ScopeState { id: string; readable: boolean; error?: string; values: Record<string, Value> }
+export interface Settings { http: string; socks: string; preset: string }
+export interface Dashboard { scopes: ScopeState[]; settings: Settings; httpReachable: boolean; socksReachable: boolean; updatedAt: string; dataDir: string }
+export interface Result { scope: string; success: boolean; message: string }
+export interface Report { backup: string; results: Result[] }
+export interface Snapshot { id: string; createdAt: string; legacy: boolean }
+export interface ProbeResult { endpoint: string; target: string; success: boolean; message: string; durationMs: number; checkedAt: string }
+export interface TrafficLog { id: number; started: string; method: string; target: string; status: string; upload: number; download: number; durationMs: number }
+export interface TrafficSession { appId: string; name: string; endpoint: string; upstream: string; started: string; open: boolean; active: number; requests: number; upload: number; download: number; logs: TrafficLog[] }
+export interface ModeDecision { mode: string; reason: string; reliable: boolean; fingerprint: string }
+export interface DailyTraffic { date: string; appId: string; name: string; upload: number; download: number }
+export interface HistoryResult { rows: DailyTraffic[]; warning: string; timezone: string }
+export interface ManagedApp { ModeHint?: ModeDecision; Monitor?: boolean; Launch?: { upstream?: Settings; settings: Settings; mode: string; modeReason?: string; startedAt: string }; Id: string; Name: string; Path: string; Arguments: string; Mode: string; PID?: number; ProcessCount?: number }
+export interface ProcessNode { pid: number; parentPid: number; birth: string; path: string; name: string; title: string; depth: number }
+export interface ProcessTree { nodes: ProcessNode[]; tracked: boolean; note: string }
+export interface PlanPreview { token: string; action: string; name: string; nodes: ProcessNode[]; expiresAt: string }
+export interface ProcessOutcome { message: string; pid: number; needsForce: boolean; next?: PlanPreview }
+export interface DetectedPort { software: string; process: string; pid: number; port: number; http: boolean; socks: boolean; internet: boolean; latencyMs: number }
+export interface DetectResult { found: boolean; software: string; http: string; socks: string; internet: boolean; latencyMs: number; message: string; candidates: DetectedPort[] }
+interface Backend {
+ DetectProxy(): Promise<DetectResult>;
+ DetectMode(path: string): Promise<ModeDecision>;
+ TrafficHistory(start:string,end:string): Promise<HistoryResult>;
+ Traffic(): Promise<TrafficSession[]>;
+  TestHTTPProxy(settings: Settings): Promise<ProbeResult>;
+  Dashboard(): Promise<Dashboard>; SaveSettings(value: Settings): Promise<void>;
+  Apply(ids: string[], enabled: boolean, settings: Settings): Promise<Report>;
+  ListSnapshots(): Promise<Snapshot[]>; Restore(id: string): Promise<Report>;
+  ListApps(): Promise<ManagedApp[]>; SaveApp(app: ManagedApp): Promise<string>;
+  DeleteApp(id: string): Promise<void>; StartApp(id: string, settings: Settings): Promise<number>;
+  PickExecutable(): Promise<string>;
+  ListRunningPrograms(): Promise<ProcessNode[]>;
+  ImportRunning(selected: ProcessNode): Promise<ManagedApp>;
+  AppTree(id: string): Promise<ProcessTree>;
+  PrepareRestart(selected: ProcessNode, settings: Settings): Promise<PlanPreview>;
+  PrepareStop(id: string): Promise<PlanPreview>;
+  ExecuteProcessPlan(token: string, force: boolean): Promise<ProcessOutcome>;
+}
+declare global { interface Window { go?: { main?: { App?: Backend } } } }
+export const preview = !window.go?.main?.App;
+const unavailable = async (): Promise<never> => { throw new Error('网页为只读设计预览。请打开桌面版执行真实操作。'); };
+const empty = { exists: false, items: null };
+const text = (s: string): Value => ({ exists: true, items: [s] });
+const sample: Dashboard = {
+  scopes: [
+    { id: 'windows', readable: true, values: { ProxyEnable: text('1'), ProxyServer: text('http=127.0.0.1:7897;https=127.0.0.1:7897'), ProxyOverride: text('<local>;localhost;127.0.0.1'), AutoConfigURL: empty } },
+    { id: 'environment', readable: true, values: { HTTP_PROXY: empty, HTTPS_PROXY: empty, ALL_PROXY: empty, NO_PROXY: empty } },
+    { id: 'git', readable: true, values: { 'http.proxy': text('http://127.0.0.1:7897'), 'https.proxy': text('http://127.0.0.1:7897') } },
+    { id: 'npm', readable: true, values: { proxy: empty, 'https-proxy': empty } },
+  ], settings: { http: '127.0.0.1:7897', socks: '127.0.0.1:7898', preset: 'Clash Verge' },
+  httpReachable: true, socksReachable: true, updatedAt: new Date().toISOString(), dataDir: '桌面版自动读取原 data 目录',
+};
+export const api: Backend = window.go?.main?.App ?? {
+  DetectProxy: async () => ({ found: true, software: 'v2rayN', http: '127.0.0.1:7897', socks: '127.0.0.1:7897', internet: true, latencyMs: 180, message: '只读预览：示例识别结果', candidates: [] }),
+  DetectMode: async () => ({mode:"Env",reason:"只读预览；桌面版会检测程序特征",reliable:false,fingerprint:""}),
+  TrafficHistory: async () => ({rows:[],warning:"",timezone:"本地日期"}),
+  Traffic: async () => [],
+  TestHTTPProxy: unavailable,
+  Dashboard: async () => structuredClone(sample), ListSnapshots: async () => [],
+  ListApps: async () => [
+    { Id: 'preview-shell', Name: 'PowerShell', Path: 'powershell.exe', Arguments: '-NoExit', Mode: 'Env' },
+    { Id: 'preview-code', Name: 'Visual Studio Code', Path: 'Code.exe', Arguments: '', Mode: 'Env' },
+  ], SaveSettings: unavailable, Apply: unavailable, Restore: unavailable, SaveApp: unavailable,
+  DeleteApp: unavailable, StartApp: unavailable, PickExecutable: unavailable,
+  ListRunningPrograms: async () => [
+    { pid: 1200, parentPid: 100, birth: '1', path: 'C:\\Apps\\Code.exe', name: 'Visual Studio Code', title: '项目工作区', depth: 0 },
+    { pid: 1300, parentPid: 100, birth: '2', path: 'C:\\Apps\\magpie.exe', name: 'magpie', title: 'magpie', depth: 0 },
+  ],
+  ImportRunning: unavailable, AppTree: async () => ({ nodes: [], tracked: false, note: '只读预览；实际桌面版使用 Windows Job 跟踪后代进程。' }),
+  PrepareRestart: unavailable, PrepareStop: unavailable, ExecuteProcessPlan: unavailable,
+};

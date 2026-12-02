@@ -1,0 +1,561 @@
+<script setup lang="ts">
+import { computed, onMounted, onUnmounted, reactive, ref, watch } from 'vue';
+import { Activity, CircleHelp, ArrowDown, ArrowUp, Check, Code2, Copy, Ellipsis, FolderOpen, Globe2, History, Layers3, LoaderCircle, Minus, Monitor, Network, Play, Plus, Power, RefreshCw, Settings, Sparkles, Square, Terminal, TriangleAlert, Undo2, X } from 'lucide-vue-next';
+import { api, preview, type Dashboard, type ManagedApp, type Settings as ProxySettings, type Snapshot, type ScopeState, type DetectResult, type ProcessNode, type PlanPreview, type TrafficSession, type DailyTraffic } from './api';
+
+/* ---------- 窗口（无边框，自绘标题栏） ---------- */
+type WailsRuntime = { WindowMinimise(): void; WindowToggleMaximise(): void; WindowIsMaximised(): Promise<boolean>; Quit(): void };
+const win = (window as unknown as { runtime?: WailsRuntime }).runtime;
+const maximised = ref(false);
+async function syncMax() { if (win) try { maximised.value = await win.WindowIsMaximised(); } catch { /* ignore */ } }
+function toggleMax() { win?.WindowToggleMaximise(); setTimeout(syncMax, 150); }
+window.addEventListener('resize', () => void syncMax());
+
+/* ---------- 基础状态 ---------- */
+type Page = 'proxy' | 'apps' | 'traffic' | 'help';
+const initialPage = location.hash.slice(1);
+const page = ref<Page>(['apps', 'traffic', 'help'].includes(initialPage) ? initialPage as Page : 'proxy');
+const dashboard = ref<Dashboard>();
+const apps = ref<ManagedApp[]>([]);
+const snapshots = ref<Snapshot[]>([]);
+const loading = ref(false), working = ref(''), initialized = ref(false);
+const busy = computed(() => loading.value || !!working.value);
+const draft = reactive<ProxySettings>({ http: '127.0.0.1:7897', socks: '127.0.0.1:7898', preset: 'Clash Verge' });
+
+const presets = [
+  { name: 'Clash Verge', http: '127.0.0.1:7897', socks: '127.0.0.1:7898' },
+  { name: 'Clash', http: '127.0.0.1:7890', socks: '127.0.0.1:7890' },
+  { name: 'v2rayN', http: '127.0.0.1:10809', socks: '127.0.0.1:10808' },
+  { name: 'Sing-box', http: '127.0.0.1:20808', socks: '127.0.0.1:20808' },
+];
+const scopeInfo: Record<string, { name: string; hint: string; icon: typeof Globe2 }> = {
+  windows: { name: '系统代理', hint: '浏览器和大多数软件', icon: Globe2 },
+  git: { name: 'Git', hint: 'git clone / pull / push', icon: Code2 },
+  npm: { name: 'npm', hint: 'npm install', icon: Layers3 },
+  environment: { name: '命令行', hint: '需重开终端才生效', icon: Terminal },
+};
+const scopeOrder = ['windows', 'git', 'npm', 'environment'];
+
+/* ---------- 提示条（带撤销） ---------- */
+const notice = ref<{ text: string; error: boolean; undo?: string }>();
+let noticeTimer: ReturnType<typeof setTimeout> | undefined;
+function notify(text: string, error = false, undo?: string) {
+  clearTimeout(noticeTimer); notice.value = { text, error, undo };
+  noticeTimer = setTimeout(() => { notice.value = undefined; }, error ? 9000 : undo ? 8000 : 4000);
+}
+function errText(e: unknown) { return String(e instanceof Error ? e.message : e); }
+async function run(tag: string, fn: () => Promise<void>) {
+  if (busy.value) return; working.value = tag;
+  try { await fn(); } catch (e) { notify(errText(e), true); } finally { working.value = ''; }
+}
+
+/* ---------- 读取 ---------- */
+async function load() {
+  const [d, a, s] = await Promise.allSettled([api.Dashboard(), api.ListApps(), api.ListSnapshots()]);
+  if (d.status === 'fulfilled') { dashboard.value = d.value; if (!initialized.value) { Object.assign(draft, d.value.settings); initialized.value = true; } }
+  if (a.status === 'fulfilled') apps.value = a.value;
+  if (s.status === 'fulfilled') snapshots.value = s.value;
+  const bad = [d, a, s].filter((r): r is PromiseRejectedResult => r.status === 'rejected');
+  if (bad.length) notify(bad.map(r => String(r.reason)).join('；'), true);
+}
+async function refresh() { if (busy.value) return; loading.value = true; try { await load(); } finally { loading.value = false; } }
+
+/* ---------- 代理开关 ---------- */
+function isOn(s?: ScopeState) {
+  if (!s?.readable) return false;
+  if (s.id === 'windows') return s.values.ProxyEnable?.items?.[0] === '1';
+  return Object.entries(s.values).some(([k, v]) => k !== 'NO_PROXY' && v.exists && v.items?.some(Boolean));
+}
+const scopes = computed(() => scopeOrder.map(id => dashboard.value?.scopes.find(s => s.id === id)).filter((s): s is ScopeState => !!s));
+const onScopes = computed(() => scopes.value.filter(isOn).map(s => s.id));
+const proxyOn = computed(() => onScopes.value.length > 0);
+const favorites = ref<string[]>(JSON.parse(localStorage.getItem('ps-favorites') || '["windows","git"]'));
+watch(onScopes, v => { if (v.length) { favorites.value = v; localStorage.setItem('ps-favorites', JSON.stringify(v)); } });
+const settingsChanged = computed(() => !!dashboard.value && (draft.http !== dashboard.value.settings.http || draft.socks !== dashboard.value.settings.socks));
+
+async function applyScopes(ids: string[], enabled: boolean) {
+  const report = await api.Apply(ids, enabled, { ...draft });
+  await load();
+  const failed = report.results.filter(r => !r.success);
+  if (failed.length) notify(`${failed.map(r => scopeInfo[r.scope]?.name ?? r.scope).join('、')} 未完成：${failed[0].message}`, true, report.backup);
+  else notify(enabled ? `已开启：${ids.map(i => scopeInfo[i]?.name ?? i).join('、')}${ids.includes('environment') ? '。已打开的终端需关掉重开才生效' : ''}` : '代理已关闭', false, report.backup);
+}
+function toggleMaster() {
+  void run('master', async () => {
+    if (settingsChanged.value) await api.SaveSettings({ ...draft });
+    if (proxyOn.value) await applyScopes(onScopes.value, false);
+    else await applyScopes(favorites.value.length ? favorites.value : ['windows'], true);
+  });
+}
+function toggleScope(s: ScopeState) {
+  if (!s.readable) return;
+  void run(s.id, async () => { await applyScopes([s.id], !isOn(s)); });
+}
+function undo(backup: string) {
+  notice.value = undefined;
+  void run('undo', async () => { await api.Restore(backup); await load(); notify('已撤销，恢复到操作前的状态'); });
+}
+function choosePreset(p: typeof presets[number]) { Object.assign(draft, { http: p.http, socks: p.socks, preset: p.name }); }
+function saveAddress() {
+  void run('save', async () => {
+    await api.SaveSettings({ ...draft });
+    if (proxyOn.value) await applyScopes(onScopes.value, true);
+    else { await load(); notify('代理地址已保存'); }
+  });
+}
+/* 自动识别：按「谁在监听端口」识别代理软件，而不是按端口号猜 */
+const detecting = ref(false), probeText = ref<{ ok: boolean; text: string }>();
+const detected = ref<DetectResult>();
+// 只在 HTTP 端口不一致时提示；SOCKS 只是附带信息
+const detectedDiffers = computed(() => !!detected.value?.found && detected.value.http !== draft.http);
+function useDetected() {
+  const d = detected.value; if (!d?.found) return;
+  Object.assign(draft, { http: d.http, socks: d.socks || '', preset: d.software });
+}
+async function autoDetect(silent = false) {
+  if (detecting.value) return; detecting.value = true; if (!silent) probeText.value = undefined;
+  try {
+    const d = await api.DetectProxy(); detected.value = d;
+    if (silent) return;
+    if (d.found) useDetected();
+    probeText.value = { ok: d.found && d.internet, text: d.message };
+  } catch (e) { if (!silent) probeText.value = { ok: false, text: errText(e) }; }
+  finally { detecting.value = false; }
+}
+const presetNames = presets.map(p => p.name);
+function testCurrent() {
+  if (busy.value || detecting.value) return; detecting.value = true; probeText.value = undefined;
+  api.TestHTTPProxy({ ...draft })
+    .then(r => { probeText.value = { ok: r.success, text: r.success ? `可以上网 · ${r.durationMs} ms` : `连不上：${r.message}` }; })
+    .catch(e => { probeText.value = { ok: false, text: errText(e) }; })
+    .finally(() => { detecting.value = false; });
+}
+async function copyCommand() {
+  const q = (v: string) => v.replace(/'/g, "''");
+  const cmd = `$env:HTTP_PROXY='http://${q(draft.http)}'; $env:HTTPS_PROXY='http://${q(draft.http)}'; $env:ALL_PROXY='${draft.socks ? 'socks5://' + q(draft.socks) : 'http://' + q(draft.http)}'`;
+  try { await navigator.clipboard.writeText(cmd); notify('已复制，粘贴到 PowerShell 即可（仅当前窗口生效）'); } catch { notify('剪贴板不可用', true); }
+}
+
+/* ---------- 应用 ---------- */
+const menuFor = ref(''), editor = ref<ManagedApp>(), launchingId = ref('');
+const runningPicker = ref(false), runningPrograms = ref<ProcessNode[]>([]), runningSearch = ref('');
+const processPlan = ref<{ preview: PlanPreview; force: boolean; message?: string }>();
+const filteredPrograms = computed(() => runningPrograms.value.filter(p => `${p.name} ${p.title} ${p.path}`.toLowerCase().includes(runningSearch.value.toLowerCase())));
+const confirmDelete = ref<ManagedApp>();
+const showBackups = ref(false);
+const anyDialog = computed(() => !!(editor.value || runningPicker.value || processPlan.value || confirmDelete.value || showBackups.value));
+
+function addApp() {
+  void run('add', async () => {
+    const path = await api.PickExecutable(); if (!path) return;
+    const name = path.split(/[\\/]/).pop()?.replace(/\.exe$/i, '') ?? '应用';
+    await api.SaveApp({ Id: '', Name: name, Path: path, Arguments: '', Mode: 'Auto' });
+    apps.value = await api.ListApps(); notify(`已添加 ${name}，点「启动」即可带代理打开`);
+  });
+}
+function startApp(app: ManagedApp) {
+  void run('start', async () => {
+    launchingId.value = app.Id;
+    try { await api.StartApp(app.Id, { ...draft }); apps.value = await api.ListApps(); notify(`${app.Name} 已带代理启动`); }
+    finally { launchingId.value = ''; }
+  });
+}
+function stopApp(app: ManagedApp) { void run('stop', async () => { processPlan.value = { preview: await api.PrepareStop(app.Id), force: false }; }); }
+function executePlan() {
+  const cur = processPlan.value; if (!cur) return;
+  void run('plan', async () => {
+    const out = await api.ExecuteProcessPlan(cur.preview.token, cur.force);
+    if (out.needsForce && out.next) processPlan.value = { preview: out.next, force: true, message: out.message };
+    else { processPlan.value = undefined; notify(out.message); }
+    apps.value = await api.ListApps();
+  });
+}
+function openRunning() {
+  runningPicker.value = true; runningSearch.value = '';
+  void run('running', async () => { runningPrograms.value = await api.ListRunningPrograms(); });
+}
+function importRunning(node: ProcessNode, restart: boolean) {
+  void run('import', async () => {
+    if (restart) { const p = await api.PrepareRestart(node, { ...draft }); runningPicker.value = false; processPlan.value = { preview: p, force: false }; }
+    else { await api.ImportRunning(node); runningPicker.value = false; notify(`已添加 ${node.name}`); }
+    apps.value = await api.ListApps();
+  });
+}
+function editApp(app: ManagedApp) { menuFor.value = ''; editor.value = { ...app }; }
+async function pickForEditor() {
+  try { const p = await api.PickExecutable(); if (p && editor.value) editor.value.Path = p; } catch (e) { notify(errText(e), true); }
+}
+function saveEditor() {
+  const v = editor.value; if (!v) return;
+  void run('save-app', async () => { await api.SaveApp({ ...v }); editor.value = undefined; apps.value = await api.ListApps(); notify('已保存，下次启动生效'); });
+}
+function deleteApp() {
+  const app = confirmDelete.value; if (!app) return;
+  void run('delete', async () => { await api.DeleteApp(app.Id); confirmDelete.value = undefined; apps.value = await api.ListApps(); notify(`已移除 ${app.Name}`); });
+}
+function restore(s: Snapshot) {
+  void run('restore', async () => { const r = await api.Restore(s.id); showBackups.value = false; await load(); notify('已恢复到该备份', false, r.backup); });
+}
+function dismiss() {
+  if (busy.value) return;
+  editor.value = undefined; runningPicker.value = false; processPlan.value = undefined; confirmDelete.value = undefined; showBackups.value = false;
+}
+
+/* ---------- 流量 ---------- */
+const traffic = ref<TrafficSession[]>([]);
+const speed = reactive({ up: 0, down: 0 });
+let previous = new Map<string, { up: number; down: number; time: number }>(), trafficBusy = false;
+async function refreshTraffic() {
+  if (trafficBusy) return; trafficBusy = true;
+  try {
+    const values = await api.Traffic(), now = Date.now(); let up = 0, down = 0; const next = new Map<string, { up: number; down: number; time: number }>();
+    for (const s of values) { const k = s.appId + ':' + s.started, l = previous.get(k); if (l && now > l.time) { up += Math.max(0, s.upload - l.up) * 1000 / (now - l.time); down += Math.max(0, s.download - l.down) * 1000 / (now - l.time); } next.set(k, { up: s.upload, down: s.download, time: now }); }
+    previous = next; traffic.value = values; speed.up = up; speed.down = down;
+  } catch { speed.up = 0; speed.down = 0; } finally { trafficBusy = false; }
+}
+function dayKey(d: Date) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
+const range = ref<'today' | 'week' | 'month'>('today');
+const dailyRows = ref<DailyTraffic[]>([]), historyWarning = ref('');
+async function refreshHistory() {
+  const now = new Date(), end = dayKey(now); let start = end;
+  if (range.value === 'week') { const d = new Date(); d.setDate(d.getDate() - 6); start = dayKey(d); }
+  if (range.value === 'month') start = end.slice(0, 7) + '-01';
+  try { const r = await api.TrafficHistory(start, end); dailyRows.value = r.rows; historyWarning.value = r.warning; }
+  catch (e) { dailyRows.value = []; historyWarning.value = errText(e); }
+}
+watch(range, () => void refreshHistory());
+watch(page, v => { if (v === 'traffic') void refreshHistory(); });
+const ranking = computed(() => {
+  const m = new Map<string, { id: string; name: string; up: number; down: number }>();
+  for (const r of dailyRows.value) { const v = m.get(r.appId) ?? { id: r.appId, name: r.name, up: 0, down: 0 }; v.up += r.upload; v.down += r.download; m.set(r.appId, v); }
+  return [...m.values()].sort((a, b) => (b.up + b.down) - (a.up + a.down));
+});
+const total = computed(() => ranking.value.reduce((t, r) => t + r.up + r.down, 0));
+const liveOpen = computed(() => traffic.value.some(s => s.open));
+const recentLogs = computed(() => traffic.value.flatMap(s => s.logs.map(l => ({ ...l, app: s.name, key: s.appId + s.started + l.id }))).sort((a, b) => Date.parse(b.started) - Date.parse(a.started)).slice(0, 50));
+function bytes(n: number) { if (n >= 1073741824) return `${(n / 1073741824).toFixed(2)} GB`; if (n >= 1048576) return `${(n / 1048576).toFixed(1)} MB`; if (n >= 1024) return `${(n / 1024).toFixed(0)} KB`; return `${n.toFixed(0)} B`; }
+function date(v?: string) { return v ? new Date(v).toLocaleString('zh-CN', { hour12: false, month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'; }
+
+/* ---------- 生命周期 ---------- */
+let timer: ReturnType<typeof setInterval> | undefined, tick = 0;
+function onKey(e: KeyboardEvent) { if (e.key === 'Escape') { menuFor.value = ''; if (anyDialog.value) dismiss(); } }
+function onClick() { menuFor.value = ''; }
+onMounted(() => {
+  void syncMax(); void refresh().then(() => autoDetect(true)); void refreshTraffic();
+  document.addEventListener('keydown', onKey); document.addEventListener('click', onClick);
+  timer = setInterval(async () => {
+    tick++; void refreshTraffic();
+    if (page.value === 'traffic' && tick % 5 === 0) void refreshHistory();
+    if (page.value === 'apps' && tick % 3 === 0 && !busy.value) { try { apps.value = await api.ListApps(); } catch { /* ignore */ } }
+  }, 2000);
+});
+onUnmounted(() => { clearInterval(timer); clearTimeout(noticeTimer); document.removeEventListener('keydown', onKey); document.removeEventListener('click', onClick); });
+</script>
+
+<template>
+  <div class="shell">
+    <aside class="sidebar" :inert="anyDialog">
+      <div class="brand"><span class="logo"><Network :size="18" /></span>ProxyStudio</div>
+      <nav class="side-nav">
+        <button :class="{ active: page === 'proxy' }" @click="page = 'proxy'"><Power :size="17" />代理开关<span v-if="proxyOn" class="dot-on" /></button>
+        <button :class="{ active: page === 'apps' }" @click="page = 'apps'"><Monitor :size="17" />应用启动<span v-if="apps.some(a => a.PID)" class="dot-on" /></button>
+        <button :class="{ active: page === 'traffic' }" @click="page = 'traffic'"><Activity :size="17" />流量统计</button>
+      </nav>
+      <nav class="side-nav bottom">
+        <button :class="{ active: page === 'help' }" @click="page = 'help'"><CircleHelp :size="17" />使用说明</button>
+        <button @click="showBackups = true"><History :size="17" />备份与恢复</button>
+      </nav>
+    </aside>
+
+    <div class="column">
+      <header class="titlebar">
+        <span class="title" />
+        <button class="icon" title="刷新状态" :disabled="busy || !!anyDialog" @click="refresh"><RefreshCw :size="15" :class="{ spin: loading }" /></button>
+        <div v-if="win" class="win-controls">
+          <button title="最小化" @click="win.WindowMinimise()"><Minus :size="16" /></button>
+          <button :title="maximised ? '还原' : '最大化'" @click="toggleMax"><Copy v-if="maximised" :size="13" class="flip" /><Square v-else :size="13" /></button>
+          <button class="close" title="关闭" @click="win.Quit()"><X :size="17" /></button>
+        </div>
+      </header>
+      <div v-if="preview" class="preview-bar">网页预览模式 · 示例数据，真实操作请使用桌面版</div>
+
+    <main :inert="anyDialog">
+      <!-- ============ 代理 ============ -->
+      <section v-if="page === 'proxy'" class="page proxy-page">
+        <div class="hero" :class="{ on: proxyOn }">
+          <button class="power" :disabled="busy || !dashboard" :aria-pressed="proxyOn" @click="toggleMaster">
+            <LoaderCircle v-if="working === 'master'" :size="44" class="spin" />
+            <Power v-else :size="44" />
+          </button>
+          <h1>{{ !dashboard ? '正在读取…' : proxyOn ? '代理已开启' : '代理已关闭' }}</h1>
+          <p class="hero-sub">{{ proxyOn ? `正在使用 ${detected?.found && detected.http === dashboard?.settings.http ? detected.software + ' · ' : ''}${dashboard?.settings.http}` : '点一下按钮开启' }}</p>
+          <p class="hero-port" :class="{ bad: dashboard && !dashboard.httpReachable }">
+            <span class="dot" />{{ !dashboard ? '' : dashboard.httpReachable ? '代理软件运行中' : '没检测到代理软件，请先打开 Clash / v2rayN' }}
+          </p>
+        </div>
+
+        <h2 class="label">哪些地方走代理 <small>点卡片单独开关</small></h2>
+        <div class="scope-grid">
+          <button v-for="s in scopes" :key="s.id" class="scope" :class="{ on: isOn(s), broken: !s.readable }" :disabled="busy || !s.readable" :title="s.error" @click="toggleScope(s)">
+            <span class="scope-icon"><component :is="scopeInfo[s.id].icon" :size="20" /></span>
+            <span class="scope-text"><strong>{{ scopeInfo[s.id].name }}</strong><small>{{ !s.readable ? '读取失败' : scopeInfo[s.id].hint }}</small></span>
+            <LoaderCircle v-if="working === s.id" :size="18" class="spin" />
+            <span v-else class="switch" :class="{ on: isOn(s) }"><span /></span>
+          </button>
+        </div>
+
+        <button class="link" @click="page = 'help'"><CircleHelp :size="14" />开了还是不生效？命令行、Antigravity 登录不了等问题看这里</button>
+
+        <h2 class="label">代理地址 <small>选你用的代理软件</small></h2>
+        <div class="card address">
+          <div class="chips">
+            <button v-if="draft.preset && !presetNames.includes(draft.preset) && draft.preset !== '自定义'" class="chip active">{{ draft.preset }}</button>
+            <button v-for="p in presets" :key="p.name" class="chip" :class="{ active: draft.preset === p.name }" :disabled="busy" @click="choosePreset(p)">{{ p.name }}</button>
+            <button class="chip ghost" :disabled="busy || detecting" @click="autoDetect()"><LoaderCircle v-if="detecting" :size="14" class="spin" /><Sparkles v-else :size="14" />自动识别</button>
+          </div>
+          <div v-if="detectedDiffers" class="detect-tip">
+            <Sparkles :size="15" /><span>检测到 <strong>{{ detected!.software }}</strong> 正在运行，端口 {{ detected!.http }}</span>
+            <button class="btn primary" :disabled="busy" @click="useDetected">用它</button>
+          </div>
+          <div class="addr-row">
+            <label><span>HTTP</span><input v-model.trim="draft.http" spellcheck="false" placeholder="127.0.0.1:7897" :disabled="busy" @input="draft.preset = '自定义'"></label>
+            <label><span>SOCKS5</span><input v-model.trim="draft.socks" spellcheck="false" placeholder="可不填" :disabled="busy" @input="draft.preset = '自定义'"></label>
+            <button class="btn" :disabled="busy || detecting || preview" @click="testCurrent">测试</button>
+            <button v-if="settingsChanged" class="btn primary" :disabled="busy" @click="saveAddress"><Check :size="15" />{{ proxyOn ? '保存并生效' : '保存' }}</button>
+          </div>
+          <p v-if="probeText" class="probe" :class="{ bad: !probeText.ok }">{{ probeText.text }}</p>
+        </div>
+
+        <button class="link" @click="copyCommand"><Copy :size="14" />只想让当前终端走代理？复制 PowerShell 命令</button>
+      </section>
+
+      <!-- ============ 应用 ============ -->
+      <section v-else-if="page === 'apps'" class="page">
+        <div class="page-head">
+          <div><h1>带代理启动应用</h1><p>不改系统设置，只让这个应用走代理</p></div>
+          <div class="row-gap">
+            <button class="btn" :disabled="busy" @click="openRunning"><Monitor :size="15" />从正在运行的添加</button>
+            <button class="btn primary" :disabled="busy" @click="addApp"><Plus :size="16" />添加应用</button>
+          </div>
+        </div>
+        <div v-if="apps.length" class="app-list">
+          <div v-for="app in apps" :key="app.Id" class="app" :class="{ running: !!app.PID }">
+            <span class="app-icon">{{ app.Name.slice(0, 1).toUpperCase() }}</span>
+            <div class="app-info">
+              <strong>{{ app.Name }}</strong>
+              <small v-if="app.PID" class="ok"><span class="dot" />运行中 · 已走代理 {{ app.Launch?.upstream?.http ?? app.Launch?.settings.http }}</small>
+              <small v-else>未运行</small>
+            </div>
+            <button v-if="app.PID" class="btn" :disabled="busy" @click="stopApp(app)"><Square :size="13" />停止</button>
+            <button v-else class="btn primary" :disabled="busy" @click="startApp(app)"><LoaderCircle v-if="launchingId === app.Id" :size="14" class="spin" /><Play v-else :size="14" />启动</button>
+            <div class="menu-wrap" @click.stop>
+              <button class="icon" :aria-label="`${app.Name} 更多`" @click="menuFor = menuFor === app.Id ? '' : app.Id"><Ellipsis :size="18" /></button>
+              <div v-if="menuFor === app.Id" class="menu">
+                <button @click="editApp(app)"><Settings :size="14" />设置</button>
+                <button :disabled="!!app.PID" @click="menuFor = ''; confirmDelete = app"><X :size="14" />移除</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div v-else class="empty">
+          <Terminal :size="34" />
+          <h3>还没有应用</h3>
+          <p>添加一个 .exe，以后点「启动」就能让它走代理</p>
+          <button class="btn primary" :disabled="busy" @click="addApp"><Plus :size="16" />添加应用</button>
+        </div>
+      </section>
+
+      <!-- ============ 流量 ============ -->
+      <section v-else-if="page === 'traffic'" class="page">
+        <div class="page-head">
+          <div><h1>流量统计</h1><p>只统计开启了「统计流量」的应用</p></div>
+          <div class="seg">
+            <button :class="{ active: range === 'today' }" @click="range = 'today'">今天</button>
+            <button :class="{ active: range === 'week' }" @click="range = 'week'">近 7 天</button>
+            <button :class="{ active: range === 'month' }" @click="range = 'month'">本月</button>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="card stat"><span>总用量</span><strong>{{ bytes(total) }}</strong></div>
+          <div class="card stat"><span><ArrowUp :size="13" />实时上传</span><strong>{{ liveOpen ? bytes(speed.up) + '/s' : '—' }}</strong></div>
+          <div class="card stat"><span><ArrowDown :size="13" />实时下载</span><strong>{{ liveOpen ? bytes(speed.down) + '/s' : '—' }}</strong></div>
+        </div>
+        <p v-if="historyWarning" class="warn">{{ historyWarning }}</p>
+        <div class="card">
+          <div v-for="r in ranking" :key="r.id" class="rank">
+            <div class="rank-top"><strong>{{ r.name }}</strong><span>{{ bytes(r.up + r.down) }}</span></div>
+            <div class="bar"><span :style="{ width: ((r.up + r.down) / Math.max(1, total) * 100) + '%' }" /></div>
+            <small>↑ {{ bytes(r.up) }} · ↓ {{ bytes(r.down) }}</small>
+          </div>
+          <div v-if="!ranking.length" class="empty small">
+            <Activity :size="28" />
+            <p>这段时间没有记录。<br>在「应用启动」→ 应用的「⋯ 设置」里打开「统计流量」，重新启动后就有数据了。</p>
+            <button class="btn" @click="page = 'apps'">去应用页</button>
+          </div>
+        </div>
+        <details v-if="recentLogs.length" class="more">
+          <summary>最近连接（{{ recentLogs.length }}）</summary>
+          <div class="logs">
+            <div v-for="l in recentLogs" :key="l.key" class="log"><span>{{ date(l.started) }}</span><span>{{ l.app }}</span><span class="target" :title="l.target">{{ l.target }}</span><span>{{ bytes(l.upload + l.download) }}</span></div>
+          </div>
+        </details>
+      </section>
+
+      <!-- ============ 使用说明 ============ -->
+      <section v-else class="page help">
+        <div class="page-head"><div><h1>使用说明</h1><p>一分钟看懂这个软件能做什么</p></div></div>
+
+        <div class="card help-intro">
+          <p><strong>ProxyStudio 本身不提供代理</strong>，它是代理软件（v2rayN、Clash 等）的「开关面板」：帮你把代理端口一键填到电脑的各个地方，省去手动改设置。</p>
+          <p class="sub">请先打开 v2rayN / Clash 并连上节点，再来这里开关。</p>
+        </div>
+
+        <h2 class="label">能做什么</h2>
+        <div class="feature-grid">
+          <div class="card feature"><span class="scope-icon"><Power :size="18" /></span><div><strong>一键开关代理</strong><p>系统代理、Git、npm、命令行，可以全部开，也可以只开其中几个。</p></div></div>
+          <div class="card feature"><span class="scope-icon"><Monitor :size="18" /></span><div><strong>单独给某个软件走代理</strong><p>不改系统设置，只让指定程序（如 Antigravity、Cursor）带着代理启动。</p></div></div>
+          <div class="card feature"><span class="scope-icon"><Sparkles :size="18" /></span><div><strong>自动识别代理软件</strong><p>自动找出正在运行的 v2rayN / Clash 及其端口，不用自己查。</p></div></div>
+          <div class="card feature"><span class="scope-icon"><Undo2 :size="18" /></span><div><strong>改坏了能撤销</strong><p>每次修改前自动备份，可一键撤销或恢复到任意一次之前的状态。</p></div></div>
+        </div>
+
+        <h2 class="label">常见问题</h2>
+        <div class="faq">
+          <details open>
+            <summary>开启代理后，命令行还是不生效？</summary>
+            <ul>
+              <li><b>已经打开的终端不会生效</b>：开启「命令行」后，要把终端（包括 VS Code、IDEA 里的终端）<b>完全关掉再重新打开</b>。</li>
+              <li>只开「系统代理」对命令行<b>无效</b>，命令行工具一般只认「命令行」这一项（环境变量）。</li>
+              <li>不想重开终端：在「代理开关」页底部「复制 PowerShell 命令」，粘贴到当前窗口立即生效。</li>
+              <li><code>ping</code> 永远不走代理，用它测不出代理是否可用，请用 <code>curl -I https://www.google.com</code>。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Antigravity（反重力）、Cursor、Claude 等登录不了？</summary>
+            <ul>
+              <li>这类软件很多不读系统代理。到「应用启动」添加它，<b>用这里的「启动」按钮打开</b>（先把已打开的窗口关掉）。</li>
+              <li>登录时会跳到浏览器，浏览器那一步也要能访问 Google，确保「系统代理」是开着的。</li>
+              <li>还不行：检查节点地区，Google / Anthropic 的服务<b>不支持香港等地区节点</b>，换成美国、日本、新加坡等节点。</li>
+              <li>终极办法：在 v2rayN / Clash 里开启 <b>TUN 模式</b>（虚拟网卡），可让所有程序强制走代理。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>Git 还是很慢 / 连不上 GitHub？</summary>
+            <ul>
+              <li>开启「Git」只对 <code>https://</code> 地址生效；<code>git@github.com:</code> 这种 SSH 地址不走这里的代理。</li>
+              <li>可以把仓库地址改成 https，或在 <code>~/.ssh/config</code> 里单独配置代理。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>浏览器打不开 / 部分网站不走代理？</summary>
+            <ul>
+              <li>Chrome、Edge 使用「系统代理」；Firefox 需在设置里选「使用系统代理设置」。</li>
+              <li>装了 SwitchyOmega 等代理插件时，以插件设置为准。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>突然全部断网了？</summary>
+            <ul>
+              <li>多半是 <b>v2rayN / Clash 被关掉了，但代理开关还开着</b>。点一下大按钮关闭代理，或重新打开代理软件。</li>
+            </ul>
+          </details>
+          <details>
+            <summary>关掉 ProxyStudio，代理还在吗？</summary>
+            <ul>
+              <li>在。这里的开关是写进系统设置的，关掉本软件不会影响；想关闭代理请点大按钮。</li>
+              <li>例外：开启了「统计流量」的应用，流量要经过本软件转发，关掉本软件这些应用会断网。</li>
+            </ul>
+          </details>
+        </div>
+      </section>
+    </main>
+    </div>
+
+    <!-- 提示条 -->
+    <Transition name="toast">
+      <div v-if="notice" class="toast" :class="{ error: notice.error }" role="status">
+        <TriangleAlert v-if="notice.error" :size="16" /><Check v-else :size="16" />
+        <span>{{ notice.text }}</span>
+        <button v-if="notice.undo" class="toast-undo" :disabled="busy" @click="undo(notice.undo)"><Undo2 :size="14" />撤销</button>
+        <button class="icon" aria-label="关闭" @click="notice = undefined"><X :size="14" /></button>
+      </div>
+    </Transition>
+
+    <!-- 应用设置 -->
+    <div v-if="editor" class="backdrop" @click.self="dismiss">
+      <form class="dialog" @submit.prevent="saveEditor">
+        <div class="dialog-head"><h2>应用设置</h2><button type="button" class="icon" @click="dismiss"><X :size="18" /></button></div>
+        <label class="field"><span>名称</span><input v-model.trim="editor.Name" required :disabled="busy"></label>
+        <label class="field"><span>程序位置</span><span class="path"><input v-model.trim="editor.Path" required :disabled="busy"><button type="button" class="btn" :disabled="busy" @click="pickForEditor"><FolderOpen :size="15" />浏览</button></span></label>
+        <label class="toggle-line"><span><strong>统计流量</strong><small>可以在「流量」页看用量；关闭本软件时该应用会断网</small></span><input v-model="editor.Monitor" type="checkbox" class="sw" :disabled="busy"></label>
+        <details class="more">
+          <summary>高级选项</summary>
+          <label class="field"><span>代理方式</span>
+            <select v-model="editor.Mode" :disabled="busy">
+              <option value="Auto">自动（推荐）</option>
+              <option value="Env">环境变量 · 终端 / 开发工具</option>
+              <option value="Chromium">浏览器参数 · Chrome / Edge</option>
+              <option value="WebView2">WebView2 · 内嵌网页的桌面应用</option>
+            </select>
+          </label>
+          <label class="field"><span>启动参数</span><input v-model="editor.Arguments" placeholder="一般不用填" :disabled="busy"></label>
+        </details>
+        <div class="dialog-actions"><button type="button" class="btn" @click="dismiss">取消</button><button class="btn primary" :disabled="busy">保存</button></div>
+      </form>
+    </div>
+
+    <!-- 从运行中添加 -->
+    <div v-if="runningPicker" class="backdrop" @click.self="dismiss">
+      <section class="dialog wide">
+        <div class="dialog-head"><h2>选择正在运行的应用</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
+        <input v-model="runningSearch" class="search" placeholder="搜索名称">
+        <div class="pick-list">
+          <div v-for="n in filteredPrograms" :key="`${n.pid}-${n.birth}`" class="pick">
+            <span class="app-icon">{{ n.name.slice(0, 1).toUpperCase() }}</span>
+            <div class="app-info"><strong>{{ n.name }}</strong><small :title="n.path">{{ n.title || n.path }}</small></div>
+            <button class="btn" :disabled="busy" @click="importRunning(n, false)">添加</button>
+            <button class="btn primary" :disabled="busy" @click="importRunning(n, true)">带代理重启</button>
+          </div>
+          <div v-if="!filteredPrograms.length" class="empty small"><p>{{ working === 'running' ? '正在读取…' : '没有找到' }}</p></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 关闭/重启确认 -->
+    <div v-if="processPlan" class="backdrop" @click.self="dismiss">
+      <section class="dialog" role="alertdialog">
+        <div class="dialog-head"><h2>{{ processPlan.force ? '应用没有响应，强制结束？' : processPlan.preview.action === 'restart' ? `重启 ${processPlan.preview.name}？` : `关闭 ${processPlan.preview.name}？` }}</h2></div>
+        <p class="dialog-text">{{ processPlan.force ? '强制结束会丢失未保存的内容。' : processPlan.preview.action === 'restart' ? '会先正常关闭，再带代理重新打开。请先保存好工作。' : '会像点右上角 × 一样正常关闭，请先保存好工作。' }}</p>
+        <p v-if="processPlan.message" class="dialog-text">{{ processPlan.message }}</p>
+        <details class="more"><summary>涉及 {{ processPlan.preview.nodes.length }} 个进程</summary><div class="logs"><div v-for="n in processPlan.preview.nodes" :key="`${n.pid}-${n.birth}`" class="log"><span>PID {{ n.pid }}</span><span class="target">{{ n.name }}</span></div></div></details>
+        <div class="dialog-actions">
+          <button class="btn" :disabled="busy" @click="dismiss">取消</button>
+          <button class="btn" :class="processPlan.force ? 'danger' : 'primary'" :disabled="busy" @click="executePlan"><LoaderCircle v-if="working === 'plan'" :size="15" class="spin" />{{ working === 'plan' ? '等待退出…' : processPlan.force ? '强制结束' : '确定' }}</button>
+        </div>
+      </section>
+    </div>
+
+    <!-- 移除确认 -->
+    <div v-if="confirmDelete" class="backdrop" @click.self="dismiss">
+      <section class="dialog" role="alertdialog">
+        <div class="dialog-head"><h2>移除 {{ confirmDelete.Name }}？</h2></div>
+        <p class="dialog-text">只从列表里移除，不会删除程序文件。</p>
+        <div class="dialog-actions"><button class="btn" @click="dismiss">取消</button><button class="btn danger" :disabled="busy" @click="deleteApp">移除</button></div>
+      </section>
+    </div>
+
+    <!-- 备份与恢复 -->
+    <div v-if="showBackups" class="backdrop" @click.self="dismiss">
+      <section class="dialog">
+        <div class="dialog-head"><h2>备份与恢复</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
+        <p class="dialog-text">每次开关代理前都会自动备份，改坏了可以一键恢复。</p>
+        <div class="pick-list">
+          <div v-for="(s, i) in snapshots" :key="s.id" class="pick">
+            <div class="app-info"><strong>{{ date(s.createdAt) }}<em v-if="i === 0">最近</em></strong><small v-if="s.legacy">旧版备份，请用旧版工具恢复</small></div>
+            <button class="btn" :disabled="busy || s.legacy" @click="restore(s)"><Undo2 :size="14" />恢复</button>
+          </div>
+          <div v-if="!snapshots.length" class="empty small"><p>还没有备份</p></div>
+        </div>
+      </section>
+    </div>
+  </div>
+</template>
