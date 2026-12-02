@@ -185,9 +185,28 @@ function editApp(app: ManagedApp) { menuFor.value = ''; editor.value = { ...app 
 async function pickForEditor() {
   try { const p = await api.PickExecutable(); if (p && editor.value) editor.value.Path = p; } catch (e) { notify(errText(e), true); }
 }
+// 代理方式不再让用户选：一律自动识别，并把所有无害的代理设置都带上
+const kindLabels: Record<string, string> = {
+  Electron: '桌面应用（ChatGPT / Cursor / VS Code 这类），主界面、内置浏览器和后台进程都会走代理',
+  Chromium: '浏览器，整个浏览器都会走代理',
+  WebView2: '内嵌网页的桌面应用，网页部分和程序本身都会走代理',
+  Env: '普通程序 / 命令行工具，会带上代理环境变量',
+};
+const detectedKind = ref<string>(), kindDetecting = ref(false);
+const kindText = computed(() => !editor.value?.Path ? '选好程序后会自动识别类型，无需设置' : kindDetecting.value ? '正在识别程序类型…' : detectedKind.value ? '已自动识别：' + (kindLabels[detectedKind.value] ?? detectedKind.value) : '会自动选择合适的代理方式');
+let kindTimer: ReturnType<typeof setTimeout> | undefined;
+watch(() => editor.value?.Path, path => {
+  clearTimeout(kindTimer); detectedKind.value = undefined;
+  if (!path) return;
+  kindTimer = setTimeout(async () => {
+    kindDetecting.value = true;
+    try { const d = await api.DetectMode(path); if (editor.value?.Path === path) detectedKind.value = d.mode; } catch { /* 识别失败时启动时再判断 */ }
+    finally { kindDetecting.value = false; }
+  }, 300);
+});
 function saveEditor() {
   const v = editor.value; if (!v) return;
-  void run('save-app', async () => { await api.SaveApp({ ...v }); editor.value = undefined; apps.value = await api.ListApps(); notify('已保存，下次启动生效'); });
+  void run('save-app', async () => { await api.SaveApp({ ...v, Mode: 'Auto' }); editor.value = undefined; apps.value = await api.ListApps(); notify('已保存，下次启动生效'); });
 }
 function deleteApp() {
   const app = confirmDelete.value; if (!app) return;
@@ -530,16 +549,9 @@ onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off());
         <label class="field"><span>名称</span><input v-model.trim="editor.Name" required :disabled="busy"></label>
         <label class="field"><span>程序位置</span><span class="path"><input v-model.trim="editor.Path" required :disabled="busy"><button type="button" class="btn" :disabled="busy" @click="pickForEditor"><FolderOpen :size="15" />浏览</button></span></label>
         <label class="toggle-line"><span><strong>统计流量</strong><small>可以在「流量」页看用量；关闭本软件时该应用会断网</small></span><input v-model="editor.Monitor" type="checkbox" class="sw" :disabled="busy"></label>
+        <div class="auto-kind"><Sparkles :size="15" /><span>{{ kindText }}</span></div>
         <details class="more">
           <summary>高级选项</summary>
-          <label class="field"><span>代理方式</span>
-            <select v-model="editor.Mode" :disabled="busy">
-              <option value="Auto">自动（推荐）</option>
-              <option value="Env">环境变量 · 终端 / 开发工具</option>
-              <option value="Chromium">浏览器参数 · Chrome / Edge</option>
-              <option value="WebView2">WebView2 · 内嵌网页的桌面应用</option>
-            </select>
-          </label>
           <label class="field"><span>启动参数</span><input v-model="editor.Arguments" placeholder="一般不用填" :disabled="busy"></label>
         </details>
         <div class="dialog-actions"><button type="button" class="btn" @click="dismiss">取消</button><button class="btn primary" :disabled="busy">保存</button></div>

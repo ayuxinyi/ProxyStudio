@@ -213,7 +213,7 @@ func (a *Apps) load() ([]ManagedApp, error) {
 	}
 	seen := map[string]bool{}
 	for _, app := range apps {
-		if app.ID == "" || app.Path == "" || (app.Mode != "Auto" && app.Mode != "Env" && app.Mode != "Chromium" && app.Mode != "WebView2") || seen[app.ID] {
+		if app.ID == "" || app.Path == "" || !validMode(app.Mode) || seen[app.ID] {
 			return nil, errors.New("应用配置字段无效或 ID 重复")
 		}
 		seen[app.ID] = true
@@ -279,7 +279,7 @@ func (a *Apps) Save(app ManagedApp) (string, error) {
 	if strings.TrimSpace(app.Name) == "" {
 		return "", errors.New("请输入应用名称")
 	}
-	if app.Mode != "Auto" && app.Mode != "Env" && app.Mode != "Chromium" && app.Mode != "WebView2" {
+	if !validMode(app.Mode) {
 		return "", errors.New("启动模式无效")
 	}
 	resolved, err := resolveApp(app.Path)
@@ -337,12 +337,22 @@ func (a *Apps) Delete(id string) error {
 	}
 	return atomicJSON(filepath.Join(a.root, "managed_apps.json"), remaining)
 }
+func validMode(mode string) bool {
+	switch mode {
+	case "Auto", "Env", "Chromium", "WebView2", "Electron":
+		return true
+	}
+	return false
+}
+
+// proxyEnvironment covers command-line tools (HTTP_PROXY...) and Node.js 24+ children
+// (NODE_USE_ENV_PROXY), which otherwise ignore both the system proxy and these variables.
 func proxyEnvironment(settings Settings) []string {
 	env := []string{}
 	for _, entry := range os.Environ() {
 		key := strings.SplitN(entry, "=", 2)[0]
 		switch strings.ToUpper(key) {
-		case "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY":
+		case "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "NODE_USE_ENV_PROXY":
 			continue
 		}
 		env = append(env, entry)
@@ -351,8 +361,25 @@ func proxyEnvironment(settings Settings) []string {
 	if settings.SOCKS != "" {
 		all = "socks5://" + settings.SOCKS
 	}
-	return append(env, "HTTP_PROXY=http://"+settings.HTTP, "HTTPS_PROXY=http://"+settings.HTTP, "ALL_PROXY="+all, "NO_PROXY=localhost,127.0.0.1,::1")
+	return append(env, "HTTP_PROXY=http://"+settings.HTTP, "HTTPS_PROXY=http://"+settings.HTTP, "ALL_PROXY="+all, "NO_PROXY=localhost,127.0.0.1,::1", "NODE_USE_ENV_PROXY=1")
 }
+
+// launchEnvironment injects everything that is harmless for programs that ignore it:
+// proxy variables, the Node switch, and the WebView2 proxy argument for embedded web views.
+// A conflicting inherited WebView2 argument is an error only for apps detected as WebView2.
+func launchEnvironment(mode string, settings Settings) ([]string, error) {
+	env, err := webviewEnvironment(settings)
+	if err == nil {
+		return env, nil
+	}
+	if mode == "WebView2" {
+		return nil, err
+	}
+	return proxyEnvironment(settings), nil
+}
+
+// usesProxyArgument: Chromium browsers and Electron apps read --proxy-server, not HTTP_PROXY.
+func usesProxyArgument(mode string) bool { return mode == "Chromium" || mode == "Electron" }
 
 func webviewEnvironment(settings Settings) ([]string, error) {
 	const key = "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS"
@@ -450,16 +477,11 @@ func (a *Apps) Start(id string, settings Settings) (int, error) {
 	cmd := exec.Command(path)
 	cmd.Dir = filepath.Dir(path)
 	commandLine := syscall.EscapeArg(path) + " " + selected.Arguments
-	if selected.Mode == "Chromium" {
+	if usesProxyArgument(selected.Mode) {
 		commandLine += " " + syscall.EscapeArg("--proxy-server=http://"+settings.HTTP)
-	} else {
-		cmd.Env = proxyEnvironment(settings)
-		if selected.Mode == "WebView2" {
-			cmd.Env, err = webviewEnvironment(settings)
-			if err != nil {
-				return 0, err
-			}
-		}
+	}
+	if cmd.Env, err = launchEnvironment(selected.Mode, settings); err != nil {
+		return 0, err
 	}
 	cmd.SysProcAttr = &syscall.SysProcAttr{CmdLine: commandLine, CreationFlags: windows.CREATE_SUSPENDED}
 	output := &launchOutput{}

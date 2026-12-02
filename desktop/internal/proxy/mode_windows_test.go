@@ -2,6 +2,8 @@ package proxy
 
 import (
 	"os"
+	"path/filepath"
+	"strings"
 	"testing"
 )
 
@@ -28,6 +30,50 @@ func TestAutoModeEvidence(t *testing.T) {
 				t.Fatalf("%+v", d)
 			}
 		})
+	}
+}
+
+func TestElectronDetection(t *testing.T) {
+	flat := t.TempDir() // ChatGPT / Cursor / Antigravity: resources\app.asar beside the exe
+	os.MkdirAll(filepath.Join(flat, "resources"), 0o755)
+	os.WriteFile(filepath.Join(flat, "resources", "app.asar"), []byte("x"), 0o644)
+	nested := t.TempDir() // VS Code: <exe dir>\<hash>\resources\app\package.json
+	os.MkdirAll(filepath.Join(nested, "69047191fc", "resources", "app"), 0o755)
+	os.WriteFile(filepath.Join(nested, "69047191fc", "resources", "app", "package.json"), []byte("{}"), 0o644)
+	plain := t.TempDir()
+	for dir, want := range map[string]string{flat: "Electron", nested: "Electron", plain: "Env"} {
+		if d := classifyMode(filepath.Join(dir, "app.exe"), "", nil, nil); d.Mode != want {
+			t.Errorf("%s: got %+v, want %s", dir, d, want)
+		}
+	}
+	// A real browser keeps its own mode even though it is Chromium-based.
+	if d := classifyMode(filepath.Join(flat, "chrome.exe"), "Google Chrome", nil, nil); d.Mode != "Chromium" {
+		t.Errorf("chrome: %+v", d)
+	}
+}
+
+func TestLaunchEnvironmentCoversEverything(t *testing.T) {
+	t.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "")
+	env, err := launchEnvironment("Electron", config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	joined := strings.Join(env, "\n")
+	for _, want := range []string{"HTTP_PROXY=http://" + config.HTTP, "NODE_USE_ENV_PROXY=1", "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=--proxy-server=http://" + config.HTTP} {
+		if !strings.Contains(joined, want) {
+			t.Errorf("missing %s", want)
+		}
+	}
+	// An inherited conflicting WebView2 flag blocks only WebView2 apps.
+	t.Setenv("WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS", "--no-proxy-server")
+	if _, err := launchEnvironment("Electron", config); err != nil {
+		t.Errorf("electron launch should not fail: %v", err)
+	}
+	if _, err := launchEnvironment("WebView2", config); err == nil {
+		t.Error("webview2 launch should report the conflict")
+	}
+	if !usesProxyArgument("Electron") || !usesProxyArgument("Chromium") || usesProxyArgument("Env") || usesProxyArgument("WebView2") {
+		t.Error("proxy argument selection")
 	}
 }
 

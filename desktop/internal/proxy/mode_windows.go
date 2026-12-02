@@ -84,7 +84,46 @@ func classifyMode(path, product string, imported []string, nodes []ProcessNode) 
 	if want := known[strings.ToLower(filepath.Base(path))]; want != "" && strings.EqualFold(product, want) {
 		return ModeDecision{Mode: "Chromium", Reason: "可执行文件产品信息识别为 " + want, Reliable: true}
 	}
+	if electronApp(path) {
+		return ModeDecision{Mode: "Electron", Reason: "检测到 Electron / Chromium 内核应用（如 ChatGPT、Cursor、Antigravity、VS Code）", Reliable: true}
+	}
 	return ModeDecision{Mode: "Env", Reason: "未找到可靠浏览器特征，使用环境变量；兼容性待验证"}
+}
+
+// electronApp looks for Electron's packaged resources next to the exe, or one folder down
+// (VS Code keeps them in a versioned sub-folder). Only file names are checked; nothing is executed.
+func electronApp(path string) bool {
+	dir := filepath.Dir(path)
+	if dir == "" || dir == "." {
+		return false
+	}
+	has := func(d string) bool {
+		for _, marker := range []string{`resources\app.asar`, `resources\app\package.json`} {
+			if _, err := os.Stat(filepath.Join(d, marker)); err == nil {
+				return true
+			}
+		}
+		return false
+	}
+	if has(dir) {
+		return true
+	}
+	entries, err := os.ReadDir(dir)
+	if err != nil {
+		return false
+	}
+	checked := 0
+	for _, e := range entries {
+		if e.IsDir() && !strings.EqualFold(e.Name(), "resources") {
+			if checked++; checked > 20 {
+				break
+			}
+			if has(filepath.Join(dir, e.Name())) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func DetectMode(path string) (ModeDecision, error) {
@@ -125,6 +164,14 @@ func importedLibraries(path string) (libs []string) {
 }
 
 func resolveMode(app ManagedApp) (ModeDecision, error) {
+	// Older versions let users pick "Env" by hand. Env is now a subset of every launch, so an
+	// Env app that is really Electron / a browser is upgraded to also receive --proxy-server.
+	if app.Mode == "Env" {
+		if d, err := DetectMode(app.Path); err == nil && d.Reliable && usesProxyArgument(d.Mode) {
+			d.Reason = "旧配置为环境变量，自动升级：" + d.Reason
+			return d, nil
+		}
+	}
 	if app.Mode != "Auto" {
 		return ModeDecision{Mode: app.Mode, Reason: "手动指定", Reliable: true}, nil
 	}

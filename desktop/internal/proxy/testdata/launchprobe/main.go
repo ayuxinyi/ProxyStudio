@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"os"
 	"os/exec"
+	"strings"
 	"time"
 )
 
@@ -35,6 +36,10 @@ func main() {
 		fmt.Fprintln(os.Stderr, "launch-probe-failure")
 		os.Exit(7)
 	case "stay":
+		time.Sleep(2 * time.Second)
+	case "electron":
+		os.WriteFile(os.Args[1]+".args", []byte(strings.Join(os.Args[3:], " ")), 0600)
+		os.WriteFile(os.Args[1]+".node", []byte(os.Getenv("NODE_USE_ENV_PROXY")), 0600)
 		time.Sleep(2 * time.Second)
 	case "child":
 		time.Sleep(12 * time.Second)

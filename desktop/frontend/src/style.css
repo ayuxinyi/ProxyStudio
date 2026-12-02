@@ -29,6 +29,9 @@ html, body, #app { height: 100%; overflow: hidden; }
 .update-pill + .side-nav.bottom { margin-top: 10px; }
 .version { margin-top: 8px; padding: 0 12px; font-size: 11px; color: #94a3b8; }
 .toggle-line.gap { margin-top: 10px; }
+.auto-kind { display: flex; gap: 8px; align-items: flex-start; margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); font-size: 12px; line-height: 1.6; }
+.auto-kind svg { flex-shrink: 0; margin-top: 2px; }
+.auto-kind span { color: var(--text); }
 .version-line { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); }
 .link.inline { margin: 0 0 0 8px; color: var(--accent); }
 .notes { max-height: 220px; overflow: auto; margin: 0 0 12px; padding: 12px 14px; border-radius: 10px; background: var(--bg); font-family: inherit; font-size: 13px; line-height: 1.7; white-space: pre-wrap; }

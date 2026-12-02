@@ -16,13 +16,11 @@ func checkLaunchEndpoints(app ManagedApp, settings Settings) error {
 		return err
 	}
 	app.Mode = decision.Mode
-	if app.Mode == "WebView2" {
-		if _, err := webviewEnvironment(settings); err != nil {
-			return err
-		}
+	if _, err := launchEnvironment(app.Mode, settings); err != nil {
+		return err
 	}
 	addresses := []string{settings.HTTP}
-	if app.Mode != "Chromium" && !app.Monitor && settings.SOCKS != "" {
+	if !app.Monitor && settings.SOCKS != "" { // ALL_PROXY points at SOCKS for every launch
 		addresses = append(addresses, settings.SOCKS)
 	}
 	for _, address := range addresses {

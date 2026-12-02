@@ -53,6 +53,41 @@ func TestWebViewEnvironmentIsScoped(t *testing.T) {
 	}
 }
 
+// An Electron-looking app saved as Auto (and a legacy "Env" entry) must get both the
+// --proxy-server argument and the proxy / Node environment.
+func TestElectronLaunchGetsEverything(t *testing.T) {
+	dir := t.TempDir()
+	fixture := filepath.Join(dir, "electron probe.exe")
+	build := exec.Command("go", "build", "-ldflags=-H=windowsgui", "-o", fixture, "./testdata/launchprobe")
+	build.SysProcAttr = &syscall.SysProcAttr{HideWindow: true}
+	if output, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build fixture: %v %s", err, output)
+	}
+	os.MkdirAll(filepath.Join(dir, "resources"), 0o755)
+	os.WriteFile(filepath.Join(dir, "resources", "app.asar"), []byte("x"), 0o644)
+	for _, mode := range []string{"Auto", "Env"} {
+		t.Run(mode, func(t *testing.T) {
+			a := NewApps(t.TempDir())
+			defer a.Close()
+			output := filepath.Join(t.TempDir(), "proxy.txt")
+			id, err := a.Save(ManagedApp{Name: "Electron probe", Path: fixture, Mode: mode, Arguments: syscall.EscapeArg(output) + " electron"})
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err = a.Start(id, config); err != nil {
+				t.Fatal(err)
+			}
+			args, _ := os.ReadFile(output + ".args")
+			node, _ := os.ReadFile(output + ".node")
+			httpProxy, _ := os.ReadFile(output)
+			if string(args) != "--proxy-server=http://"+config.HTTP || string(node) != "1" || string(httpProxy) != "http://"+config.HTTP {
+				t.Fatalf("args=%q node=%q http=%q", args, node, httpProxy)
+			}
+			time.Sleep(2500 * time.Millisecond) // let the probe exit before the temp dir is removed
+		})
+	}
+}
+
 func TestLaunchLifecycle(t *testing.T) {
 	dir := t.TempDir()
 	fixture := filepath.Join(dir, "launch probe.exe")
