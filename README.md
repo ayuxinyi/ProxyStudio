@@ -80,6 +80,10 @@ go build -tags desktop,production -ldflags "-w -s -H windowsgui" -o ProxyStudio.
 
 </details>
 
+## 社区
+
+欢迎加入 [LINUX DO](https://linux.do/)，一个「新的理想型社区」。
+
 ## 许可
 
 [Apache-2.0](LICENSE)
