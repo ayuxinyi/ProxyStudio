@@ -61,7 +61,9 @@ const sample: Dashboard = {
 };
 export const api: Backend = window.go?.main?.App ?? {
   AppVersion: async () => 'preview',
-  CheckUpdate: async () => ({ current: 'preview', latest: '', available: false, notes: '', page: '', size: 0 }),
+  CheckUpdate: async () => location.search.includes('demo-update')
+    ? { current: '3.6.0', latest: '3.6.1', available: true, page: '', size: 12096000, notes: '## 本版更新\n\n- 🪄 **不用再选「代理方式」**：应用设置里的下拉框去掉了，程序类型自动识别，并显示识别结果\n- 🧩 **识别 Electron 应用**（ChatGPT、Cursor、Antigravity、VS Code 等）：启动时同时加 `--proxy-server` 参数和代理环境变量\n- 🟢 **Node 后台进程也走代理**：启动时带上 `NODE_USE_ENV_PROXY=1`（Node 24+）\n\n## 使用提示\n\n- 启动前要先**完全退出**该应用\n\n## 升级\n\n- 已装 v3.6.0：软件内会自动提示更新' }
+    : { current: 'preview', latest: '', available: false, notes: '', page: '', size: 0 },
   InstallUpdate: unavailable,
   GetPrefs: async () => ({ closeToTray: true, autoUpdate: true }),
   SetPrefs: async () => {},

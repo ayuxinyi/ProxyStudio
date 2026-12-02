@@ -261,6 +261,27 @@ const prefs = reactive<Prefs>({ closeToTray: true, autoUpdate: true });
 const showSettings = ref(false), showUpdate = ref(false);
 const update = ref<UpdateInfo>(), checking = ref(false), checkText = ref<{ ok: boolean; text: string }>();
 const installing = ref(false), progress = ref<{ done: number; total: number }>(), updateError = ref('');
+/* 把发布说明的简单 Markdown（## 标题、- 列表、**粗体**、`代码`）转成结构化数据渲染，不用 v-html */
+type Seg = { t: string; b?: boolean; c?: boolean };
+type NoteSection = { title: string; items: Seg[][] };
+function inlineSegs(s: string): Seg[] {
+  return s.split(/(\*\*[^*]+\*\*|`[^`]+`)/).filter(Boolean).map(p =>
+    p.startsWith('**') && p.endsWith('**') && p.length > 4 ? { t: p.slice(2, -2), b: true }
+      : p.startsWith('`') && p.endsWith('`') && p.length > 2 ? { t: p.slice(1, -1), c: true } : { t: p });
+}
+const noteSections = computed<NoteSection[]>(() => {
+  const out: NoteSection[] = []; let cur: NoteSection | undefined;
+  for (const raw of (update.value?.notes ?? '').split('\n')) {
+    const line = raw.trim(); if (!line) continue;
+    const h = line.match(/^#{1,6}\s+(.*)$/);
+    if (h) { cur = { title: h[1], items: [] }; out.push(cur); continue; }
+    if (!cur) { cur = { title: '', items: [] }; out.push(cur); }
+    cur.items.push(inlineSegs(line.replace(/^[-*+]\s+/, '')));
+  }
+  return out.filter(s => s.items.length);
+});
+const mainNotes = computed(() => noteSections.value.find(s => s.title.includes('更新')) ?? noteSections.value[0]);
+const otherNotes = computed(() => noteSections.value.filter(s => s !== mainNotes.value));
 const progressPct = computed(() => progress.value && progress.value.total > 0 ? Math.min(100, Math.round(progress.value.done / progress.value.total * 100)) : 0);
 async function savePrefs() { try { await api.SetPrefs({ ...prefs }); } catch (e) { notify(errText(e), true); } }
 async function checkUpdate(silent = false) {
@@ -268,7 +289,7 @@ async function checkUpdate(silent = false) {
   try {
     const u = await api.CheckUpdate(); update.value = u;
     if (!silent) checkText.value = u.available ? { ok: true, text: `发现新版本 v${u.latest}` } : { ok: true, text: `已是最新版本（v${u.current}）` };
-    if (u.available && !silent) { showSettings.value = false; showUpdate.value = true; }
+    if (u.available && (!silent || (preview && location.search.includes('demo-update')))) { showSettings.value = false; showUpdate.value = true; }
   } catch (e) { if (!silent) checkText.value = { ok: false, text: errText(e) }; }
   finally { checking.value = false; }
 }
@@ -313,7 +334,11 @@ onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off());
         <button :class="{ active: page === 'apps' }" @click="page = 'apps'"><Monitor :size="17" />应用启动<span v-if="apps.some(a => a.PID)" class="dot-on" /></button>
         <button :class="{ active: page === 'traffic' }" @click="page = 'traffic'"><Activity :size="17" />流量统计</button>
       </nav>
-      <button v-if="update?.available" class="update-pill" @click="showUpdate = true"><Gift :size="15" />新版本 v{{ update.latest }}<span>更新</span></button>
+      <button v-if="update?.available" class="update-pill" :title="`发现新版本 v${update.latest}`" @click="showUpdate = true">
+        <span class="pill-icon"><Gift :size="15" /></span>
+        <span class="pill-text"><strong>有新版本</strong><small>v{{ update.latest }}</small></span>
+        <span class="pill-dot" />
+      </button>
       <nav class="side-nav bottom">
         <button :class="{ active: page === 'help' }" @click="page = 'help'"><CircleHelp :size="17" />使用说明</button>
         <button @click="showBackups = true"><History :size="17" />备份与恢复</button>
@@ -616,8 +641,19 @@ onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off());
     <div v-if="showUpdate && update" class="backdrop" @click.self="dismiss">
       <section class="dialog">
         <div class="dialog-head"><h2>发现新版本 v{{ update.latest }}</h2><button class="icon" :disabled="installing" @click="dismiss"><X :size="18" /></button></div>
-        <p class="dialog-text">当前 v{{ update.current }}<template v-if="update.size"> · 下载约 {{ bytes(update.size) }}</template></p>
-        <pre v-if="update.notes" class="notes">{{ update.notes }}</pre>
+        <div class="ver-flow">
+          <span class="ver old">v{{ update.current }}</span><span class="arrow">→</span><span class="ver new">v{{ update.latest }}</span>
+          <small v-if="update.size">约 {{ bytes(update.size) }}</small>
+        </div>
+        <div v-if="mainNotes" class="notes">
+          <ul>
+            <li v-for="(item, i) in mainNotes.items" :key="i"><template v-for="(seg, j) in item" :key="j"><strong v-if="seg.b">{{ seg.t }}</strong><code v-else-if="seg.c">{{ seg.t }}</code><template v-else>{{ seg.t }}</template></template></li>
+          </ul>
+          <details v-for="sec in otherNotes" :key="sec.title" class="note-more">
+            <summary>{{ sec.title || '更多说明' }}</summary>
+            <ul><li v-for="(item, i) in sec.items" :key="i"><template v-for="(seg, j) in item" :key="j"><strong v-if="seg.b">{{ seg.t }}</strong><code v-else-if="seg.c">{{ seg.t }}</code><template v-else>{{ seg.t }}</template></template></li></ul>
+          </details>
+        </div>
         <div v-if="installing" class="update-progress">
           <div class="bar"><span :style="{ width: progressPct + '%' }" /></div>
           <small>{{ progress && progress.total > 0 && progressPct >= 100 ? '下载完成，正在重启…' : progress ? `正在下载 ${progressPct}%` : '正在连接…' }}</small>
