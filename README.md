@@ -1,48 +1,55 @@
 # ProxyStudio
 
-> 反重力（Antigravity）登不上？命令行代理不生效？试试这个。
+### 反重力登不上？命令行代理不生效？git clone 卡半天？试试这个。
 
-ProxyStudio 是 Windows 上 v2rayN / Clash 等代理软件的**「开关面板」**：一键把代理端口填到系统代理、Git、npm、命令行等地方，或者只让某个软件带着代理启动，省去到处手动改设置。
+开着 v2rayN / Clash，浏览器能上 Google，可是——
+
+- 😩 Antigravity（反重力）、Cursor、Claude 一直登录不上
+- 😩 设了代理，终端里还是不生效
+- 😩 `git clone`、`npm install` 慢到怀疑人生
+- 😩 不知道代理端口是多少，到处翻设置
+
+**ProxyStudio 帮你点一下就搞定**：系统代理、Git、npm、命令行一键走代理，也可以只让某个软件走代理。
 
 ![ProxyStudio 截图](docs/screenshot.png)
 
-## 下载
+## 三步用起来
 
-到 [Releases](https://github.com/xxll569/ProxyStudio/releases) 下载 `ProxyStudio-v*.exe`，双击运行即可。无需安装、无需管理员权限。
+1. 打开 v2rayN / Clash，连上节点
+2. 到 [Releases](https://github.com/xxll569/ProxyStudio/releases) 下载 `ProxyStudio-v*.exe`，双击打开（免安装、不需要管理员权限）
+3. 点中间的大按钮，搞定 ✅
 
-> ProxyStudio 本身不提供代理，请先打开 v2rayN / Clash 并连上节点。
+代理软件和端口会自动识别，不用自己填。
 
-## 能做什么
+## 遇到问题，这样点
 
-| 功能 | 说明 |
+| 遇到的问题 | 在 ProxyStudio 里这样做 |
 | --- | --- |
-| 一键开关代理 | 大按钮一键开 / 关；系统代理、Git、npm、命令行也能单独开关 |
-| 自动识别代理软件 | 按「谁在监听端口」识别正在运行的 v2rayN、Clash Verge、Sing-box 等，自动填好端口 |
-| 单独给某个软件走代理 | 不改系统设置，只让指定程序（Antigravity、Cursor、VS Code……）带着代理启动 |
-| 流量统计 | 按应用统计今天 / 近 7 天 / 本月的用量 |
-| 改坏了能撤销 | 每次修改前自动备份，可一键撤销，或恢复到任意一次之前的状态 |
+| 反重力 / Cursor / Claude 登不上 | 「应用启动」→ 添加应用 → 用「启动」按钮打开它（先关掉原来的窗口） |
+| 命令行代理不生效 | 打开「命令行」开关，然后**关掉终端重新打开** |
+| `git clone` 很慢 | 打开「Git」开关 |
+| `npm install` 很慢 | 打开「npm」开关 |
+| 不知道代理端口 | 点「自动识别」 |
+| 改乱了想恢复 | 点提示条上的「撤销」，或左下角「备份与恢复」 |
+| 突然全部断网 | 代理软件被关了但代理还开着，点大按钮关掉 |
 
-## 常见问题
+## 还是不行？
 
-**开启代理后，命令行还是不生效？**
+- **反重力还是登不上**：Google 的服务不支持香港节点，换成美国 / 日本 / 新加坡节点；登录要跳浏览器，记得「系统代理」也开着。实在不行，在 v2rayN / Clash 里开 TUN 模式。
+- **终端已经开着不想关**：在「代理开关」页底部点「复制 PowerShell 命令」，粘贴进去当前窗口马上生效。
+- **Git 开了还是慢**：只对 `https://` 地址有效，`git@github.com:` 这种 SSH 地址不走代理。
+- **用 `ping` 测试不通**：正常，`ping` 本来就不走代理，改用 `curl -I https://www.google.com`。
 
-- 已经打开的终端不会生效：开启「命令行」后，要把终端（包括 VS Code、IDEA 里的终端）完全关掉再重新打开。
-- 只开「系统代理」对命令行无效，命令行工具一般只认环境变量（「命令行」这一项）。
-- 不想重开终端：在「代理开关」页底部复制 PowerShell 命令，粘贴到当前窗口立即生效。
-- `ping` 永远不走代理，测试请用 `curl -I https://www.google.com`。
+更多问题见软件里的「使用说明」页。
 
-**Antigravity（反重力）、Cursor、Claude 等登录不了？**
+## 说明
 
-- 这类软件很多不读系统代理：在「应用启动」里添加它，用 ProxyStudio 的「启动」按钮打开（先关掉已打开的窗口）。
-- 登录会跳转到浏览器，浏览器那一步也要能访问 Google，确保「系统代理」开着。
-- Google / Anthropic 的服务不支持香港等地区节点，换成美国、日本、新加坡等节点。
-- 终极办法：在 v2rayN / Clash 里开启 TUN 模式。
+- ProxyStudio 本身不提供代理，只是帮你把 v2rayN / Clash 的代理设置到各个地方。
+- 每次修改前都会自动备份，随时可以恢复。
+- 支持 Windows 10 / 11。
 
-**Git 还是很慢？** 只对 `https://` 地址生效，`git@github.com:` 这种 SSH 地址不走这里的代理。
-
-**突然全部断网？** 多半是代理软件被关掉了但代理开关还开着，点大按钮关闭即可。
-
-## 从源码构建
+<details>
+<summary>从源码构建</summary>
 
 需要 Go 1.23+、Node.js 18+。
 
@@ -54,10 +61,10 @@ cd ..
 go build -tags desktop,production -ldflags "-w -s -H windowsgui" -o ProxyStudio.exe .
 ```
 
-也可以使用 `wails build`。测试：`go test ./...`。图标由 `desktop/build/make_icon.py` 生成。
+也可以用 `wails build`。测试：`go test ./...`。图标由 `desktop/build/make_icon.py` 生成。旧版技术说明见 [docs/notes-v3.4.md](docs/notes-v3.4.md)，仓库里还保留了最早的 PowerShell 版（`ProxyManager.ps1`）。
 
-旧版详细技术说明见 [docs/notes-v3.4.md](docs/notes-v3.4.md)；仓库中还保留了最初的 PowerShell 版（`ProxyManager.ps1`）。
+</details>
 
 ## 许可
 
-见 [LICENSE](LICENSE)。
+[Apache-2.0](LICENSE)
