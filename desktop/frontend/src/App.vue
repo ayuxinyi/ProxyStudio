@@ -289,11 +289,20 @@ async function checkUpdate(silent = false) {
   try {
     const u = await api.CheckUpdate(); update.value = u;
     if (!silent) checkText.value = u.available ? { ok: true, text: `发现新版本 v${u.latest}` } : { ok: true, text: `已是最新版本（v${u.current}）` };
-    if (u.available && (!silent || (preview && location.search.includes('demo-update')))) { showSettings.value = false; showUpdate.value = true; }
+    // 手动检查：直接弹出；启动自动检查：除非这个版本 24 小时内点过「以后再说」，也自动弹出
+    if (u.available && (!silent || !snoozed(u.latest)) && !anyDialog.value) { showSettings.value = false; showUpdate.value = true; }
   } catch (e) { if (!silent) checkText.value = { ok: false, text: errText(e) }; }
   finally { checking.value = false; }
 }
 function openPage(url: string) { if (win) win.BrowserOpenURL(url); else window.open(url, '_blank'); }
+const SNOOZE_KEY = 'ps-update-snooze';
+function snoozed(ver: string) {
+  try { const s = JSON.parse(localStorage.getItem(SNOOZE_KEY) || 'null'); return s?.ver === ver && Date.now() - s.at < 24 * 3600 * 1000; } catch { return false; }
+}
+function laterUpdate() {
+  if (update.value) localStorage.setItem(SNOOZE_KEY, JSON.stringify({ ver: update.value.latest, at: Date.now() }));
+  showUpdate.value = false;
+}
 function installUpdate() {
   installing.value = true; updateError.value = ''; progress.value = undefined;
   api.InstallUpdate().catch(e => { updateError.value = errText(e); installing.value = false; });
@@ -309,7 +318,7 @@ function onClick() { menuFor.value = ''; }
 onMounted(() => {
   void syncMax(); void refresh().then(() => autoDetect(true));
   void api.AppVersion().then(v => { appVersion.value = v; }).catch(() => undefined);
-  void api.GetPrefs().then(p => { Object.assign(prefs, { closeToTray: p.closeToTray, autoUpdate: p.autoUpdate }); if (p.autoUpdate) setTimeout(() => void checkUpdate(true), 4000); }).catch(() => undefined);
+  void api.GetPrefs().then(p => { Object.assign(prefs, { closeToTray: p.closeToTray, autoUpdate: p.autoUpdate }); if (p.autoUpdate) setTimeout(() => void checkUpdate(true), 1500); }).catch(() => undefined);
   updateTimer = setInterval(() => { if (prefs.autoUpdate && !update.value?.available) void checkUpdate(true); }, 6 * 3600 * 1000);
   if (win) {
     offEvents.push(win.EventsOn('tray:toggle-proxy', () => toggleMaster()));
@@ -628,7 +637,7 @@ onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off());
       <section class="dialog">
         <div class="dialog-head"><h2>设置</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
         <label class="toggle-line"><span><strong>关闭窗口时最小化到托盘</strong><small>点 × 后在右下角托盘继续运行；右键托盘图标可退出</small></span><input v-model="prefs.closeToTray" type="checkbox" class="sw" @change="savePrefs"></label>
-        <label class="toggle-line gap"><span><strong>自动检查更新</strong><small>启动时检查 GitHub 上的新版本，有更新会在左下角提示</small></span><input v-model="prefs.autoUpdate" type="checkbox" class="sw" @change="savePrefs"></label>
+        <label class="toggle-line gap"><span><strong>自动检查更新</strong><small>每次打开软件自动检查新版本，有更新会直接弹出提示</small></span><input v-model="prefs.autoUpdate" type="checkbox" class="sw" @change="savePrefs"></label>
         <div class="version-line">
           <span>当前版本 <strong>v{{ appVersion }}</strong></span>
           <button class="btn" :disabled="checking" @click="checkUpdate()"><LoaderCircle v-if="checking" :size="14" class="spin" /><RefreshCw v-else :size="14" />检查更新</button>
@@ -661,7 +670,7 @@ onUnmounted(() => { clearInterval(updateTimer); offEvents.forEach(off => off());
         <p v-if="updateError" class="warn">{{ updateError }}<br><button class="link inline" @click="openPage(update.page)">去 GitHub 手动下载</button></p>
         <p v-else class="dialog-text small">会自动下载、校验并重启，代理设置不受影响。开启了「统计流量」的应用会短暂断网。</p>
         <div class="dialog-actions">
-          <button class="btn" :disabled="installing" @click="dismiss">以后再说</button>
+          <button class="btn" :disabled="installing" @click="laterUpdate">以后再说</button>
           <button class="btn primary" :disabled="installing" @click="installUpdate"><LoaderCircle v-if="installing" :size="15" class="spin" /><Download v-else :size="15" />{{ installing ? '更新中…' : '立即更新' }}</button>
         </div>
       </section>
