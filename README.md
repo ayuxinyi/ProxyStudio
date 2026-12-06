@@ -109,6 +109,11 @@ go build -tags desktop,production -ldflags "-w -s -H windowsgui -X main.version=
 
 </details>
 
+## Rust 渐进迁移
+
+已完成配置安全修复、Rust 纯策略核心及 macOS Git/npm 只读适配；当前应用默认仍使用 Go/Wails，下一阶段接入 Tauri 只读调用。
+迁移边界、验证命令和后续阶段见 [Rust 迁移说明](docs/rust-migration.md)。
+
 ## 社区
 
 欢迎加入 [LINUX DO](https://linux.do/)，一个「新的理想型社区」。

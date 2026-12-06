@@ -1,0 +1,15 @@
+{
+  "unit": "internal/snapshotpolicy/",
+  "files": 2,
+  "fingerprint": "f53506ccba5b5992",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 1770,
+  "cases_hash": "689882c464bb4b0a",
+  "generated": 1770,
+  "dropped": 0,
+  "inapplicable": 0
+}

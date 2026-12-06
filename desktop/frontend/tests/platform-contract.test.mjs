@@ -18,6 +18,7 @@ const script = ts.transpileModule(compileScript(descriptor, { id: 'platform-cont
 
 const MAC = { platform: 'darwin', scopes: ['system', 'git', 'npm'], apps: false, traffic: false, tray: false, autoUpdate: false, autoDetect: false, terminal: 'posix' };
 const WINDOWS = { platform: 'windows', scopes: ['windows', 'git', 'npm', 'environment'], apps: true, traffic: true, tray: true, autoUpdate: true, autoDetect: true, terminal: 'powershell' };
+const RUST = JSON.parse(readFileSync(new URL('./fixtures/tauri-capabilities.json', import.meta.url), 'utf8'));
 const COMMAND = 'synthetic command supplied by TerminalCommand';
 const wire = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 

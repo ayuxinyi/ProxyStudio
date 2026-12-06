@@ -38,6 +38,50 @@ try {
             Assert $threw "Accepted invalid endpoint: $endpoint"
         }
     }
+    Test 'proxy toggles preserve existing bypass rules' {
+        $prior = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
+        try {
+            foreach ($bypass in @('.corp.test,10.0.0.0/8', '')) {
+                [Environment]::SetEnvironmentVariable('NO_PROXY', $bypass, 'Process')
+                foreach ($enabled in @($true, $false)) {
+                    $changes = New-ProxyChanges -Scopes @('WinInet', 'UserEnvironment') -Enabled $enabled -HttpEndpoint 'localhost:80' -SocksEndpoint ''
+                    Assert (-not $changes.WinInet.ContainsKey('ProxyOverride')) 'Toggle overwrites WinINET bypass rules'
+                    Assert (-not $changes.ProcessEnvironment.ContainsKey('NO_PROXY')) 'Toggle overwrites an existing process bypass value'
+                    if (-not $enabled) {
+                        Assert (-not $changes.UserEnvironment.ContainsKey('NO_PROXY')) 'Disable deletes persistent bypass rules'
+                    }
+                }
+            }
+            Remove-Item Env:NO_PROXY -ErrorAction SilentlyContinue
+            $changes = New-ProxyChanges -Scopes @('UserEnvironment') -Enabled $true -HttpEndpoint 'localhost:80' -SocksEndpoint ''
+            Assert ($changes.ProcessEnvironment.NO_PROXY -eq 'localhost,127.0.0.1,::1') 'Missing bypass value did not receive a default'
+        } finally {
+            if ($null -eq $prior) { Remove-Item Env:NO_PROXY -ErrorAction SilentlyContinue }
+            else { [Environment]::SetEnvironmentVariable('NO_PROXY', $prior, 'Process') }
+        }
+    }
+    Test 'managed application inherits existing bypass and only defaults when absent' {
+        $prior = [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')
+        try {
+            $app = @{ Path = 'application.exe'; Mode = 'Env'; Arguments = '--keep' }
+            foreach ($bypass in @('.corp.test,10.0.0.0/8', '')) {
+                [Environment]::SetEnvironmentVariable('NO_PROXY', $bypass, 'Process')
+                $psi = New-ManagedAppStartInfo $app 'localhost:80' 'localhost:1080'
+                Assert ($psi.EnvironmentVariables['NO_PROXY'] -ceq $bypass) 'Child process bypass overwritten'
+                Assert ($psi.EnvironmentVariables['ALL_PROXY'] -eq 'socks5://localhost:1080') 'SOCKS injection changed'
+                Assert ($psi.Arguments -eq '--keep') 'Existing arguments changed'
+            }
+            Remove-Item Env:NO_PROXY -ErrorAction SilentlyContinue
+            $psi = New-ManagedAppStartInfo $app 'localhost:80' ''
+            Assert ($psi.EnvironmentVariables['NO_PROXY'] -eq 'localhost,127.0.0.1,::1') 'Child missing default bypass'
+            $app.Mode = 'Chromium'
+            $psi = New-ManagedAppStartInfo $app 'localhost:80' ''
+            Assert ($psi.Arguments -like '*--proxy-server=*') 'Chromium launch arguments changed'
+        } finally {
+            if ($null -eq $prior) { Remove-Item Env:NO_PROXY -ErrorAction SilentlyContinue }
+            else { [Environment]::SetEnvironmentVariable('NO_PROXY', $prior, 'Process') }
+        }
+    }
     Test 'both WPF XAML documents remain valid XML' {
         $documents = @($ast.FindAll({ param($n)
             $n -is [System.Management.Automation.Language.StringConstantExpressionAst] -and $n.Value -like '<Window*'
@@ -131,6 +175,22 @@ try {
         function Send-SystemBroadcasts {}
         $r = @(Invoke-ProxyChange @{ Git = @{ HttpProxy = $null } })
         Assert (-not $r[0].Success -and $r[0].Error -match 'Cannot read') 'Failed read used as empty value'
+    }
+    Test 'Git-only undo preserves independent npm and system changes' {
+        $script:fake = Fake-State
+        function Get-ProxyState { $script:fake }
+        function Write-ProxyScope { param($Scope, $Values) foreach ($key in (Get-FieldNames $Values)) { $script:fake.$Scope[$key] = $Values.$key } }
+        function Send-SystemBroadcasts {}
+        $changed = @(Invoke-ProxyChange @{ Git = @{ HttpProxy = 'http://localhost:80' } })
+        Assert ($changed[0].Success) 'Git change failed'
+        $saved = Get-Content $changed[0].Backup -Raw | ConvertFrom-Json
+        Assert ($null -eq $saved.Npm -and $null -eq $saved.WinInet) 'Git backup contains untouched scopes'
+        $script:fake.Npm.Proxy = 'http://independent-npm:80'
+        $script:fake.WinInet.ProxyServer = 'independent-system:80'
+        $restored = @(Restore-ProxyBackup $changed[0].Backup)
+        Assert ($restored.Count -eq 1 -and $restored[0].Success) 'Git-only undo restored other scopes'
+        Assert ($script:fake.Npm.Proxy -eq 'http://independent-npm:80') 'Undo overwrote independent npm setting'
+        Assert ($script:fake.WinInet.ProxyServer -eq 'independent-system:80') 'Undo overwrote independent system setting'
     }
     Test 'new snapshots restore bypass values and back up current state' {
         $saved = Fake-State

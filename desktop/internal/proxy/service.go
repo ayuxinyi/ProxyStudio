@@ -12,10 +12,12 @@ import (
 	"path/filepath"
 	"reflect"
 	"sort"
-	"strconv"
 	"strings"
 	"sync"
 	"time"
+
+	"proxystudio/internal/endpoint"
+	"proxystudio/internal/snapshotpolicy"
 )
 
 var Scopes = []string{"windows", "environment", "git", "npm"}
@@ -88,6 +90,9 @@ type Store interface {
 	Write(context.Context, string, map[string]Value) error
 	Broadcast()
 }
+type comparingStore interface {
+	CompareAndWrite(context.Context, string, map[string]Value, map[string]Value) error
+}
 type Service struct {
 	mu       sync.Mutex
 	root     string
@@ -149,33 +154,7 @@ func readJSON(path string, target any) error {
 	return json.Unmarshal(b, target)
 }
 func ValidateEndpoint(value string, optional bool) error {
-	if value == "" && optional {
-		return nil
-	}
-	host, port, err := net.SplitHostPort(value)
-	if err != nil || host == "" {
-		return fmt.Errorf("地址应为 host:port，IPv6 使用 [::1]:端口")
-	}
-	p, err := strconv.Atoi(port)
-	if err != nil || p < 1 || p > 65535 {
-		return errors.New("端口必须在 1–65535 之间")
-	}
-	if net.ParseIP(host) == nil {
-		if len(host) > 253 {
-			return errors.New("主机名过长")
-		}
-		for _, label := range strings.Split(host, ".") {
-			if label == "" || len(label) > 63 || strings.HasPrefix(label, "-") || strings.HasSuffix(label, "-") {
-				return errors.New("主机名无效")
-			}
-			for _, r := range label {
-				if !(r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' || r >= '0' && r <= '9' || r == '-') {
-					return errors.New("主机名含非法字符")
-				}
-			}
-		}
-	}
-	return nil
+	return endpoint.ValidateEndpoint(value, optional)
 }
 func validateSettings(v Settings) error {
 	if err := ValidateEndpoint(v.HTTP, false); err != nil {
@@ -386,17 +365,16 @@ func sameValue(a, b Value) bool {
 }
 func (s *Service) change(ctx context.Context, changes map[string]map[string]Value, before Snapshot) (Report, error) {
 	backupState := before
-	if s.system != nil {
-		// An undo of a Git-only change must not rewrite network or npm settings.
-		backupState.Scopes = []ScopeState{}
-		for _, state := range before.Scopes {
-			if _, ok := changes[state.ID]; ok {
-				backupState.Scopes = append(backupState.Scopes, state)
-			}
+	// Undo must cover only this operation, on every platform. Existing full
+	// snapshots remain restorable according to their explicitly saved scopes.
+	backupState.Scopes = []ScopeState{}
+	for _, state := range before.Scopes {
+		if _, ok := changes[state.ID]; ok {
+			backupState.Scopes = append(backupState.Scopes, state)
 		}
-		if _, ok := changes["system"]; !ok {
-			backupState.NetworkService, backupState.NetworkServiceName = "", ""
-		}
+	}
+	if _, ok := changes["system"]; !ok {
+		backupState.NetworkService, backupState.NetworkServiceName = "", ""
 	}
 	backup, err := s.backup(backupState)
 	if err != nil {
@@ -422,9 +400,7 @@ func (s *Service) change(ctx context.Context, changes map[string]map[string]Valu
 				}
 				writeCtx = withConfigTarget(ctx, state.ID, state.Target)
 			}
-			if store, ok := s.store.(interface {
-				CompareAndWrite(context.Context, string, map[string]Value, map[string]Value) error
-			}); ok && err == nil {
+			if store, ok := s.store.(comparingStore); ok && err == nil {
 				err = store.CompareAndWrite(writeCtx, state.ID, state.Values, values)
 			} else if err == nil {
 				err = s.store.Write(writeCtx, state.ID, values)
@@ -571,14 +547,8 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 					valid = true
 				}
 			}
-			if !valid {
-				return Report{}, errors.New("快照包含未知字段")
-			}
-			if value.Exists && len(value.Items) == 0 {
-				return Report{}, errors.New("快照字段值无效")
-			}
-			if state.ID != "git" && len(value.Items) > 1 {
-				return Report{}, errors.New("快照包含无效多值字段")
+			if err := snapshotpolicy.ValidateFieldValue(state.ID, valid, value.Exists, len(value.Items)); err != nil {
+				return Report{}, err
 			}
 			if state.ID == "system" {
 				if _, _, err := s.system.Status(value); err != nil {

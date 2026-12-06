@@ -1,0 +1,15 @@
+{
+  "unit": "internal/terminal/",
+  "files": 2,
+  "fingerprint": "5de12681b101d400",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 422,
+  "cases_hash": "ed2753bd72671574",
+  "generated": 422,
+  "dropped": 0,
+  "inapplicable": 0
+}

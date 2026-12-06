@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "ProxyStudio Rust Readonly",
+  "version": "3.6.2",
+  "identifier": "com.proxystudio.rust-readonly",
+  "build": {
+    "beforeDevCommand": "bun run dev:tauri",
+    "devUrl": "http://127.0.0.1:1420",
+    "beforeBuildCommand": "bun run check && bun run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [{ "label": "main", "title": "ProxyStudio · Rust 只读", "width": 1080, "height": 780, "minWidth": 760, "minHeight": 600 }],
+    "security": {
+      "capabilities": ["readonly-main"],
+      "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src ipc: http://ipc.localhost; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-src 'none'",
+      "devCsp": "default-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; img-src 'self' data:; object-src 'none'; base-uri 'self'; frame-src 'none'"
+    }
+  },
+  "bundle": { "active": false, "icon": ["../../build/appicon.png"], "macOS": { "minimumSystemVersion": "13.0" } }
+}
