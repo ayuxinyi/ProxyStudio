@@ -1,3 +1,5 @@
+//go:build windows
+
 package main
 
 import (
@@ -30,6 +32,10 @@ type App struct {
 	quitting atomic.Bool // true while a real exit (not close-to-tray) is in progress
 	updating atomic.Bool // exit triggered by the updater: skip the traffic prompt
 	started  atomic.Bool // Wails runtime available (false in tests)
+}
+
+func (a *App) Capabilities() Capabilities {
+	return Capabilities{Platform: "windows", Scopes: []string{"windows", "git", "npm", "environment"}, Apps: true, Traffic: true, Tray: true, AutoUpdate: true, AutoDetect: true, Terminal: "powershell"}
 }
 
 func (a *App) startup(ctx context.Context) {

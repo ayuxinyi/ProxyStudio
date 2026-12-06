@@ -1,6 +1,9 @@
+//go:build windows
+
 package main
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"testing"
@@ -36,6 +39,17 @@ func TestSumFor(t *testing.T) {
 	}
 	if got := sumFor(sums, "missing.exe"); got != "" {
 		t.Fatalf("missing file matched %q", got)
+	}
+}
+
+func TestDownloadRequiresChecksumBeforeNetwork(t *testing.T) {
+	app := &App{}
+	tmp := filepath.Join(t.TempDir(), "update.exe")
+	if err := app.download(context.Background(), &UpdateInfo{asset: "http://127.0.0.1/should-not-fetch"}, tmp); err == nil {
+		t.Fatal("download accepted missing checksum")
+	}
+	if _, err := os.Stat(tmp); !os.IsNotExist(err) {
+		t.Fatal("unverified artifact created")
 	}
 }
 

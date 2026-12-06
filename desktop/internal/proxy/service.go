@@ -36,18 +36,28 @@ func Text(s string) Value { return Value{Exists: true, Items: []string{s}} }
 type ScopeState struct {
 	ID       string           `json:"id"`
 	Readable bool             `json:"readable"`
+	Enabled  bool             `json:"enabled"`
+	Summary  string           `json:"summary,omitempty"`
+	Target   string           `json:"target,omitempty"`
 	Error    string           `json:"error,omitempty"`
 	Values   map[string]Value `json:"values"`
 }
 type Snapshot struct {
-	Version   int          `json:"version"`
-	CreatedAt time.Time    `json:"createdAt"`
-	Scopes    []ScopeState `json:"scopes"`
+	Version            int          `json:"version"`
+	Platform           string       `json:"platform,omitempty"`
+	NetworkService     string       `json:"networkService,omitempty"`
+	NetworkServiceName string       `json:"networkServiceName,omitempty"`
+	CreatedAt          time.Time    `json:"createdAt"`
+	Scopes             []ScopeState `json:"scopes"`
 }
 type SnapshotInfo struct {
-	ID        string    `json:"id"`
-	CreatedAt time.Time `json:"createdAt"`
-	Legacy    bool      `json:"legacy"`
+	ID                 string    `json:"id"`
+	CreatedAt          time.Time `json:"createdAt"`
+	Legacy             bool      `json:"legacy"`
+	Platform           string    `json:"platform"`
+	NetworkServiceName string    `json:"networkServiceName,omitempty"`
+	Compatible         bool      `json:"compatible"`
+	Reason             string    `json:"reason,omitempty"`
 }
 type Result struct {
 	Scope   string `json:"scope"`
@@ -59,17 +69,19 @@ type Report struct {
 	Results []Result `json:"results"`
 }
 type Settings struct {
-	HTTP   string `json:"http"`
-	SOCKS  string `json:"socks"`
-	Preset string `json:"preset"`
+	HTTP           string `json:"http"`
+	SOCKS          string `json:"socks"`
+	Preset         string `json:"preset"`
+	NetworkService string `json:"networkService,omitempty"`
 }
 type Dashboard struct {
-	Scopes         []ScopeState `json:"scopes"`
-	Settings       Settings     `json:"settings"`
-	HTTPReachable  bool         `json:"httpReachable"`
-	SOCKSReachable bool         `json:"socksReachable"`
-	UpdatedAt      time.Time    `json:"updatedAt"`
-	DataDir        string       `json:"dataDir"`
+	Scopes          []ScopeState     `json:"scopes"`
+	Settings        Settings         `json:"settings"`
+	HTTPReachable   bool             `json:"httpReachable"`
+	SOCKSReachable  bool             `json:"socksReachable"`
+	UpdatedAt       time.Time        `json:"updatedAt"`
+	DataDir         string           `json:"dataDir"`
+	NetworkServices []NetworkService `json:"networkServices"`
 }
 type Store interface {
 	Read(context.Context, string) (map[string]Value, error)
@@ -77,14 +89,18 @@ type Store interface {
 	Broadcast()
 }
 type Service struct {
-	mu     sync.Mutex
-	root   string
-	store  Store
-	backup func(Snapshot) (string, error)
+	mu       sync.Mutex
+	root     string
+	store    Store
+	backup   func(Snapshot) (string, error)
+	platform string
+	scopes   []string
+	fields   map[string][]string
+	system   SystemConfiguration
 }
 
 func New(root string, store Store) *Service {
-	s := &Service{root: root, store: store}
+	s := &Service{root: root, store: store, platform: "windows", scopes: Scopes, fields: fields}
 	s.backup = s.saveSnapshot
 	return s
 }
@@ -190,17 +206,43 @@ func (s *Service) SaveSettings(v Settings) error {
 	if err := validateSettings(v); err != nil {
 		return err
 	}
+	if s.system != nil {
+		_, _, selected, err := s.networkContext(context.Background(), v)
+		if err != nil {
+			return err
+		}
+		v.NetworkService = selected.ID
+	}
 	return atomicJSON(filepath.Join(s.root, "studio_settings.json"), v)
 }
 func (s *Service) capture(ctx context.Context) Snapshot {
-	snapshot := Snapshot{Version: 3, CreatedAt: time.Now(), Scopes: make([]ScopeState, len(Scopes))}
+	snapshot := Snapshot{Version: 3, CreatedAt: time.Now(), Scopes: make([]ScopeState, len(s.scopes))}
+	if s.system != nil {
+		snapshot.Version, snapshot.Platform = 4, s.platform
+		snapshot.NetworkService = selectedNetworkService(ctx)
+	}
 	var wg sync.WaitGroup
-	for i, id := range Scopes {
+	for i, id := range s.scopes {
 		wg.Add(1)
 		go func(i int, id string) {
 			defer wg.Done()
-			values, err := s.store.Read(ctx, id)
-			state := ScopeState{ID: id, Readable: err == nil, Values: values}
+			readCtx := ctx
+			target, targetErr := s.configTarget(ctx, id)
+			if target != "" {
+				readCtx = withConfigTarget(ctx, id, target)
+			}
+			values, err := s.store.Read(readCtx, id)
+			if targetErr != nil {
+				err = targetErr
+			}
+			state := ScopeState{ID: id, Readable: err == nil, Values: values, Target: target}
+			if err == nil {
+				state.Enabled = scopeEnabled(id, values)
+				if id == "system" {
+					state.Enabled, state.Summary, err = s.system.Status(values["configuration"])
+					state.Readable = err == nil
+				}
+			}
 			if err != nil {
 				state.Error = err.Error()
 			}
@@ -228,8 +270,21 @@ func (s *Service) Dashboard(ctx context.Context) (Dashboard, error) {
 	if err != nil {
 		return Dashboard{}, err
 	}
+	ctx, services, selected, networkErr := s.networkContext(ctx, settings)
+	if settings.NetworkService == "" {
+		settings.NetworkService = selected.ID
+	}
 	snap := s.capture(ctx)
-	return Dashboard{Scopes: snap.Scopes, Settings: settings, UpdatedAt: snap.CreatedAt, HTTPReachable: reachable(ctx, settings.HTTP), SOCKSReachable: reachable(ctx, settings.SOCKS), DataDir: s.root}, nil
+	if networkErr != nil {
+		for i := range snap.Scopes {
+			if snap.Scopes[i].ID == "system" {
+				snap.Scopes[i].Readable = false
+				snap.Scopes[i].Enabled = false
+				snap.Scopes[i].Error = networkErr.Error()
+			}
+		}
+	}
+	return Dashboard{Scopes: snap.Scopes, Settings: settings, UpdatedAt: snap.CreatedAt, HTTPReachable: reachable(ctx, settings.HTTP), SOCKSReachable: reachable(ctx, settings.SOCKS), DataDir: s.root, NetworkServices: services}, nil
 }
 func desired(ids []string, enabled bool, cfg Settings) (map[string]map[string]Value, error) {
 	if len(ids) == 0 {
@@ -286,11 +341,39 @@ func desired(ids []string, enabled bool, cfg Settings) (map[string]map[string]Va
 func (s *Service) Apply(ctx context.Context, ids []string, enabled bool, cfg Settings) (Report, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	changes, err := desired(ids, enabled, cfg)
+	changes, err := s.desired(ids, enabled, cfg)
 	if err != nil {
 		return Report{}, err
 	}
-	return s.change(ctx, changes)
+	ctx, _, selected, err := s.networkContext(ctx, cfg)
+	if err != nil && changes["system"] != nil {
+		return Report{}, err
+	}
+	before := s.capture(ctx)
+	before.NetworkServiceName = selected.Name
+	if _, ok := changes["system"]; ok {
+		for _, state := range before.Scopes {
+			if state.ID == "system" && state.Readable {
+				value, err := s.system.Prepare(state.Values["configuration"], enabled, cfg)
+				if err != nil {
+					return Report{}, err
+				}
+				changes["system"] = map[string]Value{"configuration": value}
+			}
+		}
+	}
+	// Keep the user's existing bypass list, including while turning proxies off.
+	if env, ok := changes["environment"]; ok {
+		delete(env, "NO_PROXY")
+		if enabled {
+			for _, state := range before.Scopes {
+				if state.ID == "environment" && state.Readable && !state.Values["NO_PROXY"].Exists {
+					env["NO_PROXY"] = Text("localhost,127.0.0.1,::1")
+				}
+			}
+		}
+	}
+	return s.change(ctx, changes, before)
 }
 func sameValue(a, b Value) bool {
 	if a.Exists != b.Exists {
@@ -301,9 +384,21 @@ func sameValue(a, b Value) bool {
 	}
 	return reflect.DeepEqual(a.Items, b.Items) && (a.Kind == "" || a.Kind == b.Kind)
 }
-func (s *Service) change(ctx context.Context, changes map[string]map[string]Value) (Report, error) {
-	before := s.capture(ctx)
-	backup, err := s.backup(before)
+func (s *Service) change(ctx context.Context, changes map[string]map[string]Value, before Snapshot) (Report, error) {
+	backupState := before
+	if s.system != nil {
+		// An undo of a Git-only change must not rewrite network or npm settings.
+		backupState.Scopes = []ScopeState{}
+		for _, state := range before.Scopes {
+			if _, ok := changes[state.ID]; ok {
+				backupState.Scopes = append(backupState.Scopes, state)
+			}
+		}
+		if _, ok := changes["system"]; !ok {
+			backupState.NetworkService, backupState.NetworkServiceName = "", ""
+		}
+	}
+	backup, err := s.backup(backupState)
 	if err != nil {
 		return Report{}, fmt.Errorf("备份失败，未修改任何设置: %w", err)
 	}
@@ -317,13 +412,33 @@ func (s *Service) change(ctx context.Context, changes map[string]map[string]Valu
 		if !state.Readable {
 			r.Message = "跳过：无法读取原配置。" + state.Error
 		} else {
-			err := s.store.Write(ctx, state.ID, values)
+			var err error
+			writeCtx := ctx
+			if state.Target != "" {
+				var target string
+				target, err = s.configTarget(ctx, state.ID)
+				if err == nil && target != state.Target {
+					err = errors.New("用户配置文件位置已改变，请刷新后重试")
+				}
+				writeCtx = withConfigTarget(ctx, state.ID, state.Target)
+			}
+			if store, ok := s.store.(interface {
+				CompareAndWrite(context.Context, string, map[string]Value, map[string]Value) error
+			}); ok && err == nil {
+				err = store.CompareAndWrite(writeCtx, state.ID, state.Values, values)
+			} else if err == nil {
+				err = s.store.Write(writeCtx, state.ID, values)
+			}
 			if err == nil {
 				var actual map[string]Value
-				actual, err = s.store.Read(ctx, state.ID)
+				actual, err = s.store.Read(writeCtx, state.ID)
 				if err == nil {
 					for key, expected := range values {
-						if !sameValue(expected, actual[key]) {
+						match := sameValue(expected, actual[key])
+						if state.ID == "system" {
+							match = s.system.Equal(expected, actual[key])
+						}
+						if !match {
 							err = fmt.Errorf("回读不一致: %s", key)
 							break
 						}
@@ -377,9 +492,7 @@ func (s *Service) ListSnapshots() ([]SnapshotInfo, error) {
 		if entry.IsDir() || filepath.Ext(entry.Name()) != ".json" {
 			continue
 		}
-		var header struct {
-			Version int `json:"version"`
-		}
+		var header Snapshot
 		if readJSON(filepath.Join(s.root, "backups", entry.Name()), &header) != nil {
 			continue
 		}
@@ -387,7 +500,12 @@ func (s *Service) ListSnapshots() ([]SnapshotInfo, error) {
 		if err != nil {
 			continue
 		}
-		result = append(result, SnapshotInfo{ID: entry.Name(), CreatedAt: info.ModTime(), Legacy: header.Version != 3})
+		compatible, reason := s.snapshotCompatibility(header)
+		platform := header.Platform
+		if platform == "" && header.Version == 3 {
+			platform = "windows"
+		}
+		result = append(result, SnapshotInfo{ID: entry.Name(), CreatedAt: info.ModTime(), Legacy: header.Version != 3 && header.Version != 4, Platform: platform, NetworkServiceName: header.NetworkServiceName, Compatible: compatible, Reason: reason})
 	}
 	sort.Slice(result, func(i, j int) bool { return result[i].CreatedAt.After(result[j].CreatedAt) })
 	return result, nil
@@ -410,19 +528,41 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 	if err = readJSON(path, &snap); err != nil {
 		return Report{}, err
 	}
-	if snap.Version != 3 {
-		return Report{}, errors.New("旧版快照请使用原 PowerShell 版恢复，避免跨格式误恢复。新桌面版不会改写旧快照")
+	if ok, reason := s.snapshotCompatibility(snap); !ok {
+		return Report{}, errors.New(reason)
+	}
+	if s.system != nil && hasReadableSystem(snap) {
+		settings := Settings{NetworkService: snap.NetworkService}
+		var err error
+		ctx, _, _, err = s.networkContext(ctx, settings)
+		if err != nil {
+			return Report{}, fmt.Errorf("备份的网络服务不可用，未修改配置: %w", err)
+		}
 	}
 	changes := map[string]map[string]Value{}
 	skipped := []Result{}
+	seen := map[string]bool{}
 	for _, state := range snap.Scopes {
-		allowed, ok := fields[state.ID]
+		allowed, ok := s.fields[state.ID]
 		if !ok {
 			return Report{}, errors.New("快照包含未知范围")
 		}
+		if seen[state.ID] {
+			return Report{}, errors.New("快照包含重复范围")
+		}
+		seen[state.ID] = true
 		if !state.Readable {
 			skipped = append(skipped, Result{Scope: state.ID, Message: "跳过：此快照中原配置读取失败"})
 			continue
+		}
+		if s.system != nil && state.ID != "system" {
+			target, err := s.configTarget(ctx, state.ID)
+			if err != nil {
+				return Report{}, err
+			}
+			if target != state.Target {
+				return Report{}, errors.New("备份对应的用户配置文件位置与当前不同，未修改配置")
+			}
 		}
 		for key, value := range state.Values {
 			valid := false
@@ -440,6 +580,11 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 			if state.ID != "git" && len(value.Items) > 1 {
 				return Report{}, errors.New("快照包含无效多值字段")
 			}
+			if state.ID == "system" {
+				if _, _, err := s.system.Status(value); err != nil {
+					return Report{}, fmt.Errorf("系统代理备份无效: %w", err)
+				}
+			}
 		}
 		if len(state.Values) > 0 {
 			changes[state.ID] = state.Values
@@ -448,7 +593,9 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 	if len(changes) == 0 {
 		return Report{}, errors.New("没有可安全恢复的配置")
 	}
-	report, err := s.change(ctx, changes)
+	before := s.capture(ctx)
+	before.NetworkServiceName = snap.NetworkServiceName
+	report, err := s.change(ctx, changes, before)
 	report.Results = append(report.Results, skipped...)
 	return report, err
 }

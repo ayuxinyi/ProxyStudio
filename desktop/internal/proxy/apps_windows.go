@@ -349,8 +349,12 @@ func validMode(mode string) bool {
 // (NODE_USE_ENV_PROXY), which otherwise ignore both the system proxy and these variables.
 func proxyEnvironment(settings Settings) []string {
 	env := []string{}
+	bypass := "localhost,127.0.0.1,::1"
 	for _, entry := range os.Environ() {
 		key := strings.SplitN(entry, "=", 2)[0]
+		if strings.EqualFold(key, "NO_PROXY") {
+			_, bypass, _ = strings.Cut(entry, "=")
+		}
 		switch strings.ToUpper(key) {
 		case "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY", "NODE_USE_ENV_PROXY":
 			continue
@@ -361,7 +365,7 @@ func proxyEnvironment(settings Settings) []string {
 	if settings.SOCKS != "" {
 		all = "socks5://" + settings.SOCKS
 	}
-	return append(env, "HTTP_PROXY=http://"+settings.HTTP, "HTTPS_PROXY=http://"+settings.HTTP, "ALL_PROXY="+all, "NO_PROXY=localhost,127.0.0.1,::1", "NODE_USE_ENV_PROXY=1")
+	return append(env, "HTTP_PROXY=http://"+settings.HTTP, "HTTPS_PROXY=http://"+settings.HTTP, "ALL_PROXY="+all, "NO_PROXY="+bypass, "NODE_USE_ENV_PROXY=1")
 }
 
 // launchEnvironment injects everything that is harmless for programs that ignore it:

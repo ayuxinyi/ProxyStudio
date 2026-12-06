@@ -1,10 +1,12 @@
 export interface Value { exists: boolean; items: string[] | null; kind?: string }
-export interface ScopeState { id: string; readable: boolean; error?: string; values: Record<string, Value> }
-export interface Settings { http: string; socks: string; preset: string }
-export interface Dashboard { scopes: ScopeState[]; settings: Settings; httpReachable: boolean; socksReachable: boolean; updatedAt: string; dataDir: string }
+export interface Capabilities { platform: 'windows' | 'darwin'; scopes: string[]; apps: boolean; traffic: boolean; tray: boolean; autoUpdate: boolean; autoDetect: boolean; terminal: 'powershell' | 'posix' }
+export interface ScopeState { id: string; readable: boolean; enabled: boolean; summary?: string; error?: string; values: Record<string, Value> }
+export interface Settings { http: string; socks: string; preset: string; networkService?: string }
+export interface NetworkService { id: string; name: string; enabled: boolean }
+export interface Dashboard { scopes: ScopeState[]; settings: Settings; networkServices: NetworkService[]; httpReachable: boolean; socksReachable: boolean; updatedAt: string; dataDir: string }
 export interface Result { scope: string; success: boolean; message: string }
 export interface Report { backup: string; results: Result[] }
-export interface Snapshot { id: string; createdAt: string; legacy: boolean }
+export interface Snapshot { id: string; createdAt: string; legacy: boolean; platform: string; networkServiceName?: string; compatible: boolean; reason?: string }
 export interface ProbeResult { endpoint: string; target: string; success: boolean; message: string; durationMs: number; checkedAt: string }
 export interface TrafficLog { id: number; started: string; method: string; target: string; status: string; upload: number; download: number; durationMs: number }
 export interface TrafficSession { appId: string; name: string; endpoint: string; upstream: string; started: string; open: boolean; active: number; requests: number; upload: number; download: number; logs: TrafficLog[] }
@@ -21,6 +23,8 @@ export interface DetectResult { found: boolean; software: string; http: string; 
 export interface Prefs { closeToTray: boolean; autoUpdate: boolean; trayHintShown?: boolean }
 export interface UpdateInfo { current: string; latest: string; available: boolean; notes: string; page: string; size: number }
 interface Backend {
+ Capabilities(): Promise<Capabilities>;
+ TerminalCommand(settings: Settings): Promise<string>;
  AppVersion(): Promise<string>;
  CheckUpdate(): Promise<UpdateInfo>;
  InstallUpdate(): Promise<void>;
@@ -52,14 +56,16 @@ const empty = { exists: false, items: null };
 const text = (s: string): Value => ({ exists: true, items: [s] });
 const sample: Dashboard = {
   scopes: [
-    { id: 'windows', readable: true, values: { ProxyEnable: text('1'), ProxyServer: text('http=127.0.0.1:7897;https=127.0.0.1:7897'), ProxyOverride: text('<local>;localhost;127.0.0.1'), AutoConfigURL: empty } },
-    { id: 'environment', readable: true, values: { HTTP_PROXY: empty, HTTPS_PROXY: empty, ALL_PROXY: empty, NO_PROXY: empty } },
-    { id: 'git', readable: true, values: { 'http.proxy': text('http://127.0.0.1:7897'), 'https.proxy': text('http://127.0.0.1:7897') } },
-    { id: 'npm', readable: true, values: { proxy: empty, 'https-proxy': empty } },
+    { id: 'windows', readable: true, enabled: true, values: { ProxyEnable: text('1'), ProxyServer: text('http=127.0.0.1:7897;https=127.0.0.1:7897'), ProxyOverride: text('<local>;localhost;127.0.0.1'), AutoConfigURL: empty } },
+    { id: 'environment', readable: true, enabled: false, values: { HTTP_PROXY: empty, HTTPS_PROXY: empty, ALL_PROXY: empty, NO_PROXY: empty } },
+    { id: 'git', readable: true, enabled: true, values: { 'http.proxy': text('http://127.0.0.1:7897'), 'https.proxy': text('http://127.0.0.1:7897') } },
+    { id: 'npm', readable: true, enabled: false, values: { proxy: empty, 'https-proxy': empty } },
   ], settings: { http: '127.0.0.1:7897', socks: '127.0.0.1:7898', preset: 'Clash Verge' },
-  httpReachable: true, socksReachable: true, updatedAt: new Date().toISOString(), dataDir: '桌面版自动读取原 data 目录',
+  networkServices: [], httpReachable: true, socksReachable: true, updatedAt: new Date().toISOString(), dataDir: '桌面版自动读取原 data 目录',
 };
 export const api: Backend = window.go?.main?.App ?? {
+  Capabilities: async () => ({ platform: 'windows', scopes: ['windows', 'git', 'npm', 'environment'], apps: true, traffic: true, tray: true, autoUpdate: true, autoDetect: true, terminal: 'powershell' }),
+  TerminalCommand: unavailable,
   AppVersion: async () => 'preview',
   CheckUpdate: async () => location.search.includes('demo-update')
     ? { current: '3.6.0', latest: '3.6.1', available: true, page: '', size: 12096000, notes: '## 本版更新\n\n- 🪄 **不用再选「代理方式」**：应用设置里的下拉框去掉了，程序类型自动识别，并显示识别结果\n- 🧩 **识别 Electron 应用**（ChatGPT、Cursor、Antigravity、VS Code 等）：启动时同时加 `--proxy-server` 参数和代理环境变量\n- 🟢 **Node 后台进程也走代理**：启动时带上 `NODE_USE_ENV_PROXY=1`（Node 24+）\n\n## 使用提示\n\n- 启动前要先**完全退出**该应用\n\n## 升级\n\n- 已装 v3.6.0：软件内会自动提示更新' }
