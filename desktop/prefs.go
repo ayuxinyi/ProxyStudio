@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"sync"
 )
 
@@ -22,7 +23,8 @@ type prefStore struct {
 }
 
 func loadPrefs(root string) *prefStore {
-	p := &prefStore{path: filepath.Join(root, "ui_prefs.json"), v: Prefs{CloseToTray: true, AutoUpdate: true}}
+	supported := runtime.GOOS == "windows"
+	p := &prefStore{path: filepath.Join(root, "ui_prefs.json"), v: Prefs{CloseToTray: supported, AutoUpdate: supported}}
 	if b, err := os.ReadFile(p.path); err == nil {
 		_ = json.Unmarshal(b, &p.v) // a broken file keeps the defaults; it is rewritten on next save
 	}
@@ -44,11 +46,11 @@ func (p *prefStore) update(fn func(*Prefs)) error {
 	if err != nil {
 		return err
 	}
-	if err = os.MkdirAll(filepath.Dir(p.path), 0o755); err != nil {
+	if err = os.MkdirAll(filepath.Dir(p.path), 0o700); err != nil {
 		return err
 	}
 	tmp := p.path + ".tmp"
-	if err = os.WriteFile(tmp, b, 0o644); err != nil {
+	if err = os.WriteFile(tmp, b, 0o600); err != nil {
 		return err
 	}
 	if err = os.Rename(tmp, p.path); err != nil {

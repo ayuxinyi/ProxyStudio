@@ -15,6 +15,7 @@ import (
 	"time"
 	"unsafe"
 
+	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 )
 
@@ -241,10 +242,10 @@ func (WindowsStore) Write(ctx context.Context, scope string, values map[string]V
 	return nil
 }
 func (WindowsStore) Broadcast() {
-	wininet := syscall.NewLazyDLL("wininet.dll").NewProc("InternetSetOptionW")
+	wininet := windows.NewLazySystemDLL("wininet.dll").NewProc("InternetSetOptionW")
 	wininet.Call(0, 39, 0, 0)
 	wininet.Call(0, 37, 0, 0)
 	environment, _ := syscall.UTF16PtrFromString("Environment")
 	var result uintptr
-	syscall.NewLazyDLL("user32.dll").NewProc("SendMessageTimeoutW").Call(0xffff, 0x001A, 0, uintptr(unsafe.Pointer(environment)), 2, 500, uintptr(unsafe.Pointer(&result)))
+	windows.NewLazySystemDLL("user32.dll").NewProc("SendMessageTimeoutW").Call(0xffff, 0x001A, 0, uintptr(unsafe.Pointer(environment)), 2, 500, uintptr(unsafe.Pointer(&result)))
 }

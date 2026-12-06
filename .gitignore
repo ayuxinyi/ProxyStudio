@@ -6,4 +6,6 @@ data/
 *.bak
 node_modules/
 desktop/build/icon-preview.png
+desktop/build/bin/
+desktop/frontend/wailsjs/
 tests/*.png

@@ -1,5 +1,16 @@
 # ProxyStudio
 
+已开始支持 **macOS Apple Silicon MVP**：按网络服务管理系统手动代理、Git/npm 用户配置、终端命令复制，以及修改前备份和恢复。macOS 使用系统原生授权，数据保存在用户的 Application Support 目录。
+
+macOS 源码构建需要 Apple Silicon Mac、Xcode 命令行工具、Go 1.26+ 和 Node.js 22+：
+
+```bash
+bash desktop/scripts/build-macos.sh
+open desktop/build/bin/ProxyStudio.app
+```
+
+当前产物用于本机测试，使用临时签名；本机代理切换与恢复已实测，发布前仍需补验授权取消、网络切换与最低系统版本，并完成 Developer ID 签名和公证。首版没有应用启动、流量统计、菜单栏常驻和自动更新。详细边界、构建与恢复说明见 [macOS MVP](docs/macos-mvp.md)。以下功能介绍主要对应 Windows 版。
+
 ### 反重力登不上？命令行代理不生效？git clone 卡半天？试试这个。
 
 开着 v2rayN / Clash，浏览器能上 Google，可是——
@@ -84,11 +95,11 @@ TUN 模式会接管整台电脑的网络，能解决问题，但副作用也不�
 <details>
 <summary>从源码构建</summary>
 
-需要 Go 1.23+、Node.js 18+。
+需要 Go 1.26+、Node.js 22+。
 
 ```powershell
 cd desktop/frontend
-npm install
+npm ci
 npm run build
 cd ..
 go build -tags desktop,production -ldflags "-w -s -H windowsgui -X main.version=3.6.0" -o ProxyStudio.exe .

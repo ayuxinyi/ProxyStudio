@@ -1,3 +1,5 @@
+//go:build windows
+
 package main
 
 import (
@@ -21,9 +23,6 @@ import (
 
 	"golang.org/x/sys/windows"
 )
-
-// version is injected at build time: -ldflags "-X main.version=3.6.0".
-var version = "dev"
 
 const releaseAPI = "https://api.github.com/repos/xxll569/ProxyStudio/releases/latest"
 
@@ -142,8 +141,6 @@ func (a *App) fetch(ctx context.Context, rawURL string, timeout time.Duration) (
 	return nil, fmt.Errorf("连接 GitHub 失败：%v", lastErr)
 }
 
-func (a *App) AppVersion() string { return version }
-
 // CheckUpdate asks GitHub for the latest release.
 func (a *App) CheckUpdate() (UpdateInfo, error) {
 	ctx, cancel := context.WithTimeout(a.ctx, 25*time.Second)
@@ -261,6 +258,9 @@ func swapExe(exe, tmp, old string) error {
 
 // download fetches the release exe to dest and verifies it against SHA256SUMS.txt.
 func (a *App) download(ctx context.Context, info *UpdateInfo, tmp string) error {
+	if info.sums == "" {
+		return errors.New("此版本未提供 SHA256 校验文件，已取消自动更新")
+	}
 	want := ""
 	if info.sums != "" {
 		resp, err := a.fetch(ctx, info.sums, 30*time.Second)
