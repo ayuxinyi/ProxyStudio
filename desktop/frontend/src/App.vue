@@ -16,6 +16,9 @@ type Page = 'proxy' | 'apps' | 'traffic' | 'help';
 const initialPage = location.hash.slice(1);
 const page = ref<Page>('proxy');
 const capabilities = ref<Capabilities>();
+const readOnly = computed(() => capabilities.value?.readOnly === true);
+const rustWritePilot = computed(() => capabilities.value?.readOnly === false);
+const rustTrayPilot = computed(() => capabilities.value?.platform === 'darwin' && capabilities.value.tray && capabilities.value.readOnly !== undefined);
 const isMac = computed(() => capabilities.value?.platform === 'darwin');
 const dashboard = ref<Dashboard>();
 const apps = ref<ManagedApp[]>([]);
@@ -61,7 +64,7 @@ async function run(tag: string, fn: () => Promise<void>) {
 
 /* ---------- 读取 ---------- */
 async function load(syncSettings = false) {
-  const [d, a, s] = await Promise.allSettled([api.Dashboard(), capabilities.value?.apps ? api.ListApps() : Promise.resolve([]), api.ListSnapshots()]);
+  const [d, a, s] = await Promise.allSettled([api.Dashboard(), capabilities.value?.apps ? api.ListApps() : Promise.resolve([]), capabilities.value?.snapshots === false ? Promise.resolve([]) : api.ListSnapshots()]);
   if (d.status === 'fulfilled') {
     dashboard.value = d.value;
     if (!initialized.value || syncSettings) { Object.assign(draft, { networkService: undefined }, d.value.settings); initialized.value = true; }
@@ -118,6 +121,7 @@ function reportOutcome(report: Report, success: string, refreshed: boolean) {
 }
 
 async function applyScopes(ids: string[], enabled: boolean) {
+  if (readOnly.value) throw new Error('当前入口仅支持只读操作');
   const supported = ids.filter(id => capabilities.value?.scopes.includes(id));
   if (!supported.length) throw new Error('请先选择可用的代理范围');
   if (settingsChanged.value) await api.SaveSettings({ ...draft });
@@ -126,6 +130,7 @@ async function applyScopes(ids: string[], enabled: boolean) {
   reportOutcome(report, enabled ? `已开启：${supported.map(i => scopeMeta(i).name).join('、')}${supported.includes('environment') ? '。已打开的终端需关掉重开才生效' : ''}` : `已关闭：${supported.map(i => scopeMeta(i).name).join('、')}`, refreshed);
 }
 function toggleMaster() {
+  if (readOnly.value) return;
   if (!dashboard.value) { notify('请先刷新代理状态', true); return; }
   void run('master', async () => {
     if (proxyOn.value) await applyScopes(onScopes.value, false);
@@ -133,10 +138,11 @@ function toggleMaster() {
   });
 }
 function toggleScope(s: ScopeState) {
-  if (!s.readable || !dashboard.value) return;
+  if (readOnly.value || !s.readable || !dashboard.value) return;
   void run(s.id, async () => { await applyScopes([s.id], !isOn(s)); });
 }
 function undo(backup: string) {
+  if (readOnly.value) return;
   notice.value = undefined;
   void run('backup-info', async () => {
     let snapshot = snapshots.value.find(s => s.id === backup);
@@ -147,6 +153,7 @@ function undo(backup: string) {
 }
 function choosePreset(p: { name: string; http: string; socks: string }) { Object.assign(draft, { http: p.http, socks: p.socks, preset: p.name }); }
 function saveAddress() {
+  if (readOnly.value) return;
   void run('save', async () => {
     if (proxyOn.value) await applyScopes(onScopes.value, true);
     else {
@@ -157,7 +164,7 @@ function saveAddress() {
 }
 function selectNetworkService(event: Event) {
   const select = event.target as HTMLSelectElement, id = select.value;
-  if (busy.value || id === draft.networkService) return;
+  if (readOnly.value || busy.value || id === draft.networkService) return;
   const name = dashboard.value?.networkServices.find(s => s.id === id)?.name || '所选网络服务';
   void run('network-service', async () => {
     try {
@@ -179,12 +186,14 @@ const detectedDiffers = computed(() => !!detected.value?.found && detected.value
 const heroTitle = computed(() => {
   if (!dashboard.value) return loading.value ? '正在读取…' : '状态读取失败';
   if (scopes.value.some(s => !s.readable)) return '部分状态无法读取';
+  if (readOnly.value) return proxyOn.value ? '已检测到代理配置' : '未检测到代理配置';
   if (isMac.value) return proxyOn.value ? '手动代理已开启' : '手动代理已关闭';
   return proxyOn.value ? '代理已开启' : '代理已关闭';
 });
 const heroSubtitle = computed(() => {
   if (!dashboard.value) return loading.value ? '正在读取代理配置' : '点击右上角刷新重试';
   if (scopes.value.some(s => !s.readable)) return '请检查代理卡片中的错误提示';
+  if (readOnly.value) return 'Git / npm 当前用户配置 · 只读';
   if (!proxyOn.value) return '点一下按钮开启';
   if (isMac.value) return `已开启：${onScopes.value.map(id => scopeMeta(id).name).join('、')}`;
   const software = detected.value?.found && detected.value.http === dashboard.value.settings.http ? `${detected.value.software} · ` : '';
@@ -206,6 +215,7 @@ async function autoDetect(silent = false) {
 }
 const presetNames = computed(() => presets.value.map(p => p.name));
 function testCurrent() {
+  if (!capabilities.value || capabilities.value.probe === false) return;
   if (busy.value || detecting.value) return; detecting.value = true; probeText.value = undefined;
   api.TestHTTPProxy({ ...draft })
     .then(r => { probeText.value = { ok: r.success, text: r.success ? `可以上网 · ${r.durationMs} ms` : `连不上：${r.message}` }; })
@@ -311,11 +321,13 @@ function deleteApp() {
 function platformName(platform: string) { return platform === 'darwin' ? 'macOS' : platform === 'windows' ? 'Windows' : platform || '未知平台'; }
 function snapshotTarget(s: Snapshot) { return `${platformName(s.platform)}${s.networkServiceName ? ` · ${s.networkServiceName}` : ''}`; }
 function requestRestore(snapshot: Snapshot, undo = false) {
+  if (readOnly.value) return;
   if (snapshot.legacy || !snapshot.compatible) { notify(snapshot.reason || '该备份与当前平台不兼容，无法恢复', true); return; }
   showBackups.value = false; confirmRestore.value = { snapshot, undo };
 }
 function restore(snapshot: Snapshot) { if (!busy.value) requestRestore(snapshot); }
 function executeRestore() {
+  if (readOnly.value) return;
   const current = confirmRestore.value; if (!current) return;
   void run('restore', async () => {
     const report = await api.Restore(current.snapshot.id);
@@ -373,6 +385,7 @@ function date(v?: string) { return v ? new Date(v).toLocaleString('zh-CN', { hou
 /* ---------- 设置 / 自动更新 / 托盘 ---------- */
 const appVersion = ref('');
 const prefs = reactive<Prefs>({ closeToTray: true, autoUpdate: true });
+const confirmedPrefs = ref<Prefs>(), savingPrefs = ref(false);
 const showSettings = ref(false), showUpdate = ref(false);
 const update = ref<UpdateInfo>(), checking = ref(false), checkText = ref<{ ok: boolean; text: string }>();
 const installing = ref(false), progress = ref<{ done: number; total: number }>(), updateError = ref('');
@@ -398,7 +411,13 @@ const noteSections = computed<NoteSection[]>(() => {
 const mainNotes = computed(() => noteSections.value.find(s => s.title.includes('更新')) ?? noteSections.value[0]);
 const otherNotes = computed(() => noteSections.value.filter(s => s !== mainNotes.value));
 const progressPct = computed(() => progress.value && progress.value.total > 0 ? Math.min(100, Math.round(progress.value.done / progress.value.total * 100)) : 0);
-async function savePrefs() { if (capabilities.value?.tray || capabilities.value?.autoUpdate) try { await api.SetPrefs({ ...prefs }); } catch (e) { notify(errText(e), true); } }
+async function savePrefs() {
+  if (!(capabilities.value?.tray || capabilities.value?.autoUpdate) || savingPrefs.value || !confirmedPrefs.value) return;
+  const next = { ...prefs }; savingPrefs.value = true;
+  try { await api.SetPrefs(next); confirmedPrefs.value = next; }
+  catch (e) { Object.assign(prefs, confirmedPrefs.value); notify(errText(e), true); }
+  finally { savingPrefs.value = false; }
+}
 async function checkUpdate(silent = false) {
   if (!capabilities.value?.autoUpdate || checking.value) return; checking.value = true; if (!silent) checkText.value = undefined;
   try {
@@ -442,6 +461,7 @@ function startPlatformFeatures() {
   if (caps.tray || caps.autoUpdate) {
     void api.GetPrefs().then(p => {
       Object.assign(prefs, { closeToTray: p.closeToTray, autoUpdate: p.autoUpdate });
+      confirmedPrefs.value = { ...p };
       if (caps.autoUpdate && p.autoUpdate && !disposed) updateStartupTimer = setTimeout(() => void checkUpdate(true), 1500);
     }).catch(() => undefined);
   }
@@ -480,8 +500,8 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
       </button>
       <nav class="side-nav bottom">
         <button :class="{ active: page === 'help' }" @click="page = 'help'"><CircleHelp :size="17" />使用说明</button>
-        <button :disabled="!capabilities" @click="showBackups = true"><History :size="17" />备份与恢复</button>
-        <button :disabled="!capabilities" @click="showSettings = true; checkText = undefined"><Settings :size="17" />{{ isMac ? '关于' : '设置' }}</button>
+        <button v-if="capabilities?.snapshots !== false" :disabled="!capabilities" @click="showBackups = true"><History :size="17" />备份与恢复</button>
+        <button :disabled="!capabilities" @click="showSettings = true; checkText = undefined"><Settings :size="17" />{{ rustTrayPilot ? '关于与设置' : isMac ? '关于' : '设置' }}</button>
       </nav>
       <p class="version">v{{ appVersion }}</p>
     </aside>
@@ -497,23 +517,25 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
         </div>
       </header>
       <div v-if="preview" class="preview-bar">网页预览模式 · 示例数据，真实操作请使用桌面版</div>
+      <div v-else-if="readOnly" class="preview-bar">Rust 只读阶段 · 查看 Git/npm 配置、手动测试代理和复制终端命令；修改请使用原 Go/Wails 入口<span v-if="rustTrayPilot"> · 菜单栏试用已启用</span></div>
+      <div v-else-if="rustWritePilot" class="preview-bar">Rust 写入试用 · 每次修改前备份，恢复时核对原网络服务；Go/Wails 入口继续保留<span v-if="rustTrayPilot"> · 菜单栏试用已启用</span></div>
 
     <main :inert="anyDialog">
       <!-- ============ 代理 ============ -->
       <section v-if="page === 'proxy'" class="page proxy-page">
         <div class="hero" :class="{ on: proxyOn }">
-          <button class="power" :disabled="busy || !dashboard" :aria-pressed="proxyOn" @click="toggleMaster">
+          <button class="power" :disabled="readOnly || busy || !dashboard" :aria-pressed="proxyOn" @click="toggleMaster">
             <LoaderCircle v-if="working === 'master'" :size="44" class="spin" />
             <Power v-else :size="44" />
           </button>
           <h1>{{ heroTitle }}</h1>
           <p class="hero-sub">{{ heroSubtitle }}</p>
-          <p class="hero-port" :class="{ bad: dashboard && !dashboard.httpReachable }">
+          <p v-if="dashboard?.reachabilityChecked !== false" class="hero-port" :class="{ bad: dashboard && !dashboard.httpReachable }">
             <span class="dot" />{{ !dashboard ? '' : dashboard.httpReachable ? '代理端口可连接' : '代理端口未连接，请检查代理软件和地址' }}
           </p>
         </div>
 
-        <div v-if="isMac" class="card network-service">
+        <div v-if="isMac && capabilities?.scopes.includes('system')" class="card network-service">
           <label class="field"><span>系统代理的网络服务</span>
             <select :value="draft.networkService || ''" :disabled="busy || !dashboard || !dashboard.networkServices.length" @change="selectNetworkService">
               <option v-if="!draft.networkService" value="" disabled>请选择网络服务</option>
@@ -523,9 +545,9 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           <p>切换时会保存当前代理地址，随后读取该服务的代理状态。Git 和 npm 使用全局配置。</p>
         </div>
 
-        <h2 class="label">哪些地方走代理 <small>点卡片单独开关</small></h2>
+        <h2 class="label">哪些地方走代理 <small>{{ readOnly ? '只读状态' : '点卡片单独开关' }}</small></h2>
         <div class="scope-grid">
-          <button v-for="s in scopes" :key="s.id" class="scope" :class="{ on: isOn(s), broken: !s.readable }" :disabled="busy || !s.readable" :title="s.error" @click="toggleScope(s)">
+          <button v-for="s in scopes" :key="s.id" class="scope" :class="{ on: isOn(s), broken: !s.readable }" :disabled="readOnly || busy || !s.readable" :title="s.error || (readOnly ? '当前入口仅支持只读操作' : undefined)" @click="toggleScope(s)">
             <span class="scope-icon"><component :is="scopeMeta(s.id).icon" :size="20" /></span>
             <span class="scope-text"><strong>{{ scopeMeta(s.id).name }}</strong><small>{{ scopeHint(s) }}</small></span>
             <LoaderCircle v-if="working === s.id" :size="18" class="spin" />
@@ -533,7 +555,7 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           </button>
         </div>
 
-        <p v-if="isMac" class="scope-note">系统开关仅控制所选服务的手动 HTTP、HTTPS 和 SOCKS 代理。开启时暂停 PAC 和自动发现，保留 PAC 地址与绕过规则；恢复备份可还原。已配置认证的系统代理不会改写。应用和终端是否遵循系统代理，取决于各自设置。</p>
+        <p v-if="isMac && capabilities?.scopes.includes('system')" class="scope-note">系统开关仅控制所选服务的手动 HTTP、HTTPS 和 SOCKS 代理。开启时暂停 PAC 和自动发现，保留 PAC 地址与绕过规则；恢复备份可还原。已配置认证的系统代理不会改写。应用和终端是否遵循系统代理，取决于各自设置。</p>
         <button class="link" @click="page = 'help'"><CircleHelp :size="14" />{{ isMac ? '系统代理、终端或 Git 不生效？查看使用说明' : '开了还是不生效？命令行、Antigravity 登录不了等问题看这里' }}</button>
 
         <h2 class="label">代理地址 <small>选你用的代理软件</small></h2>
@@ -550,8 +572,8 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           <div class="addr-row">
             <label><span>HTTP</span><input v-model.trim="draft.http" spellcheck="false" placeholder="127.0.0.1:7897" :disabled="busy" @input="draft.preset = '自定义'"></label>
             <label><span>SOCKS5</span><input v-model.trim="draft.socks" spellcheck="false" placeholder="可不填" :disabled="busy" @input="draft.preset = '自定义'"></label>
-            <button class="btn" :disabled="busy || detecting || preview" @click="testCurrent">测试</button>
-            <button v-if="settingsChanged" class="btn primary" :disabled="busy" @click="saveAddress"><Check :size="15" />{{ proxyOn ? '保存并生效' : '保存' }}</button>
+            <button v-if="capabilities && capabilities.probe !== false" class="btn" :disabled="busy || detecting || preview" @click="testCurrent">测试</button>
+            <button v-if="settingsChanged && !readOnly" class="btn primary" :disabled="busy" @click="saveAddress"><Check :size="15" />{{ proxyOn ? '保存并生效' : '保存' }}</button>
           </div>
           <p v-if="probeText" class="probe" :class="{ bad: !probeText.ok }">{{ probeText.text }}</p>
         </div>
@@ -708,8 +730,8 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           <details v-if="capabilities?.tray">
             <summary>点 × 之后软件去哪了？</summary>
             <ul>
-              <li>默认最小化到右下角托盘继续运行：单击托盘图标打开，右键可以快速开关代理或退出。</li>
-              <li>不想这样可以在左下角「设置」里关掉「关闭窗口时最小化到托盘」。</li>
+              <li>{{ rustTrayPilot ? '菜单栏试用中，关闭窗口后继续运行；点击菜单栏 PS 可显示窗口或退出，不会直接切换代理。' : '默认最小化到右下角托盘继续运行：单击托盘图标打开，右键可以快速开关代理或退出。' }}</li>
+              <li>{{ rustTrayPilot ? '可在「关于与设置」关闭本次运行的隐藏行为；未使用 --enable-tray 启动时，关闭窗口仍会退出。' : '不想这样可以在左下角「设置」里关掉「关闭窗口时最小化到托盘」。' }}</li>
             </ul>
           </details>
           <details>
@@ -795,7 +817,7 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
       <section class="dialog">
         <div class="dialog-head"><h2>{{ isMac ? '关于 ProxyStudio' : '设置' }}</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
         <p v-if="isMac" class="dialog-text">macOS 代理配置工具</p>
-        <label v-if="capabilities?.tray" class="toggle-line"><span><strong>关闭窗口时最小化到托盘</strong><small>点 × 后在右下角托盘继续运行；右键托盘图标可退出</small></span><input v-model="prefs.closeToTray" type="checkbox" class="sw" @change="savePrefs"></label>
+        <label v-if="capabilities?.tray" class="toggle-line"><span><strong>{{ rustTrayPilot ? '关闭窗口后留在菜单栏（本次运行）' : '关闭窗口时最小化到托盘' }}</strong><small>{{ rustTrayPilot ? '从菜单栏 PS 可恢复或退出；此选项不保存到配置文件' : '点 × 后在右下角托盘继续运行；右键托盘图标可退出' }}</small></span><input v-model="prefs.closeToTray" :disabled="savingPrefs || !confirmedPrefs" type="checkbox" class="sw" @change="savePrefs"></label>
         <label v-if="capabilities?.autoUpdate" class="toggle-line gap"><span><strong>自动检查更新</strong><small>每次打开软件自动检查新版本，有更新会直接弹出提示</small></span><input v-model="prefs.autoUpdate" type="checkbox" class="sw" @change="savePrefs"></label>
         <div class="version-line">
           <span>当前版本 <strong>v{{ appVersion }}</strong></span>

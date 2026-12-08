@@ -1,9 +1,12 @@
+import { invoke, isTauri } from '@tauri-apps/api/core';
+import { createTauriBackend } from './tauri-api';
+
 export interface Value { exists: boolean; items: string[] | null; kind?: string }
-export interface Capabilities { platform: 'windows' | 'darwin'; scopes: string[]; apps: boolean; traffic: boolean; tray: boolean; autoUpdate: boolean; autoDetect: boolean; terminal: 'powershell' | 'posix' }
-export interface ScopeState { id: string; readable: boolean; enabled: boolean; summary?: string; error?: string; values: Record<string, Value> }
+export interface Capabilities { platform: 'windows' | 'darwin'; scopes: string[]; apps: boolean; traffic: boolean; tray: boolean; autoUpdate: boolean; autoDetect: boolean; terminal: 'powershell' | 'posix'; readOnly?: boolean; snapshots?: boolean; probe?: boolean }
+export interface ScopeState { id: string; readable: boolean; enabled: boolean; summary?: string; error?: string; values: Record<string, Value> | null }
 export interface Settings { http: string; socks: string; preset: string; networkService?: string }
 export interface NetworkService { id: string; name: string; enabled: boolean }
-export interface Dashboard { scopes: ScopeState[]; settings: Settings; networkServices: NetworkService[]; httpReachable: boolean; socksReachable: boolean; updatedAt: string; dataDir: string }
+export interface Dashboard { scopes: ScopeState[]; settings: Settings; networkServices: NetworkService[]; httpReachable: boolean; socksReachable: boolean; reachabilityChecked?: boolean; updatedAt: string; dataDir: string }
 export interface Result { scope: string; success: boolean; message: string }
 export interface Report { backup: string; results: Result[] }
 export interface Snapshot { id: string; createdAt: string; legacy: boolean; platform: string; networkServiceName?: string; compatible: boolean; reason?: string }
@@ -22,7 +25,7 @@ export interface DetectedPort { software: string; process: string; pid: number; 
 export interface DetectResult { found: boolean; software: string; http: string; socks: string; internet: boolean; latencyMs: number; message: string; candidates: DetectedPort[] }
 export interface Prefs { closeToTray: boolean; autoUpdate: boolean; trayHintShown?: boolean }
 export interface UpdateInfo { current: string; latest: string; available: boolean; notes: string; page: string; size: number }
-interface Backend {
+export interface Backend {
  Capabilities(): Promise<Capabilities>;
  TerminalCommand(settings: Settings): Promise<string>;
  AppVersion(): Promise<string>;
@@ -50,7 +53,8 @@ interface Backend {
   ExecuteProcessPlan(token: string, force: boolean): Promise<ProcessOutcome>;
 }
 declare global { interface Window { go?: { main?: { App?: Backend } } } }
-export const preview = !window.go?.main?.App;
+const tauri = isTauri();
+export const preview = !tauri && !window.go?.main?.App;
 const unavailable = async (): Promise<never> => { throw new Error('网页为只读设计预览。请打开桌面版执行真实操作。'); };
 const empty = { exists: false, items: null };
 const text = (s: string): Value => ({ exists: true, items: [s] });
@@ -63,7 +67,7 @@ const sample: Dashboard = {
   ], settings: { http: '127.0.0.1:7897', socks: '127.0.0.1:7898', preset: 'Clash Verge' },
   networkServices: [], httpReachable: true, socksReachable: true, updatedAt: new Date().toISOString(), dataDir: '桌面版自动读取原 data 目录',
 };
-export const api: Backend = window.go?.main?.App ?? {
+export const api: Backend = tauri ? createTauriBackend(invoke) : window.go?.main?.App ?? {
   Capabilities: async () => ({ platform: 'windows', scopes: ['windows', 'git', 'npm', 'environment'], apps: true, traffic: true, tray: true, autoUpdate: true, autoDetect: true, terminal: 'powershell' }),
   TerminalCommand: unavailable,
   AppVersion: async () => 'preview',

@@ -174,8 +174,14 @@ function Write-ProxyScope {
 function Invoke-ProxyChange {
     param($Changes)
     $before = Get-ProxyState
+    # Back up only touched scopes so undo cannot erase later unrelated changes.
+    $snapshot = [ordered]@{ SchemaVersion = 2; CapturedAt = $before.CapturedAt; ReadStatus = [ordered]@{} }
+    foreach ($scope in (Get-FieldNames $Changes)) {
+        $snapshot[$scope] = $before.$scope
+        $snapshot.ReadStatus[$scope] = $before.ReadStatus.$scope
+    }
     # Never modify any scope unless the entire backup has reached disk.
-    $backup = Save-ProxyBackup $before
+    $backup = Save-ProxyBackup $snapshot
     foreach ($scope in (Get-FieldNames $Changes)) {
         try {
             if (-not $before.ReadStatus.$scope.Success) { throw "Cannot read original state: $($before.ReadStatus.$scope.Error)" }
@@ -204,17 +210,26 @@ function New-ProxyChanges {
                 $changes.WinInet = @{ ProxyEnable = [int]$Enabled }
                 if ($Enabled) {
                     $changes.WinInet.ProxyServer = "http=$HttpEndpoint;https=$HttpEndpoint" + $(if ($SocksEndpoint) { ";socks=$SocksEndpoint" })
-                    $changes.WinInet.ProxyOverride = '<local>;localhost;127.0.0.1;::1'
+                    # Existing WinINET bypass rules belong to the user.
                 }
             }
             UserEnvironment {
-                $vals = @{ HTTP_PROXY = $url; HTTPS_PROXY = $url; ALL_PROXY = $url; NO_PROXY = $null }
+                $vals = @{ HTTP_PROXY = $url; HTTPS_PROXY = $url; ALL_PROXY = $url }
                 if ($Enabled) {
-                    $vals.NO_PROXY = 'localhost,127.0.0.1,::1'
                     if ($SocksEndpoint) { $vals.ALL_PROXY = "socks5://$SocksEndpoint" }
                 }
-                $changes.UserEnvironment = $vals
+                $changes.UserEnvironment = $vals.Clone()
                 $changes.ProcessEnvironment = $vals.Clone()
+                # User and process values may differ. Preserve both, including
+                # an explicitly empty value, and never delete bypass on disable.
+                if ($Enabled) {
+                    if ($null -eq [Environment]::GetEnvironmentVariable('NO_PROXY', 'User')) {
+                        $changes.UserEnvironment.NO_PROXY = 'localhost,127.0.0.1,::1'
+                    }
+                    if ($null -eq [Environment]::GetEnvironmentVariable('NO_PROXY', 'Process')) {
+                        $changes.ProcessEnvironment.NO_PROXY = 'localhost,127.0.0.1,::1'
+                    }
+                }
             }
             Git { $changes.Git = @{ HttpProxy = $url; HttpsProxy = $url } }
             Npm { $changes.Npm = @{ Proxy = $url; HttpsProxy = $url } }

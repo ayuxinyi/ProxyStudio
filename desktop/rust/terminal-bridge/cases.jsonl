@@ -1,0 +1,422 @@
+{"args":["NÏCÖDÉ","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","HELLO",":tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.jsona","a..b","line1\nline2"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","d","  padded  😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["abc","ab","{name} has {count} itemsİstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts","hello","emoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","trailing.","😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["😀","","./x/**/*.json"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","tab\tseparated","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a","日本語のテキストİstanbul","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.",".leading","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","trailing.","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["{name} has {count} items","a:b:c","tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a.b.c","line1\nline2","src/a/b.ts"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1a😀b😀c","emoji 👍🏽 mix","ΣΊΣΥΦΟΣ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.json","Hello World","*"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["emoji 👍🏽 mix","ix","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["é","src/a/b.ts","HELLOHello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..b","hello world","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","ΣΊΣΥ","ΣΊΣΥΦΟΣ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["-","😀","key_name-1"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["{name} has {count} items","straße./x/**/*.json","./x/**/*.json"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["line1\nline2a😀b😀c","abc","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":","a:b:c  padded  ","line1\nline2"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["","ell","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bom","HELLO","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["😀","src/a/b.ts","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bomHello World","a.b.c","bomH"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":",":","a..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":",":","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello","ab","l"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","emoji 👍🏽 mix","NG"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","ΣΊΣΥΦΟΣa","ΣΥΦΟΣ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a","ab","a"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World./x/**/*.json","ΣΊΣΥΦΟΣ",":abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキストé","./x/**/*.json","ΣΊΣΥΦΟΣHELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a.b.c","日本語のテキスト","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["abc","a..b","a"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","  padded  ﻿bom","s:key.pa"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["","a..bstraße","emoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["straße","a.b.c","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..b日本語のテキスト","line1\nline2","src/a/b.tsa..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["line1\nline2","a.b.c","a"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":","hello world","./x/**/*.json"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["emoji 👍🏽 mix","hello world","tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","a.b.c","日本語のテキスト"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","ab","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","ded","key_name-1"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト","İstanbul","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1","e","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..bemoji 👍🏽 mix","a:b:c","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","ünïcödé",":"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","İstanbul",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path",".leading","é"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a","HELLO","src/a/b.ts"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト","😀a😀b😀c","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","ns:key.path","a😀b😀c"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["line1\nline2","ünïcödé","ünïcödé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c",":","emoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bom","日本語のテキスト","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣé","hello worldhello",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a😀b😀c","a","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["mi","emoji 👍🏽 mix",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World","a😀b😀c","a"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.trailing.",":",":"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["WO","ünïcödé","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","tab\tseparated",".leading"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["emoji 👍🏽 mix","src/a/b.ts","emoji 👍🏽 mixa.b.c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1","emoji 👍🏽 mix","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts",".leading","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[" {COUNT} ITEMS","straße","{name} has {count} items"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1","abcünïcödé","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..bHello World","tab\tseparateda..b","akey_name-1"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["straße","hello world{name} has {count} items","a..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello worlda","﻿bom","﻿b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ünïcödé","emoji 👍🏽 mix","CÖDÉ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.pathé","ΣΊΣΥΦΟΣ","ΣΥΦ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["{name} has {count} items","./x/**/*.json﻿bom","ab"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c","A:","a..b"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts","  padded  ","./x/**/*.json"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","Hello World","a😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["{name} has {count} items","emoji 👍🏽 mix","😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.json","trailing.","key_name-1"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","emoji 👍🏽 mix","{name} has {count} items😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキストHello World","HELLO","日本語のテキスト"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","./x/**/*.json日本語のテキスト","😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leadingΣΊΣΥΦΟΣ","{name} has {count} items","asrc/a/b.ts"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["line1\nline2","abc","😀ns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","日本語のテキスト","trailing.:"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","ns:key.path","tab\tseparated"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["HELLO","","abca😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","line1\nline2","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","ns:key.path","a:b:c"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["{name} has {count} items","line1\nline2","{count} it"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c","ab","a:b:"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["tab\tseparated","a","﻿bomemoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.","ab","line1\nline2ünïcödé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","Hello World","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","straße","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","b","trailing.tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","TANBU","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World","a","A"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","é","HELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bom","a","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["abc","日本語のテキスト","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.json","{name} has {count} items","ünïcödé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","{name} has {count} items","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c","İstanbul","tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","  padded  ","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a",":","  padded  a😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.","g.","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["emoji 👍🏽 mix","日本語のテキストa😀b😀c","src/a/b.ts.leading"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","straße","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.","éemoji 👍🏽 mix","a.b.c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts","  padded  ","日本語のテキスト"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","trailing.","t"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.json","S","hellohello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","straße","rl"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":","","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":",":","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","a.b.c","a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","o worl","HELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト","ab","tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bom","😀","hello worldHELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿boma😀b😀c","  padded  ","abhello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","hello  padded  ","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ab","{name} has {count} items","HELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","a.b.c","HELLO"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ame} has {count} ","  padded  a..b","{name} has {count} items"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".","a.b.c","ab"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","ns:key.path",".leading"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["hello world","Hello World","Hello Worldé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.Hello World","emoji 👍🏽 mix","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["😀","HELLO","ns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","日本語のテキスト","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a😀b😀c","key_name-1ns:key.path","a"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path:","a.b.c","a..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello","straße","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","Hello World","ünïcödéns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","hello","h"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["j","a.b.c","./x/**/*.json"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c","src/a/b.ts",":"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["emoji 👍🏽 mix","tab\tseparated","a:b:c.leading"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  key_name-1","tab\tseparated","ns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a.b.c","straße",":"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","straße","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["abc","ΣΊΣΥΦΟΣ","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["","ΣΊΣΥΦΟΣ","a.b.c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト","{name} has {count} items","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello","a./x/**/*.json","line1\nline2"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["C","a.b.c","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["😀","😀","ünïcödé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World",".leading","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","key_name-1","de"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.tsİstanbul","ß","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..bab","a.b.c","İstanbulhello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["trailing.","key_name-1","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..b","Hello World","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a","日本語のテキスト","a😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a:b:c","straße","a"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1","ab","hello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World","Hello World","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ😀","tab\tseparated","ΣΊΣΥΦΟΣ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["line1\nline2","😀","Hello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..bns:key.path","a😀b😀ctab\tseparated","epa"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","HELLO","ünïcödé"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts","straße","a😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a.b.c.leading","HELLO","a..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["A:B:C","a:b:c","trailing."],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","  padded  ","a.b.c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_name-1","ab",".leading"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["arat","tab\tseparated","aemoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[".leading","  padded  Hello World","ns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["straßehello world","{name} has {count} items",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["\tSEPAR","tab\tseparated","éHello World"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["key_n","ünïcödékey_name-1","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["é","Hello World"," Wor"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ns:key.path","{name} has {count} items","ME} HAS {COUNT} IT"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a😀b😀c","AB","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["./x/**/*.json","😀src/a/b.ts","/x/**/"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["abc","日本語のテキストab",":"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト","a","😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","ab","ELL"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","Hello World","hello world"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["1\nl","hello","line1\nline2"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","hello world","a😀b😀ca..b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語のテキスト﻿bom","テキスト﻿bo","tab\tseparated"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["HELLO","LL","line1\nline2"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello Worlda","src/a/b.ts","key_name-1"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["éemoji 👍🏽 mix","  padded  :","﻿bom😀"],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["src/a/b.ts","a","a😀b😀c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a😀b😀c","./x/**/*.json","straßehello"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":","abtab\tseparated","😀"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a..b","emoji 👍🏽 mix","ns:key.path"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["hello world","line1\nline2","ab"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["😀","key_name-1a:b:c","ame-1a:b:c"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["  padded  ","straße","emoji 👍🏽 mix"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":[":","hello world","OR"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a.b.c","straße","src/a/b.ts"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["Hello World","a😀b😀c","abc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["héllo wörld","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["👍🏽 thumbs","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["日本語","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["é","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["İstanbul","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["straße","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ılık ırmak","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["👨‍👩‍👧 family","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a b","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["ΣΊΣΥΦΟΣ","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a😀b","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["﻿bom","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a²b x½ y①","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["aⅠb Ⅻ","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["a𐐀b 𝐀bc","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["कि ٣٤","ünïcödé",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","héllo wörld",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","👍🏽 thumbs",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","日本語",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","é",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","İstanbul",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","straße",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ılık ırmak",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","👨‍👩‍👧 family",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","a b",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ΣΊΣΥΦΟΣ",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","a😀b",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","﻿bom",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","a²b x½ y①",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","aⅠb Ⅻ",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","a𐐀b 𝐀bc",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","कि ٣٤",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","héllo wörld"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","👍🏽 thumbs"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","日本語"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","é"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","İstanbul"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","straße"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","ılık ırmak"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","👨‍👩‍👧 family"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","a b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","ΣΊΣΥΦΟΣ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","a😀b"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","﻿bom"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","a²b x½ y①"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","aⅠb Ⅻ"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","a𐐀b 𝐀bc"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["NÏCÖDÉ","ünïcödé","कि ٣٤"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:7897' HTTPS_PROXY='http://127.0.0.1:7897' ALL_PROXY='http://127.0.0.1:7897'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:7897","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:7897' HTTPS_PROXY='http://127.0.0.1:7897' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:7897","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:7897' HTTPS_PROXY='http://127.0.0.1:7897' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:7897","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:7897' HTTPS_PROXY='http://127.0.0.1:7897' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:7897","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:7897' HTTPS_PROXY='http://127.0.0.1:7897' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","localhost:80",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://localhost:80' HTTPS_PROXY='http://localhost:80' ALL_PROXY='http://localhost:80'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","localhost:80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://localhost:80' HTTPS_PROXY='http://localhost:80' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","localhost:80","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://localhost:80' HTTPS_PROXY='http://localhost:80' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","localhost:80","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://localhost:80' HTTPS_PROXY='http://localhost:80' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","localhost:80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://localhost:80' HTTPS_PROXY='http://localhost:80' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::1]:7897",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::1]:7897' HTTPS_PROXY='http://[::1]:7897' ALL_PROXY='http://[::1]:7897'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::1]:7897","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::1]:7897' HTTPS_PROXY='http://[::1]:7897' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::1]:7897","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::1]:7897' HTTPS_PROXY='http://[::1]:7897' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::1]:7897","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::1]:7897' HTTPS_PROXY='http://[::1]:7897' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::1]:7897","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::1]:7897' HTTPS_PROXY='http://[::1]:7897' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy.example:65535",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy.example:65535' HTTPS_PROXY='http://proxy.example:65535' ALL_PROXY='http://proxy.example:65535'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy.example:65535","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy.example:65535' HTTPS_PROXY='http://proxy.example:65535' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy.example:65535","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy.example:65535' HTTPS_PROXY='http://proxy.example:65535' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy.example:65535","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy.example:65535' HTTPS_PROXY='http://proxy.example:65535' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy.example:65535","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy.example:65535' HTTPS_PROXY='http://proxy.example:65535' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[localhost]:+80",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[localhost]:+80' HTTPS_PROXY='http://[localhost]:+80' ALL_PROXY='http://[localhost]:+80'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[localhost]:+80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[localhost]:+80' HTTPS_PROXY='http://[localhost]:+80' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[localhost]:+80","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[localhost]:+80' HTTPS_PROXY='http://[localhost]:+80' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[localhost]:+80","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[localhost]:+80' HTTPS_PROXY='http://[localhost]:+80' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[localhost]:+80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[localhost]:+80' HTTPS_PROXY='http://[localhost]:+80' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:00080",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:00080' HTTPS_PROXY='http://127.0.0.1:00080' ALL_PROXY='http://127.0.0.1:00080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:00080","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:00080' HTTPS_PROXY='http://127.0.0.1:00080' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:00080","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:00080' HTTPS_PROXY='http://127.0.0.1:00080' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:00080","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:00080' HTTPS_PROXY='http://127.0.0.1:00080' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","127.0.0.1:00080","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://127.0.0.1:00080' HTTPS_PROXY='http://127.0.0.1:00080' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::ffff:192.0.2.1]:443",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::ffff:192.0.2.1]:443' HTTPS_PROXY='http://[::ffff:192.0.2.1]:443' ALL_PROXY='http://[::ffff:192.0.2.1]:443'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::ffff:192.0.2.1]:443","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::ffff:192.0.2.1]:443' HTTPS_PROXY='http://[::ffff:192.0.2.1]:443' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::ffff:192.0.2.1]:443","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::ffff:192.0.2.1]:443' HTTPS_PROXY='http://[::ffff:192.0.2.1]:443' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::ffff:192.0.2.1]:443","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::ffff:192.0.2.1]:443' HTTPS_PROXY='http://[::ffff:192.0.2.1]:443' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","[::ffff:192.0.2.1]:443","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://[::ffff:192.0.2.1]:443' HTTPS_PROXY='http://[::ffff:192.0.2.1]:443' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy-01.corp:8080",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy-01.corp:8080' HTTPS_PROXY='http://proxy-01.corp:8080' ALL_PROXY='http://proxy-01.corp:8080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy-01.corp:8080","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy-01.corp:8080' HTTPS_PROXY='http://proxy-01.corp:8080' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy-01.corp:8080","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy-01.corp:8080' HTTPS_PROXY='http://proxy-01.corp:8080' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy-01.corp:8080","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy-01.corp:8080' HTTPS_PROXY='http://proxy-01.corp:8080' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","proxy-01.corp:8080","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://proxy-01.corp:8080' HTTPS_PROXY='http://proxy-01.corp:8080' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80",""],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' ALL_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' ALL_PROXY='socks5://127.0.0.1:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","[::1]:1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' ALL_PROXY='socks5://[::1]:1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","socks.corp:1"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' ALL_PROXY='socks5://socks.corp:1'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"export HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80' ALL_PROXY='socks5://[localhost]:+1080'\nexport http_proxy=\"$HTTP_PROXY\" https_proxy=\"$HTTPS_PROXY\" all_proxy=\"$ALL_PROXY\"\nexport NO_PROXY=\"${NO_PROXY-${no_proxy-localhost,127.0.0.1,::1}}\"\nexport no_proxy=\"${no_proxy-$NO_PROXY}\"","post":true}
+{"args":["posix","",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","bad",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","localhost:0",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","localhost:65536",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",""],"error":"HTTP: 主机名过长","fn":"TerminalCommand","post":true}
+{"args":["posix","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",""],"error":"HTTP: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["posix","a..b:80",""],"error":"HTTP: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["posix","主机:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","[fe80::1%en0]:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","host'$(id):80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","host:80;touch /tmp/unwanted",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","host:80\ntrue",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","http://host:80",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","host:８０",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","host\u0000name:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","localhost:0"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","localhost:65536"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80"],"error":"SOCKS: 主机名过长","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80"],"error":"SOCKS: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","a..b:80"],"error":"SOCKS: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","主机:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","[fe80::1%en0]:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","host'$(id):80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","host:80;touch /tmp/unwanted"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","host:80\ntrue"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","http://host:80"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","host:８０"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["posix","127.0.0.1:7897","host\u0000name:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'; $env:ALL_PROXY='http://127.0.0.1:7897'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:7897","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:7897","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:7897","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:7897","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:7897'; $env:HTTPS_PROXY='http://127.0.0.1:7897'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","localhost:80",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://localhost:80'; $env:HTTPS_PROXY='http://localhost:80'; $env:ALL_PROXY='http://localhost:80'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","localhost:80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://localhost:80'; $env:HTTPS_PROXY='http://localhost:80'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","localhost:80","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://localhost:80'; $env:HTTPS_PROXY='http://localhost:80'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","localhost:80","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://localhost:80'; $env:HTTPS_PROXY='http://localhost:80'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","localhost:80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://localhost:80'; $env:HTTPS_PROXY='http://localhost:80'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::1]:7897",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::1]:7897'; $env:HTTPS_PROXY='http://[::1]:7897'; $env:ALL_PROXY='http://[::1]:7897'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::1]:7897","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::1]:7897'; $env:HTTPS_PROXY='http://[::1]:7897'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::1]:7897","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::1]:7897'; $env:HTTPS_PROXY='http://[::1]:7897'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::1]:7897","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::1]:7897'; $env:HTTPS_PROXY='http://[::1]:7897'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::1]:7897","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::1]:7897'; $env:HTTPS_PROXY='http://[::1]:7897'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy.example:65535",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy.example:65535'; $env:HTTPS_PROXY='http://proxy.example:65535'; $env:ALL_PROXY='http://proxy.example:65535'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy.example:65535","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy.example:65535'; $env:HTTPS_PROXY='http://proxy.example:65535'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy.example:65535","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy.example:65535'; $env:HTTPS_PROXY='http://proxy.example:65535'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy.example:65535","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy.example:65535'; $env:HTTPS_PROXY='http://proxy.example:65535'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy.example:65535","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy.example:65535'; $env:HTTPS_PROXY='http://proxy.example:65535'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[localhost]:+80",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[localhost]:+80'; $env:HTTPS_PROXY='http://[localhost]:+80'; $env:ALL_PROXY='http://[localhost]:+80'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[localhost]:+80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[localhost]:+80'; $env:HTTPS_PROXY='http://[localhost]:+80'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[localhost]:+80","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[localhost]:+80'; $env:HTTPS_PROXY='http://[localhost]:+80'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[localhost]:+80","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[localhost]:+80'; $env:HTTPS_PROXY='http://[localhost]:+80'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[localhost]:+80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[localhost]:+80'; $env:HTTPS_PROXY='http://[localhost]:+80'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:00080",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:00080'; $env:HTTPS_PROXY='http://127.0.0.1:00080'; $env:ALL_PROXY='http://127.0.0.1:00080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:00080","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:00080'; $env:HTTPS_PROXY='http://127.0.0.1:00080'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:00080","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:00080'; $env:HTTPS_PROXY='http://127.0.0.1:00080'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:00080","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:00080'; $env:HTTPS_PROXY='http://127.0.0.1:00080'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","127.0.0.1:00080","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://127.0.0.1:00080'; $env:HTTPS_PROXY='http://127.0.0.1:00080'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::ffff:192.0.2.1]:443",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::ffff:192.0.2.1]:443'; $env:HTTPS_PROXY='http://[::ffff:192.0.2.1]:443'; $env:ALL_PROXY='http://[::ffff:192.0.2.1]:443'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::ffff:192.0.2.1]:443","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::ffff:192.0.2.1]:443'; $env:HTTPS_PROXY='http://[::ffff:192.0.2.1]:443'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::ffff:192.0.2.1]:443","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::ffff:192.0.2.1]:443'; $env:HTTPS_PROXY='http://[::ffff:192.0.2.1]:443'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::ffff:192.0.2.1]:443","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::ffff:192.0.2.1]:443'; $env:HTTPS_PROXY='http://[::ffff:192.0.2.1]:443'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","[::ffff:192.0.2.1]:443","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://[::ffff:192.0.2.1]:443'; $env:HTTPS_PROXY='http://[::ffff:192.0.2.1]:443'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy-01.corp:8080",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy-01.corp:8080'; $env:HTTPS_PROXY='http://proxy-01.corp:8080'; $env:ALL_PROXY='http://proxy-01.corp:8080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy-01.corp:8080","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy-01.corp:8080'; $env:HTTPS_PROXY='http://proxy-01.corp:8080'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy-01.corp:8080","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy-01.corp:8080'; $env:HTTPS_PROXY='http://proxy-01.corp:8080'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy-01.corp:8080","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy-01.corp:8080'; $env:HTTPS_PROXY='http://proxy-01.corp:8080'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","proxy-01.corp:8080","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://proxy-01.corp:8080'; $env:HTTPS_PROXY='http://proxy-01.corp:8080'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80",""],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:ALL_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","127.0.0.1:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:ALL_PROXY='socks5://127.0.0.1:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","[::1]:1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:ALL_PROXY='socks5://[::1]:1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","socks.corp:1"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:ALL_PROXY='socks5://socks.corp:1'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80","[localhost]:+1080"],"fn":"TerminalCommand","ok":"$env:HTTP_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:HTTPS_PROXY='http://a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.a.abc:80'; $env:ALL_PROXY='socks5://[localhost]:+1080'; if ($null -eq $env:NO_PROXY) { $env:NO_PROXY='localhost,127.0.0.1,::1' }","post":true}
+{"args":["powershell","",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell","bad",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell","localhost:0",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","localhost:65536",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",""],"error":"HTTP: 主机名过长","fn":"TerminalCommand","post":true}
+{"args":["powershell","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",""],"error":"HTTP: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["powershell","a..b:80",""],"error":"HTTP: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["powershell","主机:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","[fe80::1%en0]:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","host'$(id):80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","host:80;touch /tmp/unwanted",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","host:80\ntrue",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","http://host:80",""],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell","host:８０",""],"error":"HTTP: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","host\u0000name:80",""],"error":"HTTP: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","localhost:0"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","localhost:65536"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80"],"error":"SOCKS: 主机名过长","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80"],"error":"SOCKS: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","a..b:80"],"error":"SOCKS: 主机名无效","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","主机:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","[fe80::1%en0]:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","host'$(id):80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","host:80;touch /tmp/unwanted"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","host:80\ntrue"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","http://host:80"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","host:８０"],"error":"SOCKS: 端口必须在 1–65535 之间","fn":"TerminalCommand","post":true}
+{"args":["powershell","127.0.0.1:7897","host\u0000name:80"],"error":"SOCKS: 主机名含非法字符","fn":"TerminalCommand","post":true}
+{"args":["","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["POSIX","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["POSIX","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["POSIX","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["PowerShell","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["PowerShell","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["PowerShell","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["cmd","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["cmd","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["cmd","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["zsh","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["zsh","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["zsh","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell;true","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["powershell;true","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["powershell;true","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["\u0000","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["\u0000","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["\u0000","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["主机","127.0.0.1:7897",""],"error":"不支持的终端类型","fn":"TerminalCommand","post":true}
+{"args":["主机","bad","bad"],"error":"HTTP: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}
+{"args":["主机","127.0.0.1:7897","bad"],"error":"SOCKS: 地址应为 host:port，IPv6 使用 [::1]:端口","fn":"TerminalCommand","post":true}

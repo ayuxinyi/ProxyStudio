@@ -187,17 +187,10 @@ function Import-ManagedApp {
     $newId
 }
 
-function Start-ManagedApp {
-    param(
-        [string]$AppId,
-        [string]$ProxyHttp,
-        [string]$ProxySocks
-    )
-    $app = Assert-ManagedAppReady $AppId $ProxyHttp $ProxySocks
-    $realPath = [Environment]::ExpandEnvironmentVariables($app.Path)
-
+function New-ManagedAppStartInfo {
+    param($App, [string]$ProxyHttp, [string]$ProxySocks)
     $psi = New-Object System.Diagnostics.ProcessStartInfo
-    $psi.FileName = $realPath
+    $psi.FileName = [Environment]::ExpandEnvironmentVariables($App.Path)
     $psi.UseShellExecute = $false
 
     if ($app.Mode -eq 'Chromium') {
@@ -209,10 +202,18 @@ function Start-ManagedApp {
         $psi.EnvironmentVariables['HTTP_PROXY'] = "http://$ProxyHttp"
         $psi.EnvironmentVariables['HTTPS_PROXY'] = "http://$ProxyHttp"
         $psi.EnvironmentVariables['ALL_PROXY'] = if ($ProxySocks) { "socks5://$ProxySocks" } else { "http://$ProxyHttp" }
-        $psi.EnvironmentVariables['NO_PROXY'] = 'localhost,127.0.0.1,::1'
+        if (-not $psi.EnvironmentVariables.ContainsKey('NO_PROXY')) {
+            $psi.EnvironmentVariables['NO_PROXY'] = 'localhost,127.0.0.1,::1'
+        }
         if ($app.Arguments) { $psi.Arguments = $app.Arguments }
     }
+    $psi
+}
 
+function Start-ManagedApp {
+    param([string]$AppId, [string]$ProxyHttp, [string]$ProxySocks)
+    $app = Assert-ManagedAppReady $AppId $ProxyHttp $ProxySocks
+    $psi = New-ManagedAppStartInfo $app $ProxyHttp $ProxySocks
     $proc = [System.Diagnostics.Process]::Start($psi)
     if ($proc) {
         $script:RunningApps[$AppId] = $proc

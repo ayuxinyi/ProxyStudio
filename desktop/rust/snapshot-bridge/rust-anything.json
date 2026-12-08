@@ -1,0 +1,105 @@
+{
+  "schema": "rust-anything/bridge@1",
+  "root": "../..",
+  "unit": "internal/snapshotpolicy/",
+  "language": "go",
+  "kind": "ffi",
+  "crate_name": "snapshot-bridge",
+  "exports": [
+    {
+      "name": "SnapshotCompatibility",
+      "file": "internal/snapshotpolicy/validation.go",
+      "line": 7,
+      "params": [
+        {
+          "name": "currentPlatform",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "version",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        },
+        {
+          "name": "platform",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "networkService",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "readableSystem",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        }
+      ],
+      "returns": "[boolean, string]",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(bool, string)",
+      "prototype": "func SnapshotCompatibility(currentPlatform string, version int, platform, networkService string, readableSystem bool) (bool, string)"
+    },
+    {
+      "name": "ValidateFieldValue",
+      "file": "internal/snapshotpolicy/validation.go",
+      "line": 28,
+      "params": [
+        {
+          "name": "scope",
+          "ts_type": "string",
+          "optional": false,
+          "rest": false,
+          "native_type": "string"
+        },
+        {
+          "name": "allowed",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        },
+        {
+          "name": "exists",
+          "ts_type": "boolean",
+          "optional": false,
+          "rest": false,
+          "native_type": "bool"
+        },
+        {
+          "name": "itemCount",
+          "ts_type": "int",
+          "optional": false,
+          "rest": false,
+          "native_type": "int"
+        }
+      ],
+      "returns": "void",
+      "is_async": false,
+      "is_generator": false,
+      "type_params": [],
+      "uses_instanceof": false,
+      "native_return": "(error)",
+      "prototype": "func ValidateFieldValue(scope string, allowed, exists bool, itemCount int) error"
+    }
+  ],
+  "classes": [],
+  "js_only": [],
+  "messages": true,
+  "end_state": "scaffold"
+}

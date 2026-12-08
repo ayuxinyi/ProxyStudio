@@ -1,0 +1,825 @@
+{"args":["İstanbul",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello world",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["HELLOünïcödé",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abc",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:chello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀csrc/a/b.ts",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2İstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":ΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2hello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキスト",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["﻿bom",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["trailing.",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["key_name-1",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leading",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödé",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  😀",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straßestraße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.json",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} items",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["key_name-1line1\nline2",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["HELLO",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a.b.c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキスト",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["helloa..b",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a.b.c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ab",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.jsonİstanbul",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abc",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["aa:b:c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀ca.b.c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a..bab",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣhello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödéHello World",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["é",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["key_name-1",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["﻿bom",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ab",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello World",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparatedünïcödé",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["emoji 👍🏽 mix",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["trailing.straße",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  tab\tseparated",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["trailing.",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leadingΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  ",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello Worldtrailing.",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.ts",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} itemsab",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a..b",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["emoji 👍🏽 mix",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} items",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.path",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Hello Worlda:b:c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leadingtab\tseparated",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  .leading",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.path",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["hello world",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣ",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abemoji 👍🏽 mix",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["İstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straße",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["trailing.  padded  ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödé",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leadingünïcödé",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello﻿bom",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated./x/**/*.json",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.jsonİstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["HELLO",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["trailing.a..b",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.ts",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödéhello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.json",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a..b",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello World",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abé",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello Worldsrc/a/b.ts",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparateda",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["é",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["key_name-1a.b.c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["é  padded  ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} items😀",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  日本語のテキスト",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["emoji 👍🏽 mix  padded  ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキスト日本語のテキスト",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["é日本語のテキスト",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["aé",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leading",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödéa:b:c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣkey_name-1",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["﻿bomHELLO",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["HELLOİstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  ns:key.path",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["HELLO.leading",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:c:",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣ﻿bom",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["HELLOünïcödé",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  hello world",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:cline1\nline2",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello World./x/**/*.json",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leadinga😀b😀c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀a.b.c",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a.b.csrc/a/b.ts",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated日本語のテキスト",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} itemstab\tseparated",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["{name} has {count} items.leading",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":hello",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a.b.chello world",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":straße",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀./x/**/*.json",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abİstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello World😀",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["helloa.b.c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello worldsrc/a/b.ts",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["trailing.ΣΊΣΥΦΟΣ",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["  padded  ns:key.path",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキスト  padded  ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abcİstanbul",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ünïcödéstraße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello worldünïcödé",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["key_name-1key_name-1",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキストhello world",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparatedhello",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straße:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.tssrc/a/b.ts",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.tsİstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語のテキスト{name} has {count} items",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.jsona",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.tsns:key.path",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.jsoné",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.tsΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["İstanbul﻿bom",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ab./x/**/*.json",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["éHELLO",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀ab",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparateda",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["İstanbulemoji 👍🏽 mix",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2a:b:c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated😀",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["😀a.b.c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:c.leading",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":a.b.c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["./x/**/*.jsonΣΊΣΥΦΟΣ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣİstanbul",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a..bemoji 👍🏽 mix",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀c.leading",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["akey_name-1",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀cstraße",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["abcemoji 👍🏽 mix",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.pathhello world",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2日本語のテキスト",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hellostraße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["﻿bomline1\nline2",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:c:",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.tstrailing.",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straßestraße",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparated日本語のテキスト",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:cabc",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a.b.chello world",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ΣΊΣΥΦΟΣ.leading",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a:b:cline1\nline2",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.path  padded  ",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["abca..b",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["straße:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.pathns:key.path",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["Hello Worldabc",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":emoji 👍🏽 mix",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":tab\tseparated",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello worldé",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["src/a/b.ts:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["hellons:key.path",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["line1\nline2é",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["hello world﻿bom",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["aba..b",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ns:key.patha:b:c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["éstraße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[".leadinga:b:c",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["tab\tseparatedstraße",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b😀chello",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["héllo wörld",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["👍🏽 thumbs",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["日本語",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["ılık ırmak",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["👨‍👩‍👧 family",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a b",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a😀b",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a²b x½ y①",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["aⅠb Ⅻ",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a𐐀b 𝐀bc",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["कि ٣٤",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["localhost:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["my-proxy.local:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["my-proxy.local:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["Proxy.Example:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["Proxy.Example:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.0.0.1:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.0.0.1:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["127.000.0.1:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["127.000.0.1:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::1]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[::ffff:192.0.2.1]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.0.2.1]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[2001:db8:1:2:3:4:5:6]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[localhost]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[localhost]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["[127.0.0.1]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[127.0.0.1]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:1",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:1",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:65535",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:65535",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:+80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:+80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:00080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:00080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:000000000000000000000000000000000000000080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:000000000000000000000000000000000000000080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[fe80::1%en0]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:1",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:1",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:65535",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:65535",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:+80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:+80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:00080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:00080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:000000000000000000000000000000000000000080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:000000000000000000000000000000000000000080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["[::ffff:192.168.001.1]:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:1",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:1",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:65535",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:65535",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:+80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:+80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:00080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:00080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:000000000000000000000000000000000000000080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:000000000000000000000000000000000000000080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a..b:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:1",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:1",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:65535",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:65535",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:+80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:+80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:00080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:00080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:000000000000000000000000000000000000000080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:000000000000000000000000000000000000000080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["-host:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["-host:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:1",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:1",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:65535",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:65535",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:+80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:+80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:00080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:00080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:000000000000000000000000000000000000000080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:000000000000000000000000000000000000000080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host-:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host-:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:1",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:1",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:65535",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:65535",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:+80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:+80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:00080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:00080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:000000000000000000000000000000000000000080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:000000000000000000000000000000000000000080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["host.:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host.:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:1",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:1",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:65535",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:65535",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:+80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:+80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:00080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:00080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:000000000000000000000000000000000000000080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:000000000000000000000000000000000000000080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a_b:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:1",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:1",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:65535",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:65535",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:+80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:+80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:00080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:00080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:000000000000000000000000000000000000000080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:000000000000000000000000000000000000000080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["主机:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["主机:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:1",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:1",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:65535",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:65535",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:+80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:+80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:00080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:00080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:000000000000000000000000000000000000000080",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:000000000000000000000000000000000000000080",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["İ:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["İ:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:1",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65535",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65535",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:+80",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:+80",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:00080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:00080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000000000000000000000000000000000000000080",false],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:000000000000000000000000000000000000000080",true],"error":"主机名无效","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:1",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:1",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65535",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65535",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:+80",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:+80",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:00080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:00080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:000000000000000000000000000000000000000080",false],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:000000000000000000000000000000000000000080",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:1",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:1",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:80",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:80",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65535",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65535",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:0",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65536",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:65536",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:+80",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:+80",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:-1",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:-1",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:00080",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:00080",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:８０",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:８０",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:000000000000000000000000000000000000000080",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:000000000000000000000000000000000000000080",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:9223372036854775808",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb:9223372036854775808",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["",true],"fn":"ValidateEndpoint","ok":null,"post":true}
+{"args":[":80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":[":80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[]:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[]:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["localhost",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["localhost",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["::1:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["::1:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["http://localhost:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["http://localhost:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:80:90",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:80:90",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:80]",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[::1]:80]",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[[::1]]:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["[[::1]]:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:80[",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["localhost:80[",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a[b:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a[b:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a]b:80",false],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["a]b:80",true],"error":"地址应为 host:port，IPv6 使用 [::1]:端口","fn":"ValidateEndpoint","post":true}
+{"args":["host: 80",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host: 80",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host:80 ",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host:80 ",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host:1_000",false],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["host:1_000",true],"error":"端口必须在 1–65535 之间","fn":"ValidateEndpoint","post":true}
+{"args":["a\u0000b:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["a\u0000b:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["😀:80",false],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["😀:80",true],"error":"主机名含非法字符","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",false],"error":"主机名过长","fn":"ValidateEndpoint","post":true}
+{"args":["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:80",true],"error":"主机名过长","fn":"ValidateEndpoint","post":true}

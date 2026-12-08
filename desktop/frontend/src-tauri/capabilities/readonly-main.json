@@ -1,0 +1,7 @@
+{
+  "identifier": "readonly-main",
+  "description": "Local main window may read Git/npm status, explicitly test its HTTP proxy and generate a terminal command.",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-capabilities", "allow-dashboard", "allow-terminal-command", "allow-test-http-proxy", "allow-app-version"]
+}

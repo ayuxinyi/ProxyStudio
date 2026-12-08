@@ -164,8 +164,61 @@ func TestRestoreAndPreRestoreBackup(t *testing.T) {
 	if err := readJSON(filepath.Join(s.root, "backups", restored.Backup), &beforeRestore); err != nil {
 		t.Fatal(err)
 	}
-	if !beforeRestore.Scopes[2].Values["http.proxy"].Exists {
+	if len(beforeRestore.Scopes) != 2 || beforeRestore.Scopes[1].ID != "git" || !beforeRestore.Scopes[1].Values["http.proxy"].Exists {
 		t.Fatal("restore did not back up current state")
+	}
+}
+
+func TestWindowsUndoOnlyTouchesRequestedScope(t *testing.T) {
+	f := fake()
+	s := New(t.TempDir(), f)
+	r, err := s.Apply(context.Background(), []string{"git"}, true, config)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var snapshot Snapshot
+	if err := readJSON(filepath.Join(s.root, "backups", r.Backup), &snapshot); err != nil {
+		t.Fatal(err)
+	}
+	if len(snapshot.Scopes) != 1 || snapshot.Scopes[0].ID != "git" {
+		t.Errorf("backup contains untouched scopes: %+v", snapshot.Scopes)
+	}
+	f.values["windows"]["ProxyServer"] = Text("independent-system:80")
+	f.values["environment"]["HTTP_PROXY"] = Text("http://independent-env:80")
+	f.values["npm"]["proxy"] = Text("http://independent-npm:80")
+	unrelated := map[string]Value{}
+	for scope, key := range map[string]string{"windows": "ProxyServer", "environment": "HTTP_PROXY", "npm": "proxy"} {
+		unrelated[scope] = f.values[scope][key]
+	}
+	restored, err := s.Restore(context.Background(), r.Backup)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(restored.Results) != 1 || restored.Results[0].Scope != "git" || !restored.Results[0].Success {
+		t.Errorf("undo touched unrelated scopes: %+v", restored.Results)
+	}
+	for scope, key := range map[string]string{"windows": "ProxyServer", "environment": "HTTP_PROXY", "npm": "proxy"} {
+		if !sameValue(unrelated[scope], f.values[scope][key]) {
+			t.Errorf("undo overwrote independent %s configuration", scope)
+		}
+	}
+}
+
+func TestWindowsRestoreAcceptsExistingFullSnapshot(t *testing.T) {
+	f := fake()
+	s := New(t.TempDir(), f)
+	before := s.capture(context.Background())
+	id, err := s.saveSnapshot(before)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.values["npm"]["proxy"] = Text("http://changed:80")
+	restored, err := s.Restore(context.Background(), id)
+	if err != nil || len(restored.Results) != len(Scopes) {
+		t.Fatalf("existing full snapshot rejected: %+v, %v", restored, err)
+	}
+	if !reflect.DeepEqual(before.Scopes, s.capture(context.Background()).Scopes) {
+		t.Fatal("existing snapshot did not restore its explicit scopes")
 	}
 }
 func TestRestoreRejectsTraversalAndUnknownVersion(t *testing.T) {
@@ -184,6 +237,39 @@ func TestRestoreRejectsTraversalAndUnknownVersion(t *testing.T) {
 	}
 	if f.writes != 0 {
 		t.Fatal("invalid snapshot wrote data")
+	}
+}
+
+func TestRestoreSnapshotPolicyErrorsPreventWrites(t *testing.T) {
+	for _, tc := range []struct {
+		name, message string
+		mutate        func(*Snapshot)
+	}{
+		{"foreign-platform", "此备份属于其他平台，不能在当前平台恢复", func(s *Snapshot) { s.Platform = "darwin" }},
+		{"wrong-version", "备份格式不兼容，请使用创建备份的原版本恢复", func(s *Snapshot) { s.Version, s.Platform = 4, "windows" }},
+		{"unknown-scope", "快照包含未知范围", func(s *Snapshot) { s.Scopes = append(s.Scopes, ScopeState{ID: "unknown", Readable: true}) }},
+		{"duplicate-scope", "快照包含重复范围", func(s *Snapshot) { s.Scopes = append(s.Scopes, s.Scopes[0]) }},
+		{"unknown-field", "快照包含未知字段", func(s *Snapshot) { s.Scopes[2].Values["unknown"] = Value{} }},
+		{"missing-value", "快照字段值无效", func(s *Snapshot) { s.Scopes[2].Values["http.proxy"] = Value{Exists: true} }},
+		{"invalid-multivalue", "快照包含无效多值字段", func(s *Snapshot) { s.Scopes[3].Values["proxy"] = Value{Items: []string{"one", "two"}} }},
+		{"no-scopes", "没有可安全恢复的配置", func(s *Snapshot) { s.Scopes = nil }},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			f := fake()
+			service := New(t.TempDir(), f)
+			snapshot := service.capture(context.Background())
+			tc.mutate(&snapshot)
+			id, err := service.saveSnapshot(snapshot)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := service.Restore(context.Background(), id); err == nil || err.Error() != tc.message {
+				t.Fatalf("unexpected restore error: %v, want %q", err, tc.message)
+			}
+			if f.writes != 0 {
+				t.Fatal("invalid snapshot modified configuration")
+			}
+		})
 	}
 }
 func TestRestoreFailedReadIsNotDeletion(t *testing.T) {

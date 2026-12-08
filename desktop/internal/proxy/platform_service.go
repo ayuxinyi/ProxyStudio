@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"fmt"
+
+	"proxystudio/internal/snapshotpolicy"
 )
 
 var macScopes = []string{"system", "git", "npm"}
@@ -41,6 +43,9 @@ func (s macStore) Write(ctx context.Context, scope string, values map[string]Val
 func (s macStore) CompareAndWrite(ctx context.Context, scope string, before, after map[string]Value) error {
 	if scope == "system" {
 		return s.system.Write(ctx, selectedNetworkService(ctx), before["configuration"], after["configuration"])
+	}
+	if store, ok := s.tools.(comparingStore); ok {
+		return store.CompareAndWrite(ctx, scope, before, after)
 	}
 	current, err := s.tools.Read(ctx, scope)
 	if err != nil {
@@ -159,25 +164,7 @@ func scopeEnabled(id string, values map[string]Value) bool {
 }
 
 func (s *Service) snapshotCompatibility(snapshot Snapshot) (bool, string) {
-	platform := snapshot.Platform
-	if snapshot.Version == 3 && platform == "" {
-		platform = "windows"
-	}
-	if platform != s.platform {
-		return false, "此备份属于其他平台，不能在当前平台恢复"
-	}
-	if s.platform == "windows" && snapshot.Version == 3 {
-		return true, ""
-	}
-	if s.platform == "darwin" && snapshot.Version == 4 {
-		for _, state := range snapshot.Scopes {
-			if state.ID == "system" && state.Readable && snapshot.NetworkService == "" {
-				return false, "备份缺少网络服务标识，不能安全恢复"
-			}
-		}
-		return true, ""
-	}
-	return false, "备份格式不兼容，请使用创建备份的原版本恢复"
+	return snapshotpolicy.SnapshotCompatibility(s.platform, snapshot.Version, snapshot.Platform, snapshot.NetworkService, hasReadableSystem(snapshot))
 }
 
 func hasReadableSystem(snapshot Snapshot) bool {

@@ -1,0 +1,15 @@
+{
+  "unit": "internal/endpoint/",
+  "files": 2,
+  "fingerprint": "cc383b9009118f9c",
+  "loosened": {
+    "float_tolerance": null,
+    "ignore_key_order": false,
+    "messages": true
+  },
+  "cases": 825,
+  "cases_hash": "0eee38cdba1e89c7",
+  "generated": 825,
+  "dropped": 0,
+  "inapplicable": 0
+}

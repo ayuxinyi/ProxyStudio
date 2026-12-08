@@ -3,7 +3,6 @@ package proxy
 import (
 	"bytes"
 	"context"
-	"encoding/json"
 	"errors"
 	"fmt"
 	"os"
@@ -11,6 +10,8 @@ import (
 	"path/filepath"
 	"strings"
 	"time"
+
+	"proxystudio/internal/toolconfig"
 )
 
 // MacCLIStore invokes installed tools directly; it never sources shell profiles.
@@ -186,17 +187,14 @@ func (MacCLIStore) Read(ctx context.Context, scope string) (map[string]Value, er
 	if err != nil {
 		return nil, err
 	}
-	var parsed map[string]*string
-	if err = json.Unmarshal([]byte(r.output), &parsed); err != nil {
-		return nil, errors.New("npm 用户代理配置不是受支持的字符串值")
+	parsed, err := toolconfig.ParseNpmOutput(r.output)
+	if err != nil {
+		return nil, err
 	}
 	values := map[string]Value{}
 	for _, key := range fields["npm"] {
-		if parsed[key] == nil {
-			values[key] = Value{}
-		} else {
-			values[key] = Text(*parsed[key])
-		}
+		value := parsed[key]
+		values[key] = Value{Exists: value.Exists, Items: value.Items}
 	}
 	return values, nil
 }
@@ -220,12 +218,13 @@ func readMacGit(ctx context.Context) (map[string]Value, error) {
 		if err != nil {
 			return nil, err
 		}
-		values[key] = Value{Exists: true, Items: strings.Split(strings.TrimSuffix(r.output, "\x00"), "\x00")}
+		value := toolconfig.ParseGitOutput(r.output)
+		values[key] = Value{Exists: value.Exists, Items: value.Items}
 	}
 	return values, nil
 }
 
-func (MacCLIStore) Write(ctx context.Context, scope string, values map[string]Value) error {
+func validateMacCLIValues(scope string, values map[string]Value) error {
 	allowed, ok := fields[scope]
 	if !ok || (scope != "git" && scope != "npm") {
 		return errors.New("macOS 不支持此配置范围")
@@ -238,6 +237,11 @@ func (MacCLIStore) Write(ctx context.Context, scope string, values map[string]Va
 			return errors.New("代理字段值无效")
 		}
 	}
+	return nil
+}
+
+// writeStaged changes only a transaction's private copy, never the live file.
+func (MacCLIStore) writeStaged(ctx context.Context, scope string, values map[string]Value) error {
 	if scope == "git" {
 		return writeMacGit(ctx, values)
 	}
@@ -249,7 +253,7 @@ func (MacCLIStore) Write(ctx context.Context, scope string, values map[string]Va
 	if err != nil {
 		return err
 	}
-	for _, key := range allowed {
+	for _, key := range fields[scope] {
 		value, ok := values[key]
 		if !ok {
 			continue

@@ -1,0 +1,26 @@
+[package]
+name = "proxy-process"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Read-only Windows process identity adapter"
+default-run = "proxy-process-read"
+
+[features]
+test-support = []
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61.2", features = ["Win32_Foundation", "Win32_System_Threading"] }
+
+[[bin]]
+name = "proxy-process-check"
+path = "src/bin/check.rs"
+required-features = ["test-support"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
