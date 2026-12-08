@@ -1,0 +1,26 @@
+[package]
+name = "proxy-authorization-check"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Development-only, write-fenced native authorization checks"
+default-run = "proxy-authorization-check"
+
+[features]
+interactive-check = []
+
+[[bin]]
+name = "proxy-authorization-prompt"
+path = "src/prompt.rs"
+required-features = ["interactive-check"]
+
+[build-dependencies]
+cc = "1"
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

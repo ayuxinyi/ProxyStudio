@@ -1,46 +1,18 @@
 use std::path::{Path, PathBuf};
+use std::sync::Arc;
 
+pub use proxy_service::model::Settings;
 use proxy_tools::{ConfigValues, ReadOnlyTools, Scope};
-use serde::{Deserialize, Serialize};
-
-#[derive(Clone, Debug, Deserialize, Serialize)]
-#[serde(default, rename_all = "camelCase")]
-pub struct Settings {
-    pub http: String,
-    pub socks: String,
-    pub preset: String,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub network_service: Option<String>,
-}
-
-impl Default for Settings {
-    fn default() -> Self {
-        Self {
-            http: "127.0.0.1:7897".into(),
-            socks: "127.0.0.1:7898".into(),
-            preset: "Clash Verge".into(),
-            network_service: None,
-        }
-    }
-}
-
-impl Settings {
-    fn validate(&self) -> Result<(), String> {
-        proxy_core::endpoint::validate_endpoint(&self.http, false)
-            .map_err(|error| format!("HTTP: {error}"))?;
-        proxy_core::endpoint::validate_endpoint(&self.socks, true)
-            .map_err(|error| format!("SOCKS: {error}"))
-    }
-}
+use serde::Serialize;
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Capabilities {
     platform: &'static str,
-    scopes: [&'static str; 2],
+    scopes: &'static [&'static str],
     apps: bool,
     traffic: bool,
-    tray: bool,
+    pub(crate) tray: bool,
     auto_update: bool,
     auto_detect: bool,
     terminal: &'static str,
@@ -52,7 +24,7 @@ pub struct Capabilities {
 pub fn readonly_capabilities() -> Capabilities {
     Capabilities {
         platform: "darwin",
-        scopes: ["git", "npm"],
+        scopes: &["git", "npm"],
         apps: false,
         traffic: false,
         tray: false,
@@ -61,7 +33,16 @@ pub fn readonly_capabilities() -> Capabilities {
         terminal: "posix",
         read_only: true,
         snapshots: false,
-        probe: false,
+        probe: true,
+    }
+}
+
+pub fn writable_capabilities() -> Capabilities {
+    Capabilities {
+        scopes: &["system", "git", "npm"],
+        read_only: false,
+        snapshots: true,
+        ..readonly_capabilities()
     }
 }
 
@@ -93,6 +74,7 @@ pub struct Dashboard {
 pub struct ReadState {
     data_dir: PathBuf,
     gate: tokio::sync::Mutex<()>,
+    writer: Option<Arc<proxy_service::Service>>,
 }
 
 impl ReadState {
@@ -100,7 +82,37 @@ impl ReadState {
         Self {
             data_dir,
             gate: tokio::sync::Mutex::new(()),
+            writer: None,
         }
+    }
+
+    pub fn with_service(data_dir: PathBuf, writer: Arc<proxy_service::Service>) -> Self {
+        Self {
+            writer: Some(writer),
+            ..Self::new(data_dir)
+        }
+    }
+    pub fn writable(data_dir: PathBuf) -> Self {
+        Self::with_service(
+            data_dir.clone(),
+            Arc::new(proxy_service::Service::new(data_dir)),
+        )
+    }
+    pub fn is_writable(&self) -> bool {
+        self.writer.is_some()
+    }
+    pub fn writer(&self) -> Result<Arc<proxy_service::Service>, String> {
+        self.writer
+            .clone()
+            .ok_or("当前 Rust 入口只读；写入需要通过 --enable-write 显式启用".into())
+    }
+    pub async fn dashboard_wire(&self) -> Result<serde_json::Value, String> {
+        if let Some(writer) = &self.writer {
+            serde_json::to_value(writer.dashboard().await?)
+        } else {
+            serde_json::to_value(self.dashboard().await?)
+        }
+        .map_err(|_| "无法序列化代理状态".into())
     }
 
     pub async fn dashboard(&self) -> Result<Dashboard, String> {
@@ -114,13 +126,17 @@ impl ReadState {
         let updated_at = time::OffsetDateTime::now_utc()
             .format(&time::format_description::well_known::Rfc3339)
             .map_err(|_| "无法读取当前时间")?;
+        let (http_reachable, socks_reachable) = tokio::join!(
+            proxy_network::reachable(&settings.http),
+            proxy_network::reachable(&settings.socks)
+        );
         Ok(Dashboard {
             scopes: vec![git, npm],
             settings,
             network_services: vec![],
-            http_reachable: false,
-            socks_reachable: false,
-            reachability_checked: false,
+            http_reachable,
+            socks_reachable,
+            reachability_checked: true,
             updated_at,
             data_dir: self.data_dir.clone(),
         })
@@ -160,20 +176,7 @@ async fn read_scope(reader: &ReadOnlyTools, scope: Scope, id: &'static str) -> S
 }
 
 fn load_settings(root: &Path) -> Result<Settings, String> {
-    let bytes = match std::fs::read(root.join("studio_settings.json")) {
-        Ok(bytes) => bytes,
-        Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            return Ok(Settings::default());
-        }
-        Err(_) => return Err("设置文件无法读取，未覆盖原文件".into()),
-    };
-    // Like Go unmarshalling into initialized settings: missing fields and a null
-    // document keep defaults. Unknown historical fields are not rewritten.
-    let settings = serde_json::from_slice::<Option<Settings>>(&bytes)
-        .map_err(|_| "设置文件损坏，未覆盖原文件")?
-        .unwrap_or_default();
-    settings.validate()?;
-    Ok(settings)
+    proxy_service::repository::Repository::new(root.into()).settings()
 }
 
 #[cfg(test)]

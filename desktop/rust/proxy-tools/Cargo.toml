@@ -9,6 +9,7 @@ description = "Read-only macOS Git/npm configuration adapter"
 [dependencies]
 proxy-config = { path = "../proxy-config" }
 serde_json = "1"
+tempfile = "3"
 tokio = { version = "1", features = ["rt", "process", "time", "io-util", "macros"] }
 
 [[bin]]

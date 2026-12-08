@@ -1,0 +1,38 @@
+[package]
+name = "proxy-network"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Bounded explicit-proxy network checks"
+
+[features]
+test-support = ["dep:serde_json"]
+
+[dependencies]
+proxy-core = { path = "../proxy-core" }
+tokio = { version = "1", features = ["rt", "net", "time", "macros", "io-util", "sync"] }
+hyper = { version = "1", features = ["client", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+native-tls = "0.2"
+tokio-native-tls = "0.3"
+serde = { version = "1", features = ["derive"] }
+time = { version = "0.3", features = ["formatting"] }
+serde_json = { version = "1", optional = true }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["test-util", "io-util"] }
+
+[[bin]]
+name = "proxy-network-check"
+path = "src/bin/check.rs"
+required-features = ["test-support"]
+
+[[bin]]
+name = "proxy-http-check"
+path = "src/bin/http_check.rs"
+required-features = ["test-support"]
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

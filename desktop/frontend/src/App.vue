@@ -17,6 +17,8 @@ const initialPage = location.hash.slice(1);
 const page = ref<Page>('proxy');
 const capabilities = ref<Capabilities>();
 const readOnly = computed(() => capabilities.value?.readOnly === true);
+const rustWritePilot = computed(() => capabilities.value?.readOnly === false);
+const rustTrayPilot = computed(() => capabilities.value?.platform === 'darwin' && capabilities.value.tray && capabilities.value.readOnly !== undefined);
 const isMac = computed(() => capabilities.value?.platform === 'darwin');
 const dashboard = ref<Dashboard>();
 const apps = ref<ManagedApp[]>([]);
@@ -213,7 +215,7 @@ async function autoDetect(silent = false) {
 }
 const presetNames = computed(() => presets.value.map(p => p.name));
 function testCurrent() {
-  if (capabilities.value?.probe === false) return;
+  if (!capabilities.value || capabilities.value.probe === false) return;
   if (busy.value || detecting.value) return; detecting.value = true; probeText.value = undefined;
   api.TestHTTPProxy({ ...draft })
     .then(r => { probeText.value = { ok: r.success, text: r.success ? `可以上网 · ${r.durationMs} ms` : `连不上：${r.message}` }; })
@@ -383,6 +385,7 @@ function date(v?: string) { return v ? new Date(v).toLocaleString('zh-CN', { hou
 /* ---------- 设置 / 自动更新 / 托盘 ---------- */
 const appVersion = ref('');
 const prefs = reactive<Prefs>({ closeToTray: true, autoUpdate: true });
+const confirmedPrefs = ref<Prefs>(), savingPrefs = ref(false);
 const showSettings = ref(false), showUpdate = ref(false);
 const update = ref<UpdateInfo>(), checking = ref(false), checkText = ref<{ ok: boolean; text: string }>();
 const installing = ref(false), progress = ref<{ done: number; total: number }>(), updateError = ref('');
@@ -408,7 +411,13 @@ const noteSections = computed<NoteSection[]>(() => {
 const mainNotes = computed(() => noteSections.value.find(s => s.title.includes('更新')) ?? noteSections.value[0]);
 const otherNotes = computed(() => noteSections.value.filter(s => s !== mainNotes.value));
 const progressPct = computed(() => progress.value && progress.value.total > 0 ? Math.min(100, Math.round(progress.value.done / progress.value.total * 100)) : 0);
-async function savePrefs() { if (capabilities.value?.tray || capabilities.value?.autoUpdate) try { await api.SetPrefs({ ...prefs }); } catch (e) { notify(errText(e), true); } }
+async function savePrefs() {
+  if (!(capabilities.value?.tray || capabilities.value?.autoUpdate) || savingPrefs.value || !confirmedPrefs.value) return;
+  const next = { ...prefs }; savingPrefs.value = true;
+  try { await api.SetPrefs(next); confirmedPrefs.value = next; }
+  catch (e) { Object.assign(prefs, confirmedPrefs.value); notify(errText(e), true); }
+  finally { savingPrefs.value = false; }
+}
 async function checkUpdate(silent = false) {
   if (!capabilities.value?.autoUpdate || checking.value) return; checking.value = true; if (!silent) checkText.value = undefined;
   try {
@@ -452,6 +461,7 @@ function startPlatformFeatures() {
   if (caps.tray || caps.autoUpdate) {
     void api.GetPrefs().then(p => {
       Object.assign(prefs, { closeToTray: p.closeToTray, autoUpdate: p.autoUpdate });
+      confirmedPrefs.value = { ...p };
       if (caps.autoUpdate && p.autoUpdate && !disposed) updateStartupTimer = setTimeout(() => void checkUpdate(true), 1500);
     }).catch(() => undefined);
   }
@@ -491,7 +501,7 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
       <nav class="side-nav bottom">
         <button :class="{ active: page === 'help' }" @click="page = 'help'"><CircleHelp :size="17" />使用说明</button>
         <button v-if="capabilities?.snapshots !== false" :disabled="!capabilities" @click="showBackups = true"><History :size="17" />备份与恢复</button>
-        <button :disabled="!capabilities" @click="showSettings = true; checkText = undefined"><Settings :size="17" />{{ isMac ? '关于' : '设置' }}</button>
+        <button :disabled="!capabilities" @click="showSettings = true; checkText = undefined"><Settings :size="17" />{{ rustTrayPilot ? '关于与设置' : isMac ? '关于' : '设置' }}</button>
       </nav>
       <p class="version">v{{ appVersion }}</p>
     </aside>
@@ -507,7 +517,8 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
         </div>
       </header>
       <div v-if="preview" class="preview-bar">网页预览模式 · 示例数据，真实操作请使用桌面版</div>
-      <div v-else-if="readOnly" class="preview-bar">Rust 只读阶段 · 查看 Git/npm 配置和复制终端命令；修改请使用原 Go/Wails 入口</div>
+      <div v-else-if="readOnly" class="preview-bar">Rust 只读阶段 · 查看 Git/npm 配置、手动测试代理和复制终端命令；修改请使用原 Go/Wails 入口<span v-if="rustTrayPilot"> · 菜单栏试用已启用</span></div>
+      <div v-else-if="rustWritePilot" class="preview-bar">Rust 写入试用 · 每次修改前备份，恢复时核对原网络服务；Go/Wails 入口继续保留<span v-if="rustTrayPilot"> · 菜单栏试用已启用</span></div>
 
     <main :inert="anyDialog">
       <!-- ============ 代理 ============ -->
@@ -561,7 +572,7 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           <div class="addr-row">
             <label><span>HTTP</span><input v-model.trim="draft.http" spellcheck="false" placeholder="127.0.0.1:7897" :disabled="busy" @input="draft.preset = '自定义'"></label>
             <label><span>SOCKS5</span><input v-model.trim="draft.socks" spellcheck="false" placeholder="可不填" :disabled="busy" @input="draft.preset = '自定义'"></label>
-            <button v-if="capabilities?.probe !== false" class="btn" :disabled="busy || detecting || preview" @click="testCurrent">测试</button>
+            <button v-if="capabilities && capabilities.probe !== false" class="btn" :disabled="busy || detecting || preview" @click="testCurrent">测试</button>
             <button v-if="settingsChanged && !readOnly" class="btn primary" :disabled="busy" @click="saveAddress"><Check :size="15" />{{ proxyOn ? '保存并生效' : '保存' }}</button>
           </div>
           <p v-if="probeText" class="probe" :class="{ bad: !probeText.ok }">{{ probeText.text }}</p>
@@ -719,8 +730,8 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
           <details v-if="capabilities?.tray">
             <summary>点 × 之后软件去哪了？</summary>
             <ul>
-              <li>默认最小化到右下角托盘继续运行：单击托盘图标打开，右键可以快速开关代理或退出。</li>
-              <li>不想这样可以在左下角「设置」里关掉「关闭窗口时最小化到托盘」。</li>
+              <li>{{ rustTrayPilot ? '菜单栏试用中，关闭窗口后继续运行；点击菜单栏 PS 可显示窗口或退出，不会直接切换代理。' : '默认最小化到右下角托盘继续运行：单击托盘图标打开，右键可以快速开关代理或退出。' }}</li>
+              <li>{{ rustTrayPilot ? '可在「关于与设置」关闭本次运行的隐藏行为；未使用 --enable-tray 启动时，关闭窗口仍会退出。' : '不想这样可以在左下角「设置」里关掉「关闭窗口时最小化到托盘」。' }}</li>
             </ul>
           </details>
           <details>
@@ -806,7 +817,7 @@ onUnmounted(() => { disposed = true; clearTimeout(updateStartupTimer); clearInte
       <section class="dialog">
         <div class="dialog-head"><h2>{{ isMac ? '关于 ProxyStudio' : '设置' }}</h2><button class="icon" @click="dismiss"><X :size="18" /></button></div>
         <p v-if="isMac" class="dialog-text">macOS 代理配置工具</p>
-        <label v-if="capabilities?.tray" class="toggle-line"><span><strong>关闭窗口时最小化到托盘</strong><small>点 × 后在右下角托盘继续运行；右键托盘图标可退出</small></span><input v-model="prefs.closeToTray" type="checkbox" class="sw" @change="savePrefs"></label>
+        <label v-if="capabilities?.tray" class="toggle-line"><span><strong>{{ rustTrayPilot ? '关闭窗口后留在菜单栏（本次运行）' : '关闭窗口时最小化到托盘' }}</strong><small>{{ rustTrayPilot ? '从菜单栏 PS 可恢复或退出；此选项不保存到配置文件' : '点 × 后在右下角托盘继续运行；右键托盘图标可退出' }}</small></span><input v-model="prefs.closeToTray" :disabled="savingPrefs || !confirmedPrefs" type="checkbox" class="sw" @change="savePrefs"></label>
         <label v-if="capabilities?.autoUpdate" class="toggle-line gap"><span><strong>自动检查更新</strong><small>每次打开软件自动检查新版本，有更新会直接弹出提示</small></span><input v-model="prefs.autoUpdate" type="checkbox" class="sw" @change="savePrefs"></label>
         <div class="version-line">
           <span>当前版本 <strong>v{{ appVersion }}</strong></span>

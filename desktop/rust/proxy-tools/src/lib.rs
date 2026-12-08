@@ -1,11 +1,17 @@
-//! macOS user configuration reads only. No set/delete/restore or system proxy
-//! API is exposed. Go/Wails remains the application's default backend.
+//! macOS user configuration adapters. ReadOnlyTools exposes reads only;
+//! TransactionalTools stages and verifies writes for the opt-in Rust pilot.
+//! Go/Wails remains the application's default backend.
 
 #![forbid(unsafe_code)]
 #![cfg(target_os = "macos")]
 
+mod diagnostics;
 mod paths;
 mod process;
+mod write;
+
+pub use diagnostics::runtime_dependencies;
+pub use write::TransactionalTools;
 
 use std::ffi::OsStr;
 use std::path::{Path, PathBuf};

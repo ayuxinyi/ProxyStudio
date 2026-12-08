@@ -1,0 +1,7 @@
+{
+  "identifier": "write-pilot-main",
+  "description": "Explicit local --enable-write grants snapshot-backed macOS proxy mutations to the main window.",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-save-settings", "allow-apply", "allow-list-snapshots", "allow-restore"]
+}

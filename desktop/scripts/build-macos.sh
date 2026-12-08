@@ -16,10 +16,10 @@ if [[ ! "$bundle_version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ || ! "$build_version" =~ ^
 fi
 
 cd "$desktop_root/frontend"
-npm ci --ignore-scripts --no-fund --no-audit --registry=https://registry.npmjs.org
-npm run check
-npm run test:contract
-npm run build
+bun install --frozen-lockfile --ignore-scripts
+bun run check
+bun run test:contract
+bun run build
 
 cd "$desktop_root"
 bundle="$desktop_root/build/bin/ProxyStudio.app"

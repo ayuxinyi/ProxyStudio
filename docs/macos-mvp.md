@@ -1,6 +1,6 @@
 # macOS Apple Silicon MVP
 
-本地重构分支为 `dev_macos`，从 `main` 创建。Windows 实现继续保留，macOS 使用独立入口和原生系统配置适配。当前目标是本机可构建、可启动的 MVP；没有创建发布版本。
+Go/Wails 的 macOS MVP 最初在从 `main` 创建的 `dev_macos` 完成；后续 Rust 渐进迁移在 `dev_safety_rust` 进行。Windows 实现继续保留，macOS 使用独立入口和原生系统配置适配。当前目标是本机可构建、可启动的 MVP；没有创建发布版本。
 
 ## 功能与边界
 
@@ -34,7 +34,7 @@ macOS 快照使用版本 4，包含平台、网络服务 ID/名称，以及本�
 
 ## 构建
 
-需要 Apple Silicon Mac、macOS 13+、Xcode 命令行工具、Go 1.26+ 和 Node.js 22+。此轮原生验证在当前 macOS 上进行，尚未在 macOS 13 实机验证兼容性。
+需要 Apple Silicon Mac、macOS 13+、Xcode 命令行工具、Go 1.26+、Bun 1.3.14 和 Node.js 22+。前端使用 `bun.lock` 和冻结安装，不再维护 npm 锁文件。Node/npm 仍用于读取及管理 npm 用户代理配置；迁移开发包管理器不会改变这一功能。此轮原生验证在当前 macOS 上进行，尚未在 macOS 13 实机验证兼容性。
 
 ```bash
 bash desktop/scripts/build-macos.sh
@@ -55,13 +55,19 @@ go test -count=1 ./...
 go vet -tags=desktop,production ./...
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go vet -tags=desktop,production ./...
 cd frontend
-npm run check
-npm run test:contract
-npm run build
-npm audit --registry=https://registry.npmjs.org
+bun install --frozen-lockfile --ignore-scripts
+bun run check
+bun run test:contract
+bun run build
+bun audit
 ```
 
-Go 测试覆盖备份失败禁止写入、服务定位、跨平台/错配置路径恢复拒绝、部分失败、范围隔离、Git/npm 临时配置往返、首次创建符号链接配置后的撤销、终端注入拒绝和 NO_PROXY 保留。原生测试覆盖完整 plist 类型、PAC/绕过规则保留、认证配置拒绝、损坏配置，以及本机网络服务只读读取。前端以真实 Vue 响应式逻辑和模拟 Wails 提供方检查能力门控、服务切换和恢复反馈；可重复契约测试共 29 项。
+Go 测试覆盖备份失败禁止写入、服务定位、跨平台/错配置路径恢复拒绝、部分失败、范围隔离、Git/npm 临时配置往返、首次创建符号链接配置后的撤销、终端注入拒绝和 NO_PROXY 保留。原生测试覆盖完整 plist 类型、PAC/绕过规则保留、认证配置拒绝、损坏配置，以及本机网络服务只读读取。前端以真实 Vue 响应式逻辑和模拟 Wails 提供方检查能力门控、服务切换和恢复反馈；原有 29 项测试保留，另补 Tauri 只读／显式写入门控和传输契约。完整 Rust IPC 验证命令见 [Rust 迁移说明](rust-migration.md)，没有提供校准二进制时会明确跳过 IPC 集成测试。
+
+Rust 的 `bun run dev:tauri:write` 是需要显式启用的独立试点，默认 Tauri 仍为只读，应用默认入口仍为 Go/Wails。第五阶段的写入、恢复及失败路径通过了隔离 Git/npm、合成系统存储和 Go/Rust 对照；第六阶段补验真实 WebKit 窗口、剪贴板和隔离写入恢复，见 [原生隔离验收记录](rust-native-acceptance.md)。第七阶段又经授权完成 inactive Thunderbolt Bridge 的真实 Rust 服务写入与原配置恢复，其他服务代理及真实 Git/npm 核对未变，见 [真实系统验收记录](rust-system-acceptance.md)。真实授权取消／拒绝等门槛仍保留；下文的原有系统切换证据对应 Go/Wails MVP。
+
+第八阶段已补原生授权边界的错误注入与无写入 Security 查询，真实交互授权取消／拒绝仍未验收，见 [原生授权边界检查](rust-authorization-acceptance.md)。
+第九阶段独立入口以生产 flags=3 请求一次真实授权，成功后由会话拦截阻止后续写入；代理、授权策略及真实工具配置不变，取消／拒绝门槛仍保留，见 [生产参数授权验收](rust-authorization-prompt.md)。
 
 2026-12-06 本地检查结果：macOS Go 测试和竞态检查通过，前端类型检查、29 项契约测试与构建通过；Windows 生产二进制及测试程序交叉编译通过；`npm audit` 和两平台生产路径的 `govulncheck` 未报告已知漏洞。产物确认为 `arm64`，最低版本声明为 macOS 13.0，本地 ad-hoc 签名验证通过。
 

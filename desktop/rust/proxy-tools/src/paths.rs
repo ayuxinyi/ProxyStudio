@@ -1,38 +1,84 @@
 use std::env;
+use std::ffi::OsString;
 use std::fs;
 use std::io::ErrorKind;
 use std::os::unix::fs::PermissionsExt;
 use std::path::{Component, Path, PathBuf};
 
-pub(crate) fn executable(name: &str) -> Result<PathBuf, String> {
-    if let Some(path) = env::var_os("PATH") {
-        for dir in env::split_paths(&path) {
-            let candidate = dir.join(name);
-            if is_executable(&candidate) {
-                // Match Go LookPath's ErrDot: do not execute a PATH hit relative
-                // to the current directory. Continue with the existing fallback.
-                if candidate.is_absolute() {
-                    return fs::canonicalize(candidate).map_err(|error| error.to_string());
+pub(crate) struct ToolResolver {
+    search_path: Option<OsString>,
+    fallback: Vec<PathBuf>,
+}
+
+impl ToolResolver {
+    pub(crate) fn new(search_path: Option<OsString>, fallback: Vec<PathBuf>) -> Self {
+        Self {
+            search_path,
+            fallback,
+        }
+    }
+
+    pub(crate) fn environment() -> Self {
+        let mut fallback = vec![
+            PathBuf::from("/opt/homebrew/bin"),
+            PathBuf::from("/usr/local/bin"),
+            PathBuf::from("/usr/bin"),
+        ];
+        if let Some(home) = env::var_os("HOME")
+            .map(PathBuf::from)
+            .filter(|p| p.is_absolute())
+        {
+            fallback.push(home.join(".local/bin"));
+        }
+        Self::new(env::var_os("PATH"), fallback)
+    }
+
+    pub(crate) fn executable(&self, name: &str) -> Result<PathBuf, String> {
+        if let Some(path) = &self.search_path {
+            for dir in env::split_paths(path) {
+                let candidate = dir.join(name);
+                if is_executable(&candidate) {
+                    // Match Go LookPath's ErrDot: do not execute a PATH hit relative
+                    // to the current directory. Continue with the existing fallback.
+                    if candidate.is_absolute() {
+                        return fs::canonicalize(candidate).map_err(|error| error.to_string());
+                    }
+                    break;
                 }
-                break;
             }
         }
-    }
-    let home = env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-    for dir in [
-        PathBuf::from("/opt/homebrew/bin"),
-        PathBuf::from("/usr/local/bin"),
-        PathBuf::from("/usr/bin"),
-        home.join(".local/bin"),
-    ] {
-        let candidate = dir.join(name);
-        if is_executable(&candidate) {
-            return fs::canonicalize(candidate).map_err(|error| error.to_string());
+        for dir in &self.fallback {
+            let candidate = dir.join(name);
+            // An absent/relative HOME must not turn the fallback into a cwd search.
+            if candidate.is_absolute() && is_executable(&candidate) {
+                return fs::canonicalize(candidate).map_err(|error| error.to_string());
+            }
         }
+        Err(format!(
+            "未找到 {name}，请安装工具并确认其可执行文件位于 PATH 或 Homebrew bin 目录"
+        ))
     }
-    Err(format!(
-        "未找到 {name}，请安装工具并确认其可执行文件位于 PATH 或 Homebrew bin 目录"
-    ))
+
+    pub(crate) fn npm_paths(&self) -> Result<NpmPaths, String> {
+        let cli = self.executable("npm")?;
+        if cli.file_name().is_none_or(|name| name != "npm-cli.js") {
+            return Err("未找到标准 npm CLI；请使用 Node.js 官方版或 Homebrew 安装".into());
+        }
+        let node = self.executable("node")?;
+        let ini = cli
+            .parent()
+            .and_then(Path::parent)
+            .map(|root| root.join("node_modules/ini"))
+            .ok_or("npm 安装不完整，缺少 ini 模块")?;
+        if fs::metadata(&ini).is_err() {
+            return Err("npm 安装不完整，缺少 ini 模块".into());
+        }
+        Ok(NpmPaths { node, cli, ini })
+    }
+}
+
+pub(crate) fn executable(name: &str) -> Result<PathBuf, String> {
+    ToolResolver::environment().executable(name)
 }
 
 fn is_executable(path: &Path) -> bool {
@@ -46,20 +92,7 @@ pub(crate) struct NpmPaths {
 }
 
 pub(crate) fn npm_paths() -> Result<NpmPaths, String> {
-    let cli = executable("npm")?;
-    if cli.file_name().is_none_or(|name| name != "npm-cli.js") {
-        return Err("未找到标准 npm CLI；请使用 Node.js 官方版或 Homebrew 安装".into());
-    }
-    let node = executable("node")?;
-    let ini = cli
-        .parent()
-        .and_then(Path::parent)
-        .map(|root| root.join("node_modules/ini"))
-        .ok_or("npm 安装不完整，缺少 ini 模块")?;
-    if fs::metadata(&ini).is_err() {
-        return Err("npm 安装不完整，缺少 ini 模块".into());
-    }
-    Ok(NpmPaths { node, cli, ini })
+    ToolResolver::environment().npm_paths()
 }
 
 pub(crate) fn git_target() -> Result<PathBuf, String> {

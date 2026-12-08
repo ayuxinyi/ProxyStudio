@@ -1,0 +1,7 @@
+{
+  "identifier": "tray-pilot",
+  "description": "Session-only UI preferences and status mirroring for the explicitly enabled native menu bar.",
+  "windows": ["main"],
+  "local": true,
+  "permissions": ["allow-get-prefs", "allow-set-prefs", "allow-set-tray-state"]
+}

@@ -5,7 +5,15 @@ fn main() {
         "capabilities",
         "dashboard",
         "terminal_command",
+        "test_http_proxy",
+        "get_prefs",
+        "set_prefs",
+        "set_tray_state",
         "app_version",
+        "save_settings",
+        "apply",
+        "list_snapshots",
+        "restore",
     ]);
     tauri_build::try_build(tauri_build::Attributes::new().app_manifest(manifest))
         .expect("build the read-only Tauri manifest");

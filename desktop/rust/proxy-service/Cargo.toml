@@ -1,0 +1,37 @@
+[package]
+name = "proxy-service"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "Opt-in macOS proxy snapshots, transactions and restoration"
+
+[features]
+test-support = []
+
+[[bin]]
+name = "proxy-service-check"
+path = "src/bin/calibrate.rs"
+required-features = ["test-support"]
+
+[[example]]
+name = "native-system-check"
+path = "examples/native_system_check.rs"
+required-features = ["test-support"]
+
+[dependencies]
+proxy-core = { path = "../proxy-core" }
+proxy-network = { path = "../proxy-network" }
+proxy-native = { path = "../proxy-native" }
+proxy-tools = { path = "../proxy-tools" }
+getrandom = "0.4"
+libc = "0.2"
+rustix = { version = "1.1.6", features = ["fs"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+time = { version = "0.3", features = ["formatting", "parsing"] }
+tokio = { version = "1", features = ["sync", "rt", "macros"] }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

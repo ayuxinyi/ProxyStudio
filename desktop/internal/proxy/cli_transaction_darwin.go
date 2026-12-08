@@ -36,6 +36,15 @@ func (before configFileState) matches(after configFileState) bool {
 	return os.SameFile(before.info, after.info) && before.info.Mode() == after.info.Mode() && bytes.Equal(before.data, after.data)
 }
 
+func ownsConfigLock(path string, file *os.File) bool {
+	owned, err := file.Stat()
+	if err != nil {
+		return false
+	}
+	current, err := os.Lstat(path)
+	return err == nil && current.Mode().IsRegular() && os.SameFile(owned, current)
+}
+
 func (s MacCLIStore) Write(ctx context.Context, scope string, values map[string]Value) error {
 	return s.update(ctx, scope, nil, values)
 }
@@ -70,10 +79,10 @@ func (s MacCLIStore) update(ctx context.Context, scope string, before, after map
 	}
 	committed := false
 	defer func() {
-		lock.Close()
-		if !committed {
+		if !committed && ownsConfigLock(lockPath, lock) {
 			os.Remove(lockPath)
 		}
+		lock.Close()
 	}()
 	original, err := readConfigFile(path)
 	if err != nil {
@@ -137,9 +146,6 @@ func (s MacCLIStore) update(ctx context.Context, scope string, before, after map
 	if err := lock.Sync(); err != nil {
 		return err
 	}
-	if err := lock.Close(); err != nil {
-		return err
-	}
 	// Detect non-cooperating edits made while the CLI prepared its update,
 	// including changes to unrelated fields. Arbitrary lock-free writers can
 	// still race this final check; filesystem rename has no compare-and-swap.
@@ -153,9 +159,15 @@ func (s MacCLIStore) update(ctx context.Context, scope string, before, after map
 	if err := ctx.Err(); err != nil {
 		return err
 	}
+	// Staging can outlive the lock pathname. Do not commit or clean up a
+	// replacement owned by another writer, even when the live file is unchanged.
+	// Keep the descriptor open through rename/cleanup so its inode cannot be reused.
+	if !ownsConfigLock(lockPath, lock) {
+		return errors.New("用户配置锁已被其他程序替换，请刷新后重试")
+	}
 	if err := os.Rename(lockPath, path); err != nil {
 		return err
 	}
 	committed = true
-	return nil
+	return lock.Close()
 }

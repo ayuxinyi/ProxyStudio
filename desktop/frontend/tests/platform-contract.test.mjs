@@ -19,6 +19,7 @@ const script = ts.transpileModule(compileScript(descriptor, { id: 'platform-cont
 const MAC = { platform: 'darwin', scopes: ['system', 'git', 'npm'], apps: false, traffic: false, tray: false, autoUpdate: false, autoDetect: false, terminal: 'posix' };
 const WINDOWS = { platform: 'windows', scopes: ['windows', 'git', 'npm', 'environment'], apps: true, traffic: true, tray: true, autoUpdate: true, autoDetect: true, terminal: 'powershell' };
 const RUST = JSON.parse(readFileSync(new URL('./fixtures/tauri-capabilities.json', import.meta.url), 'utf8'));
+const RUST_WRITE = JSON.parse(readFileSync(new URL('./fixtures/tauri-write-capabilities.json', import.meta.url), 'utf8'));
 const COMMAND = 'synthetic command supplied by TerminalCommand';
 const wire = value => value === undefined ? undefined : JSON.parse(JSON.stringify(value));
 
@@ -92,7 +93,7 @@ function harness(t, caps = MAC, options = {}) {
       if (name === 'lucide-vue-next') return new Proxy({}, { get: (_, icon) => icon });
       throw new Error(`Unexpected import: ${name}`);
     },
-    window: { runtime, addEventListener() {}, removeEventListener() {} },
+    window: { runtime: options.noWailsRuntime ? undefined : runtime, addEventListener() {}, removeEventListener() {} },
     document: { addEventListener() {}, removeEventListener() {} },
     history: { replaceState: (_, __, url) => { location.hash = `#${url.split('#')[1]}`; } },
     localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
@@ -118,6 +119,95 @@ async function boot(t, caps = MAC, options = {}) {
   assert.equal(h.state.busy.value, false);
   return h;
 }
+
+test('Rust readonly startup skips backups, system features and platform side effects', async t => {
+  const h = await boot(t, RUST, { hash: '#apps', favorites: '["system","git","npm"]' });
+  assert.equal(h.state.readOnly.value, true);
+  assert.equal(h.state.page.value, 'proxy');
+  assert.deepEqual(wire(h.state.scopes.value.map(scope => scope.id)), ['git', 'npm']);
+  assert.deepEqual(wire(h.state.favorites.value), ['git', 'npm']);
+  assert.deepEqual(h.calls.map(call => call.method), ['Capabilities', 'Dashboard', 'AppVersion']);
+  assert.deepEqual(h.runtimeCalls, []);
+  assert.equal(h.events.size, 0); assert.equal(h.intervals.size, 0);
+});
+
+test('Rust readonly guards every direct proxy write and restore action', async t => {
+  const h = await boot(t, RUST), before = h.calls.length;
+  h.state.draft.http = '127.0.0.1:8888';
+  h.state.toggleMaster(); h.state.toggleScope(h.state.scopes.value[0]); h.state.saveAddress();
+  h.state.undo(h.snapshot.id); h.state.restore(h.snapshot); h.state.requestRestore(h.snapshot);
+  h.state.confirmRestore.value = { snapshot: h.snapshot, undo: false };
+  h.state.executeRestore(); h.state.selectNetworkService({ target: { value: 'other' } });
+  await assert.rejects(h.state.applyScopes(['git'], true), /只读/);
+  await settle();
+  assert.equal(h.calls.length, before);
+  assert.equal(h.state.settingsChanged.value, true);
+});
+
+test('Rust readonly keeps refresh and terminal copy using the current draft', async t => {
+  const h = await boot(t, RUST, { nativeClipboard: null });
+  h.state.draft.http = '127.0.0.1:8888';
+  await h.state.copyCommand(); await settle();
+  await h.state.refresh(); await settle();
+  assert.equal(h.calls.find(call => call.method === 'TerminalCommand').args[0].http, '127.0.0.1:8888');
+  assert.deepEqual(h.copied.browser, [COMMAND]);
+  assert.equal(h.count('Dashboard'), 2);
+  for (const method of ['SaveSettings', 'Apply', 'Restore', 'ListSnapshots', 'TestHTTPProxy']) assert.equal(h.count(method), 0, method);
+});
+
+test('Rust manual test uses the draft once without saving or changing proxy settings', async t => {
+  for (const caps of [RUST, RUST_WRITE]) {
+    const gate = deferred();
+    const h = await boot(t, caps, { handlers: { TestHTTPProxy: () => gate.promise } });
+    assert.equal(h.count('TestHTTPProxy'), 0);
+    const before = wire(h.data.settings);
+    h.state.draft.http = '127.0.0.1:8888';
+    h.state.testCurrent(); h.state.testCurrent();
+    await settle();
+    assert.equal(h.count('TestHTTPProxy'), 1);
+    assert.equal(h.calls.find(call => call.method === 'TestHTTPProxy').args[0].http, '127.0.0.1:8888');
+    assert.equal(h.state.detecting.value, true);
+    gate.resolve({ success: false, message: '本地夹具拒绝 CONNECT', durationMs: 1 });
+    await settle();
+    assert.equal(h.state.detecting.value, false);
+    assert.equal(h.state.probeText.value.ok, false);
+    assert.match(h.state.probeText.value.text, /本地夹具拒绝/);
+    assert.deepEqual(wire(h.data.settings), before);
+    assert.equal(h.count('SaveSettings'), 0); assert.equal(h.count('Apply'), 0);
+  }
+});
+
+test('manual test stays closed without capabilities and supports older probe-false backends', async t => {
+  const h = harness(t, RUST);
+  h.state.testCurrent(); await settle(); assert.equal(h.count('TestHTTPProxy'), 0);
+  const old = await boot(t, { ...RUST, probe: false });
+  old.state.testCurrent(); await settle(); assert.equal(old.count('TestHTTPProxy'), 0);
+});
+
+test('manual test renders success and transport failure and clears its busy state', async t => {
+  const h = await boot(t, RUST, { handlers: { TestHTTPProxy: () => ({ success: true, durationMs: 15 }) } });
+  h.state.testCurrent(); await settle();
+  assert.equal(h.state.probeText.value.text, '可以上网 · 15 ms');
+  h.handlers.TestHTTPProxy = () => { throw new Error('fixture transport error'); };
+  h.state.testCurrent(); await settle();
+  assert.equal(h.state.probeText.value.ok, false);
+  assert.match(h.state.probeText.value.text, /fixture transport error/);
+  assert.equal(h.state.detecting.value, false);
+});
+
+test('Rust write pilot restores system selection, backups and guarded writes', async t => {
+  const h = await boot(t, RUST_WRITE);
+  assert.equal(h.state.rustWritePilot.value, true);
+  assert.equal(h.state.readOnly.value, false);
+  assert.equal(h.count('ListSnapshots'), 1);
+  assert.deepEqual(wire(h.state.scopes.value.map(scope => scope.id)), ['system', 'git', 'npm']);
+  h.state.toggleScope(h.state.scopes.value.find(scope => scope.id === 'git')); await settle();
+  assert.equal(h.count('Apply'), 1);
+  h.state.restore(h.snapshot); assert.equal(h.count('Restore'), 0);
+  h.state.executeRestore(); await settle();
+  assert.equal(h.count('Restore'), 1);
+  assert.equal(h.count('TestHTTPProxy'), 0);
+});
 
 test('Capabilities resolves before any other API or platform startup work', async t => {
   const gate = deferred(), h = harness(t, MAC, { handlers: { Capabilities: () => gate.promise } });
@@ -372,4 +462,33 @@ test('Windows retains supported pages, scopes, startup APIs, tray events and pol
   assert.equal(h.count('Traffic'), 4);
   h.state.page.value = 'traffic'; await settle();
   assert.equal(h.count('TrafficHistory'), 1);
+});
+
+test('Rust menu-bar pilot starts only its session UI APIs and never Windows tray events or proxy mutation', async t => {
+  for (const caps of [RUST, RUST_WRITE]) {
+    const h = await boot(t, { ...caps, tray: true }, { noWailsRuntime: true, handlers: { SetPrefs: () => {} } });
+    assert.equal(h.state.rustTrayPilot.value, true);
+    assert.equal(h.count('GetPrefs'), 1);
+    assert.ok(h.count('SetTrayState') > 0);
+    assert.equal(h.events.size, 0); assert.equal(h.intervals.size, 0);
+    h.state.prefs.closeToTray = false; await h.state.savePrefs(); await settle();
+    assert.deepEqual(h.calls.find(call => call.method === 'SetPrefs').args, [{ closeToTray: false, autoUpdate: false }]);
+    for (const method of ['SaveSettings', 'Apply', 'Restore', 'CheckUpdate', 'DetectProxy']) assert.equal(h.count(method), 0, method);
+  }
+});
+
+test('failed session preference changes restore the confirmed toggle and report the failure', async t => {
+  const h = await boot(t, { ...RUST, tray: true }, { noWailsRuntime: true, handlers: { SetPrefs: () => { throw new Error('session preference failure'); } } });
+  h.state.prefs.closeToTray = false; await h.state.savePrefs(); await settle();
+  assert.equal(h.state.prefs.closeToTray, true);
+  assert.equal(h.state.savingPrefs.value, false);
+  assert.equal(h.state.notice.value.error, true);
+  assert.equal(h.count('SaveSettings'), 0);
+});
+
+test('failed preference reads never send guessed defaults to the session', async t => {
+  const h = await boot(t, { ...RUST, tray: true }, { noWailsRuntime: true, handlers: { GetPrefs: () => { throw new Error('preference read failure'); }, SetPrefs: () => {} } });
+  h.state.prefs.closeToTray = false; await h.state.savePrefs(); await settle();
+  assert.equal(h.state.confirmedPrefs.value, undefined);
+  assert.equal(h.count('SetPrefs'), 0);
 });

@@ -1,0 +1,13 @@
+{
+  "platform": "darwin",
+  "scopes": ["system", "git", "npm"],
+  "apps": false,
+  "traffic": false,
+  "tray": false,
+  "autoUpdate": false,
+  "autoDetect": false,
+  "terminal": "posix",
+  "readOnly": false,
+  "snapshots": true,
+  "probe": true
+}

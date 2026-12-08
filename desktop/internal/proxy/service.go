@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net"
 	"os"
 	"path/filepath"
@@ -152,6 +153,44 @@ func readJSON(path string, target any) error {
 	}
 	b = []byte(strings.TrimPrefix(string(b), "\ufeff"))
 	return json.Unmarshal(b, target)
+}
+func readRegularJSON(path string, target any) error {
+	before, err := os.Lstat(path)
+	if err != nil {
+		return err
+	}
+	if !before.Mode().IsRegular() {
+		return errors.New("快照必须是普通文件")
+	}
+	file, err := openSnapshotFile(path, before)
+	if err != nil {
+		return err
+	}
+	defer file.Close()
+	b, err := io.ReadAll(file)
+	if err != nil {
+		return err
+	}
+	b = []byte(strings.TrimPrefix(string(b), "\ufeff"))
+	return json.Unmarshal(b, target)
+}
+
+// Verify the opened descriptor against the regular file selected by Lstat.
+func openSnapshotFile(path string, before os.FileInfo) (*os.File, error) {
+	file, err := openSnapshotPath(path)
+	if err != nil {
+		return nil, err
+	}
+	opened, err := file.Stat()
+	if err != nil {
+		file.Close()
+		return nil, err
+	}
+	if !opened.Mode().IsRegular() || !os.SameFile(before, opened) {
+		file.Close()
+		return nil, errors.New("快照文件已改变，请刷新后重试")
+	}
+	return file, nil
 }
 func ValidateEndpoint(value string, optional bool) error {
 	return endpoint.ValidateEndpoint(value, optional)
@@ -364,6 +403,10 @@ func sameValue(a, b Value) bool {
 	return reflect.DeepEqual(a.Items, b.Items) && (a.Kind == "" || a.Kind == b.Kind)
 }
 func (s *Service) change(ctx context.Context, changes map[string]map[string]Value, before Snapshot) (Report, error) {
+	return s.changeWithSnapshotDirectory(ctx, changes, before, nil)
+}
+
+func (s *Service) changeWithSnapshotDirectory(ctx context.Context, changes map[string]map[string]Value, before Snapshot, directory *snapshotDirectory) (Report, error) {
 	backupState := before
 	// Undo must cover only this operation, on every platform. Existing full
 	// snapshots remain restorable according to their explicitly saved scopes.
@@ -376,7 +419,13 @@ func (s *Service) change(ctx context.Context, changes map[string]map[string]Valu
 	if _, ok := changes["system"]; !ok {
 		backupState.NetworkService, backupState.NetworkServiceName = "", ""
 	}
-	backup, err := s.backup(backupState)
+	var backup string
+	var err error
+	if directory == nil {
+		backup, err = s.backup(backupState)
+	} else {
+		backup, err = s.saveSnapshotTo(directory, backupState)
+	}
 	if err != nil {
 		return Report{}, fmt.Errorf("备份失败，未修改任何设置: %w", err)
 	}
@@ -435,12 +484,16 @@ func (s *Service) change(ctx context.Context, changes map[string]map[string]Valu
 }
 func (s *Service) saveSnapshot(snapshot Snapshot) (string, error) {
 	id := time.Now().Format("20060102-150405") + "-" + randomID() + ".json"
-	path := filepath.Join(s.root, "backups", id)
-	if err := atomicJSON(path, snapshot); err != nil {
+	directory, err := openSnapshotDirectory(s.root, true)
+	if err != nil {
+		return "", err
+	}
+	defer directory.Close()
+	if err := writeSnapshotJSON(directory, id, snapshot); err != nil {
 		return "", err
 	}
 	var check Snapshot
-	if err := readJSON(path, &check); err != nil {
+	if _, err := readSnapshotJSON(directory, id, &check); err != nil {
 		return "", err
 	}
 	if !reflect.DeepEqual(check, snapshot) {
@@ -453,13 +506,43 @@ func (s *Service) saveSnapshot(snapshot Snapshot) (string, error) {
 	}
 	return id, nil
 }
+
+func (s *Service) saveSnapshotTo(directory *snapshotDirectory, snapshot Snapshot) (string, error) {
+	id := time.Now().Format("20060102-150405") + "-" + randomID() + ".json"
+	if err := writeSnapshotJSON(directory, id, snapshot); err != nil {
+		return "", err
+	}
+	var check Snapshot
+	if _, err := readSnapshotJSON(directory, id, &check); err != nil {
+		return "", err
+	}
+	if !reflect.DeepEqual(check, snapshot) {
+		// time.Time includes an in-memory monotonic clock; compare serialized representations.
+		a, _ := json.Marshal(check)
+		b, _ := json.Marshal(snapshot)
+		if string(a) != string(b) {
+			return "", errors.New("快照校验失败")
+		}
+	}
+	return id, nil
+}
+
 func (s *Service) ListSnapshots() ([]SnapshotInfo, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	entries, err := os.ReadDir(filepath.Join(s.root, "backups"))
+	directory, err := openSnapshotDirectory(s.root, false)
 	if errors.Is(err, os.ErrNotExist) {
 		return []SnapshotInfo{}, nil
 	}
+	if err != nil {
+		return nil, err
+	}
+	defer directory.Close()
+	return listSnapshotsFrom(directory, s.snapshotCompatibility)
+}
+
+func listSnapshotsFrom(directory *snapshotDirectory, compatibleSnapshot func(Snapshot) (bool, string)) ([]SnapshotInfo, error) {
+	entries, err := directory.ReadDir()
 	if err != nil {
 		return nil, err
 	}
@@ -469,14 +552,11 @@ func (s *Service) ListSnapshots() ([]SnapshotInfo, error) {
 			continue
 		}
 		var header Snapshot
-		if readJSON(filepath.Join(s.root, "backups", entry.Name()), &header) != nil {
-			continue
-		}
-		info, err := entry.Info()
+		info, err := readSnapshotJSON(directory, entry.Name(), &header)
 		if err != nil {
 			continue
 		}
-		compatible, reason := s.snapshotCompatibility(header)
+		compatible, reason := compatibleSnapshot(header)
 		platform := header.Platform
 		if platform == "" && header.Version == 3 {
 			platform = "windows"
@@ -492,16 +572,17 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 	if id == "" || filepath.Base(id) != id || strings.ContainsAny(id, `/\:`) || filepath.Ext(id) != ".json" {
 		return Report{}, errors.New("快照文件名无效")
 	}
-	path := filepath.Join(s.root, "backups", id)
-	info, err := os.Lstat(path)
+	directory, err := openSnapshotDirectory(s.root, false)
 	if err != nil {
 		return Report{}, err
 	}
-	if !info.Mode().IsRegular() {
-		return Report{}, errors.New("快照必须是普通文件")
-	}
+	defer directory.Close()
+	return s.restoreFromSnapshotDirectory(ctx, id, directory)
+}
+
+func (s *Service) restoreFromSnapshotDirectory(ctx context.Context, id string, directory *snapshotDirectory) (Report, error) {
 	var snap Snapshot
-	if err = readJSON(path, &snap); err != nil {
+	if _, err := readSnapshotJSON(directory, id, &snap); err != nil {
 		return Report{}, err
 	}
 	if ok, reason := s.snapshotCompatibility(snap); !ok {
@@ -565,7 +646,7 @@ func (s *Service) Restore(ctx context.Context, id string) (Report, error) {
 	}
 	before := s.capture(ctx)
 	before.NetworkServiceName = snap.NetworkServiceName
-	report, err := s.change(ctx, changes, before)
+	report, err := s.changeWithSnapshotDirectory(ctx, changes, before, directory)
 	report.Results = append(report.Results, skipped...)
 	return report, err
 }

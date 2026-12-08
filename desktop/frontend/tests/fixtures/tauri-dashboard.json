@@ -1,0 +1,13 @@
+{
+  "scopes": [
+    { "id": "git", "readable": true, "enabled": true, "values": { "http.proxy": { "exists": true, "items": ["http://localhost:7897"] }, "https.proxy": { "exists": false, "items": null } } },
+    { "id": "npm", "readable": true, "enabled": false, "values": { "proxy": { "exists": false, "items": null }, "https-proxy": { "exists": true, "items": [""] } } }
+  ],
+  "settings": { "http": "127.0.0.1:7897", "socks": "", "preset": "test" },
+  "networkServices": [],
+  "httpReachable": false,
+  "socksReachable": false,
+  "reachabilityChecked": false,
+  "updatedAt": "2026-12-06T02:00:00Z",
+  "dataDir": "/synthetic/data"
+}

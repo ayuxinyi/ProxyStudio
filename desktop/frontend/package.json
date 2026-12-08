@@ -10,7 +10,8 @@
     "test:contract": "bun test ./tests",
     "tauri": "tauri",
     "dev:tauri": "vite --host 127.0.0.1 --port 1420 --strictPort",
-    "build:tauri": "tauri build --debug --no-bundle"
+    "dev:tauri:write": "tauri dev -- --enable-write",
+    "build:tauri": "tauri build --debug --no-bundle --features custom-protocol"
   },
   "dependencies": {
     "@tauri-apps/api": "2.13.0",
