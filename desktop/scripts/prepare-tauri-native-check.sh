@@ -4,7 +4,7 @@ set -euo pipefail
 desktop_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 [[ $# -le 1 ]] || { echo '只接受一个验收模式参数。' >&2; exit 1; }
 mode="${1:-readonly}"
-case "$mode" in readonly|write|denied|backup-failure|tray|tray-busy|tray-minimize) ;; *) echo '模式：readonly | write | denied | backup-failure | tray | tray-busy | tray-minimize' >&2; exit 1 ;; esac
+case "$mode" in readonly|busy|write|denied|backup-failure|tray|tray-busy|tray-minimize) ;; *) echo '模式：readonly | busy | write | denied | backup-failure | tray | tray-busy | tray-minimize' >&2; exit 1 ;; esac
 [[ "$(uname -s)" == Darwin ]] || { echo '原生 WebKit 验收需要 macOS。' >&2; exit 1; }
 for tool in bun cargo git node npm python3; do command -v "$tool" >/dev/null || { echo "缺少工具：$tool" >&2; exit 1; }; done
 
@@ -61,7 +61,7 @@ shutil.copy2(binary, runtime)
 runtime.chmod(0o700)
 identifier = 'com.proxystudio.native-check.' + root.name.rsplit('-', 1)[-1]
 env['PROXYSTUDIO_NATIVE_ID'] = identifier
-if mode == 'tray-busy':
+if mode in ('busy', 'tray-busy'):
     env['PROXYSTUDIO_TEST_BUSY_MS'] = '15000'
 if mode == 'tray-minimize':
     env['PROXYSTUDIO_TEST_MINIMIZE'] = '1'

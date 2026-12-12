@@ -1,0 +1,13 @@
+[package]
+name = "proxy-lifecycle"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.97"
+publish = false
+description = "macOS native termination routing for the desktop lifecycle"
+
+[build-dependencies]
+cc = "1"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

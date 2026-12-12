@@ -161,11 +161,21 @@ pub fn builder<R: tauri::Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<
 // Single-instance effects belong to real desktop startup, not MockRuntime IPC
 // calibration. Secondary argv are ignored: they never change the first mode.
 pub fn desktop_builder<R: tauri::Runtime>(builder: tauri::Builder<R>) -> tauri::Builder<R> {
+    let builder = builder.plugin(tauri_plugin_single_instance::init(|app, _, _| {
+        lifecycle::show_main(app)
+    }));
+    #[cfg(target_os = "macos")]
+    let builder = builder.plugin(
+        tauri::plugin::Builder::<R, ()>::new("native-exit")
+            .setup(|app, _| {
+                let handle = app.clone();
+                proxy_lifecycle::install(move || handle.exit(0)).map_err(std::io::Error::other)?;
+                Ok(())
+            })
+            .build(),
+    );
     self::builder(
         builder
-            .plugin(tauri_plugin_single_instance::init(|app, _, _| {
-                lifecycle::show_main(app)
-            }))
             .menu(lifecycle::desktop_menu)
             .on_menu_event(lifecycle::on_menu_event),
     )
