@@ -587,6 +587,9 @@ python3 ./desktop/scripts/check-rust-process-windows.py prepare
 # 第十四阶段：只准备菜单栏只读／忙时退出临时应用；执行输出的 launcher 后验收
 ./desktop/scripts/prepare-tauri-native-check.sh tray
 ./desktop/scripts/prepare-tauri-native-check.sh tray-busy
+# Dock 普通退出专项；使用全新 busy／tray-busy／readonly／tray 清单，脚本自行启动
+./desktop/scripts/prepare-tauri-native-check.sh busy
+python3 ./desktop/scripts/check-tauri-dock.py '<输出 root>/manifest.json'
 
 # 第十五阶段：实际二进制和临时 .app 的诊断启动自检，不启动 GUI 或执行代理写入
 ./desktop/scripts/check-tauri-startup.sh
@@ -663,6 +666,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\Reliability.Test
 15. 第二十二阶段已修复 Rust 对稳定 FIFO 快照的打开阻塞，补齐 Go/Rust 与 Tauri IPC 回归；同一用户的并发路径替换和其他文件系统等待仍有边界，详见 [命名管道拒绝](rust-snapshot-files.md#第二十二阶段命名管道拒绝与阻塞边界)。
 16. 第二十三阶段已补齐 Go/macOS 末级文件检查后替换的拒绝与非阻塞打开，并保留非 macOS 路径和 Windows 原生门槛；父目录替换及原地修改仍有边界，详见 [Go 快照打开](rust-snapshot-files.md#第二十三阶段go-检查后文件替换与-macos-打开方式)。
 17. 第二十四阶段已将 Go/macOS 与 Rust 的快照目录访问锚定到已打开目录句柄，并用父目录替换回归验证列表、恢复及撤销快照不会转向外部目录，详见 [备份目录句柄锚定](rust-snapshot-files.md#第二十四阶段备份目录句柄锚定)。
+18. 2026-12-12 已修复 Dock 普通“退出”绕过在途守卫的问题；无托盘／托盘的忙态及空闲原生复验均通过。单实例隐藏唤回、第二实例携带写入参数后首实例界面及后端仍只读、真实打包入口的只读界面与工具错误同进程刷新恢复也取得新证据。自动化最小化探针未确认状态变化；用户手动确认最小化及 Dock 唤回同一窗口成功，并以截图确认 `PS` 菜单及状态文字、菜单项可见；菜单项点击行为、注销／关机等 OS 退出及其余原生门槛仍保留；最终真实配置不变、测试进程与 socket 清理通过，见 [Dock 修复复验](rust-macos-lifecycle.md#dock-退出修复与复验2026-12-12)。
 
 只有对应原生验收与兼容性证据齐备后才切换默认实现。Go 参考和旧构建入口在此之前保留；
 本阶段不将跨编译成功等同于原生验收；提交、推送、合并与发布是独立步骤，不由本地验证自动触发。
