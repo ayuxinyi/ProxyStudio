@@ -112,7 +112,15 @@ manifest 指向完整构建日志、冻结主程序和两个场景；native-resu
 [本地构建入口](rust-macos-build.md)。后续继续保留 Go/Wails 默认入口、显式
 试用和签名／发布关闭。
 
-菜单栏实际点击／状态渲染、最小化恢复、Dock／OS 退出、真实授权取消／拒绝、
+以上为第十六阶段记录。2026-12-12 已补验 Dock 普通退出、修复后的打包只读启动、
+工具错误展示和同进程刷新恢复。恢复检查复用哈希一致的冻结包，刷新前后 PID 均为
+90349，错误清除且只读状态保留；正常退出、隔离夹具、真实配置及 socket 清理通过。
+初次屏幕捕获失败记录保留，后续通过证据位于
+`.diagnostics/dock-fix-20261212/followup/packaged-recovery-result.json`，
+详见 [Dock 修复复验](rust-macos-lifecycle.md#dock-退出修复与复验2026-12-12)。
+用户在隔离实例运行期间提供的[截图](../.diagnostics/dock-fix-20261212/native-recheck/caller-visible-menu.png)
+已确认 `PS` 菜单可打开并显示状态文字和两个菜单项；用户也确认最小化后可从
+Dock 唤回同一窗口。两个菜单项点击行为、OS 退出、真实授权取消／拒绝、
 活动网络切换、macOS 13、其他机器及 Windows 原生验收仍保留。
 Developer ID、Gatekeeper、公证、更新器和分发不属于本阶段通过结论。
 没有执行提交、推送、PR 或发布。

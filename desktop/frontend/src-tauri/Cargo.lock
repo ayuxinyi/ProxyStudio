@@ -2663,6 +2663,13 @@ name = "proxy-core"
 version = "0.1.0"
 
 [[package]]
+name = "proxy-lifecycle"
+version = "0.1.0"
+dependencies = [
+ "cc",
+]
+
+[[package]]
 name = "proxy-native"
 version = "0.1.0"
 dependencies = [
@@ -2722,6 +2729,7 @@ name = "proxystudio-readonly"
 version = "3.6.2"
 dependencies = [
  "proxy-core",
+ "proxy-lifecycle",
  "proxy-network",
  "proxy-service",
  "proxy-tools",

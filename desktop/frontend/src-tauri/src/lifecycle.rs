@@ -286,6 +286,8 @@ pub fn on_run_event<R: Runtime>(app: &tauri::AppHandle<R>, event: &tauri::RunEve
         #[cfg(target_os = "macos")]
         tauri::RunEvent::Reopen { .. } => show_main(app),
         tauri::RunEvent::Exit => {
+            #[cfg(target_os = "macos")]
+            proxy_lifecycle::clear();
             let _ = app.remove_tray_by_id(TRAY_ID);
         }
         _ => {}

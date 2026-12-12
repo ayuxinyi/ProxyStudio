@@ -6,13 +6,13 @@ if [[ "$(uname -s)" != Darwin ]]; then
   echo 'Rust 写入试点当前仅支持 macOS；不代表 Windows 原生适配。' >&2
   exit 1
 fi
-for tool in bun cargo go git node npm; do
+for tool in bun cargo go git node npm xcrun; do
   command -v "$tool" >/dev/null || { echo "缺少工具：$tool" >&2; exit 1; }
 done
 
 # No production system writes: IPC and differential tests inject a synthetic
 # system store and confine real Git/npm to temporary HOME/config directories.
-for crate in proxy-native proxy-tools proxy-service; do
+for crate in proxy-lifecycle proxy-native proxy-tools proxy-service; do
   manifest="$desktop_root/rust/$crate/Cargo.toml"
   rust_flags=(--all-targets)
   if [[ "$crate" == proxy-service ]]; then rust_flags+=(--features test-support); fi
@@ -20,6 +20,14 @@ for crate in proxy-native proxy-tools proxy-service; do
   cargo clippy --locked --manifest-path "$manifest" "${rust_flags[@]}" -- -D warnings
   cargo test --locked --manifest-path "$manifest" "${rust_flags[@]}"
 done
+
+native_check_root="$(mktemp -d "${TMPDIR:-/tmp}/proxystudio-termination-check.XXXXXX")"
+trap 'rm -rf -- "$native_check_root"' EXIT
+xcrun clang -fobjc-arc -Wall -Wextra -Werror \
+  "$desktop_root/rust/proxy-lifecycle/src/termination.m" \
+  "$desktop_root/rust/proxy-lifecycle/tests/native_termination.m" \
+  -framework AppKit -o "$native_check_root/native-termination-check"
+"$native_check_root/native-termination-check"
 
 cargo build --locked --manifest-path "$desktop_root/rust/proxy-service/Cargo.toml" --features test-support --bin proxy-service-check
 service_executable="$(cargo metadata --manifest-path "$desktop_root/rust/proxy-service/Cargo.toml" --format-version 1 --no-deps | bun -e 'process.stdout.write(JSON.parse(await Bun.stdin.text()).target_directory)')/debug/proxy-service-check"
