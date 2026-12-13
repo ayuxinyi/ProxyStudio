@@ -16,6 +16,20 @@ const script = ts.transpileModule(compileScript(descriptor, { id: 'platform-cont
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 
+test('toolbar exposes the quick preset, network selector, help, theme and refresh controls', () => {
+  const controls = [];
+  function visit(node, inToolbar = false) {
+    if (inToolbar && (node.tag === 'button' || node.tag === 'select')) {
+      controls.push(node.props.find(p => p.name === 'aria-label')?.value?.content);
+    }
+    for (const child of node.children ?? []) visit(child, inToolbar || node.tag === 'header');
+  }
+  visit(descriptor.template.ast);
+  for (const label of ['快捷切换代理预设', 'macOS 系统网络服务选择', '打开排障锦囊', '切换深浅主题', '刷新状态']) {
+    assert.ok(controls.includes(label), 'Missing toolbar control: ' + label);
+  }
+});
+
 const MAC = { platform: 'darwin', scopes: ['system', 'git', 'npm'], apps: false, traffic: false, tray: false, autoUpdate: false, autoDetect: false, terminal: 'posix' };
 const WINDOWS = { platform: 'windows', scopes: ['windows', 'git', 'npm', 'environment'], apps: true, traffic: true, tray: true, autoUpdate: true, autoDetect: true, terminal: 'powershell' };
 const RUST = JSON.parse(readFileSync(new URL('./fixtures/tauri-capabilities.json', import.meta.url), 'utf8'));
@@ -84,6 +98,25 @@ function harness(t, caps = MAC, options = {}) {
   let nextTimer = 0;
   const addTimer = timers => (callback, delay) => { const id = ++nextTimer; timers.set(id, { callback, delay }); return id; };
   const location = { hash: options.hash ?? '#proxy', pathname: '/', search: '' };
+  const moduleCache = new Map();
+  const loadStudioTs = (relPath, baseUrl = filename) => {
+    const targetUrl = new URL(relPath.endsWith('.ts') ? relPath : `${relPath}.ts`, baseUrl);
+    if (moduleCache.has(targetUrl.href)) return moduleCache.get(targetUrl.href);
+    const modExports = {};
+    moduleCache.set(targetUrl.href, modExports);
+    const code = ts.transpileModule(readFileSync(targetUrl, 'utf8'), {
+      compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    }).outputText;
+    vm.runInNewContext(code, {
+      exports: modExports,
+      module: { exports: modExports },
+      localStorage: { getItem: key => storage.get(key) ?? null, setItem: (key, value) => storage.set(key, value) },
+      URL,
+      encodeURIComponent,
+      require: sub => loadStudioTs(sub, targetUrl),
+    }, { filename: targetUrl.pathname });
+    return modExports;
+  };
   const exports = {};
   const context = {
     exports, module: { exports }, location,
@@ -91,6 +124,8 @@ function harness(t, caps = MAC, options = {}) {
       if (name === 'vue') return { ...vue, onMounted: fn => mounted.push(fn), onUnmounted: fn => unmounted.push(fn) };
       if (name === './api') return { api, preview: false };
       if (name === 'lucide-vue-next') return new Proxy({}, { get: (_, icon) => icon });
+      if (name.startsWith('./components/') && name.endsWith('.vue')) return { name };
+      if (name.startsWith('./studio/')) return loadStudioTs(name);
       throw new Error(`Unexpected import: ${name}`);
     },
     window: { runtime: options.noWailsRuntime ? undefined : runtime, addEventListener() {}, removeEventListener() {} },

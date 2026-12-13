@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Locked-Frame Native Desktop Window Shell, Vibrancy Sidebar, Toolbar & SplitView
+   ========================================================================== */
+.app-shell {
+  width: 100vw;
+  height: 100dvh;
+  background: var(--win-bg);
+  display: grid;
+  grid-template-columns: var(--sidebar-w, 214px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) 26px;
+  overflow: hidden;
+  position: relative;
+}
+
+.app-shell.sidebar-collapsed {
+  --sidebar-w: 0px;
+}
+
+/* 1. Left Vibrancy Source-List Sidebar */
+.app-sidebar {
+  background: var(--sidebar-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-right: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  padding: 0 10px 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-width: 0;
+}
+
+.app-shell.sidebar-collapsed .app-sidebar {
+  padding: 0;
+  border-right: 0;
+}
+
+.sidebar-head {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  flex-shrink: 0;
+  --wails-draggable: drag;
+}
+
+.sidebar-head button {
+  --wails-draggable: no-drag;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.brand-title {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+}
+
+.core-summary-card {
+  padding: 9px 10px;
+  border-radius: 11px;
+  background: var(--card-sheen), var(--card-bg);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--card-shadow);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  text-align: left;
+  transition: border-color 140ms var(--ease-out), transform 110ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .core-summary-card:hover { border-color: var(--hairline-strong); }
+}
+.core-summary-card:active { transform: scale(0.985); }
+
+/* Gliding Navigation Track */
+.nav-track {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-glider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--accent-deep) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 6px rgba(37, 99, 235, 0.28);
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 180ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-glider { transition: opacity 120ms ease; }
+}
+
+.nav-section-label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-muted);
+  padding: 10px 8px 3px;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+.nav-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-row {
+  position: relative;
+  z-index: 1;
+  height: 32px;
+  padding: 0 9px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: var(--fs-sm);
+  color: var(--text);
+  white-space: nowrap;
+  transition: background-color 120ms var(--ease-out), color 180ms var(--ease-out), transform 110ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .nav-row:not([aria-current="page"]):hover { background: var(--hairline); }
+}
+.nav-row:active { transform: scale(0.985); }
+
+.nav-row[aria-current="page"] {
+  color: var(--on-accent);
+  font-weight: 500;
+}
+.nav-row svg {
+  color: var(--accent);
+  flex-shrink: 0;
+  transition: color 180ms var(--ease-out);
+}
+.nav-row[aria-current="page"] svg {
+  color: var(--on-accent);
+}
+
+.nav-badge {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--text-muted);
+  transition: color 180ms var(--ease-out);
+}
+.nav-row[aria-current="page"] .nav-badge {
+  color: rgba(255, 255, 255, 0.90);
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 2. Right Main Workspace + Unified 48px Toolbar */
+.app-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--content-bg);
+  position: relative;
+}
+
+.app-toolbar {
+  height: 48px;
+  padding: 0 12px;
+  background: var(--toolbar-bg);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-shrink: 0;
+  --wails-draggable: drag;
+}
+
+.app-toolbar button,
+.app-toolbar select,
+.app-toolbar input,
+.app-toolbar .segmented {
+  --wails-draggable: no-drag;
+}
+
+.tb-left,
+.tb-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+
+.tb-left {
+  flex-shrink: 0;
+}
+
+.app-toolbar .quick-endpoint-btn {
+  flex-shrink: 1;
+  min-width: 44px;
+}
+
+.tb-title {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  white-space: nowrap;
+  margin-right: 2px;
+}
+
+/* Windows 11 Native Frameless Window Controls — Dedicated Flex Budget! */
+.win-caption-group {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  margin-right: -12px;
+  margin-left: 2px;
+  flex-shrink: 0;
+}
+
+.win-cap-btn {
+  width: 42px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  color: var(--text-sec);
+  transition: background-color 110ms var(--ease-out), color 110ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .win-cap-btn:hover { background: var(--card-hover); color: var(--text); }
+  .win-cap-btn.close:hover { background: #e81123; color: #ffffff; }
+}
+
+/* Runtime Mode Notice Strip (Preview / Rust Readonly / Rust Write Pilot) */
+.mode-strip {
+  padding: 5px 14px;
+  font-size: var(--fs-xs);
+  background: var(--accent-soft);
+  border-bottom: 1px solid var(--hairline);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.mode-strip.readonly {
+  background: var(--warn-soft);
+}
+
+/* 3. HSplitView Master / Inspector Containers */
+.view-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hsplit {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5px var(--insp-w, 336px);
+  overflow: hidden;
+}
+
+.hsplit.master-narrow {
+  grid-template-columns: var(--master-w, 296px) 5px minmax(0, 1fr);
+}
+
+.hsplit.single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.split-divider {
+  background: transparent;
+  cursor: col-resize;
+  position: relative;
+  z-index: 4;
+}
+.split-divider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 1px;
+  background: var(--hairline);
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .split-divider:hover::after,
+  .split-divider.dragging::after {
+    background: var(--accent);
+    transform: scaleX(2.5);
+  }
+}
+
+.pane-scroll {
+  overflow-y: auto;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+
+.pane-inspector {
+  background: var(--inspector-bg);
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* 4. Bottom 26px Native Status Bar */
+.app-statusbar {
+  grid-column: 1 / -1;
+  height: 26px;
+  padding: 0 12px;
+  background: var(--statusbar-bg);
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--fs-xs);
+  color: var(--text-sec);
+  gap: 12px;
+}
+
+.sb-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.sb-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+/* Keep the controls accessible down to the 760px minimum window width. */
+@media (max-width: 1160px) {
+  .tb-title.has-center-seg {
+    display: none;
+  }
+}
+
+@media (max-width: 1020px) {
+  .app-toolbar .tb-optional,
+  .app-toolbar .doctor-summary,
+  .app-toolbar .quick-endpoint-preset,
+  .sb-optional {
+    display: none;
+  }
+  .app-toolbar .seg-item,
+  .app-toolbar .quick-endpoint-btn {
+    padding-inline: 5px;
+  }
+}
+
+@media (max-width: 860px) {
+  .app-shell {
+    --sidebar-w: 174px;
+  }
+  .hsplit,
+  .hsplit.master-narrow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .split-divider {
+    display: none;
+  }
+  .pane-inspector {
+    border-top: 1px solid var(--hairline);
+  }
+}
